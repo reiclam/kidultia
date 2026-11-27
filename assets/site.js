@@ -1,0 +1,317 @@
+/* ============================================================
+KIDULTIA v2 — 共通インタラクション
+（商品検索 / 一覧フィルタ / コンシェルジュ / 物欲診断 /
+  お気に入り / ホーム画面に追加ボタン）
+データは assets/data.js（生成器が data/*.json から出力）を参照。
+============================================================ */
+(function () {
+  "use strict";
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function yen(n) { return Number(n).toLocaleString("ja-JP") + "円"; }
+  function prodUrl(p) { return "/goods/" + p.id + "/"; }
+  function dateLabel(p) {
+    if (p.dateText) return p.dateText + (p.released ? "発売（発売中）" : "発売");
+    if (!p.date) return "発売中";
+    var d = p.date.split("-");
+    return d[0] + "." + d[1] + "." + d[2] + (p.released ? "発売（発売中）" : "発売");
+  }
+  function thumb(p, label) {
+    if (p.photo) return '<img src="/' + esc(p.photo) + '" alt="' + esc(label || p.name) + '" loading="lazy" />' + (p.photoCredit ? '<span class="img-credit">' + esc(p.photoCredit) + '</span>' : '');
+    if (typeof thumbType === "function") return thumbType(p);
+    if (typeof thumbSVG === "function") return thumbSVG(p.thumb, label || p.name, p.id);
+    return "";
+  }
+  function prodRow(p) {
+    return '<div class="prod-row"><a class="p-thumb" href="' + prodUrl(p) + '">' + thumb(p) +
+      '</a><div>' +
+      '<div class="p-meta">' + esc(dateLabel(p)) + "｜" + esc(p.cat) + "</div>" +
+      '<h4><a href="' + prodUrl(p) + '">' + esc(p.name) + "</a></h4>" +
+      '<div class="p-meta">' + esc(p.maker) + "／" + esc(p.character) + "<br>" +
+      '<span class="p-price">' + yen(p.price) + (p.priceNote ? "（" + esc(p.priceNote) + "）" : "") + "</span>（税込）</div>" +
+      '<div class="p-reason">' + esc(p.point) + "</div></div></div>";
+  }
+
+  /* ---------- 「助かった数」イベント（GA4） ----------
+     仕様: ~/workspace/ai-web-taskset/kit/helped-events.md（KIDULTIA分）
+     helped_action（site / action_type）に算入するイベントは
+     HELPED_ACTION_TYPES で定義する（ここを変えれば算入対象を切り替えられる）。
+     算入対象: favorite_added / official_link_click / calendar_export
+     算入しない: calendar_view（単独イベントとして送信のみ）/
+                helpful_vote（読者評価・別集計）
+     個人を特定する情報はパラメータに入れない。
+     第3引数 helped を真偽値で渡すと、定義より優先して算入可否を指定できる。 */
+  var HELPED_ACTION_TYPES = ["favorite_added", "official_link_click", "calendar_export"];
+  function kdEvent(name, params, helped) {
+    if (typeof gtag !== "function") return;
+    gtag("event", name, params || {});
+    var counts = (typeof helped === "boolean")
+      ? helped
+      : HELPED_ACTION_TYPES.indexOf(name) >= 0;
+    if (counts) gtag("event", "helped_action", { site: "kidultia", action_type: name });
+  }
+  /* calendar_view：発売カレンダー（/calendar/ 配下）の閲覧時に発火 */
+  if (location.pathname.indexOf("/calendar/") === 0) kdEvent("calendar_view");
+  /* official_link_click：「公式情報を見る」「公式ショップで見る」（data-official-link 属性つき）のクリック時に発火 */
+  document.addEventListener("click", function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest("a[data-official-link]") : null;
+    if (a) kdEvent("official_link_click");
+  });
+
+  /* ---------- お気に入り（localStorage） ---------- */
+  var FKEY = "kidultiaFavs";
+  function loadFavs() {
+    try { return JSON.parse(localStorage.getItem(FKEY) || "[]"); } catch (e) { return []; }
+  }
+  function saveFavs(f) { try { localStorage.setItem(FKEY, JSON.stringify(f)); } catch (e) {} }
+  function paintFav(btn, on) {
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.innerHTML = '<span class="heart">' + (on ? "♥" : "♡") + "</span> " + (on ? "お気に入り済み" : "お気に入りに追加");
+  }
+  document.querySelectorAll("[data-fav]").forEach(function (btn) {
+    var id = btn.getAttribute("data-fav");
+    paintFav(btn, loadFavs().indexOf(id) >= 0);
+    btn.addEventListener("click", function () {
+      var favs = loadFavs(), i = favs.indexOf(id);
+      if (i >= 0) { favs.splice(i, 1); } else { favs.push(id); kdEvent("favorite_added"); }
+      saveFavs(favs);
+      document.querySelectorAll('[data-fav="' + id + '"]').forEach(function (b) {
+        paintFav(b, favs.indexOf(id) >= 0);
+      });
+    });
+  });
+
+  var PRODUCTS = (typeof KD_PRODUCTS !== "undefined") ? KD_PRODUCTS : null;
+
+  /* ---------- 商品キーワード検索（トップ） ---------- */
+  var sIn = document.getElementById("searchInput"),
+      sBtn = document.getElementById("searchBtn"),
+      sCount = document.getElementById("searchCount"),
+      sRes = document.getElementById("searchResults");
+  if (PRODUCTS && sIn && sRes) {
+    function runSearch() {
+      var kw = sIn.value.trim();
+      var list = PRODUCTS.filter(function (p) {
+        if (!kw) return true;
+        var hay = (p.name + " " + p.maker + " " + p.character + " " + p.cat).toLowerCase();
+        return kw.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+      });
+      if (sCount) sCount.textContent = "商品データベース " + list.length + "件" + (kw ? "（「" + kw + "」で検索）" : "（全件）");
+      sRes.innerHTML = list.length ? list.map(prodRow).join("") : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>';
+    }
+    if (sBtn) sBtn.addEventListener("click", runSearch);
+    sIn.addEventListener("input", runSearch);
+    runSearch();
+  }
+
+  /* ---------- 商品一覧フィルタ ---------- */
+  var gIn = document.getElementById("goodsFilter"),
+      gGrid = document.getElementById("goodsGrid"),
+      gCount = document.getElementById("goodsCount");
+  if (gIn && gGrid) {
+    gIn.addEventListener("input", function () {
+      var kw = gIn.value.trim().toLowerCase(), n = 0;
+      gGrid.querySelectorAll("[data-search]").forEach(function (el) {
+        var hit = !kw || el.getAttribute("data-search").toLowerCase().indexOf(kw) >= 0;
+        el.style.display = hit ? "" : "none";
+        if (hit) n++;
+      });
+      if (gCount) gCount.textContent = n + "件";
+    });
+  }
+
+  /* ---------- コンシェルジュ（ルールベース） ---------- */
+  var cgBtn = document.getElementById("cgBtn"), cgRes = document.getElementById("cgResults");
+  if (PRODUCTS && cgBtn && cgRes) {
+    var BUDGETS = { b1: [0, 2000], b2: [2001, 3500], b3: [3501, 5000], b4: [5001, Infinity] };
+    cgBtn.addEventListener("click", function () {
+      var b = document.getElementById("cgBudget").value,
+          ch = document.getElementById("cgChar").value,
+          sc = document.getElementById("cgScene").value,
+          ta = document.getElementById("cgTaste").value;
+      var scored = PRODUCTS.map(function (p) {
+        var s = 0;
+        if (b && BUDGETS[b] && p.price >= BUDGETS[b][0] && p.price <= BUDGETS[b][1]) s += 2;
+        if (ch && p.character === ch) s += 3;
+        if (sc && (p.scenes || []).indexOf(sc) >= 0) s += 2;
+        if (ta && p.taste === ta) s += 2;
+        return { p: p, s: s };
+      }).filter(function (x) { return x.s > 0; })
+        .sort(function (x, y) { return y.s - x.s; }).slice(0, 5);
+      cgRes.innerHTML = scored.length
+        ? '<p class="search-count">おすすめ ' + scored.length + "件</p>" + scored.map(function (x) { return prodRow(x.p); }).join("")
+        : '<p class="cal-empty">条件に合う商品が見つかりませんでした。条件をゆるめてお試しください。</p>';
+    });
+  }
+
+  /* ---------- 物欲診断 ---------- */
+  var quizArea = document.getElementById("quizArea");
+  if (quizArea && typeof KD_QUIZ !== "undefined" && typeof KD_TYPES !== "undefined") {
+    var step = 0, scores = {};
+    function renderQ() {
+      if (step >= KD_QUIZ.length) return renderResult();
+      var q = KD_QUIZ[step];
+      quizArea.innerHTML =
+        '<div class="q-progress"><i style="width:' + Math.round(step / KD_QUIZ.length * 100) + '%"></i></div>' +
+        '<div class="q-count">QUESTION ' + (step + 1) + " / " + KD_QUIZ.length + "</div>" +
+        '<div class="q-text">' + esc(q.q) + "</div>" +
+        '<div class="q-opts">' + q.opts.map(function (o, i) {
+          return '<button type="button" class="q-opt" data-i="' + i + '">' + esc(o.t) + "</button>";
+        }).join("") + "</div>";
+      quizArea.querySelectorAll(".q-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var t = q.opts[Number(btn.getAttribute("data-i"))].type;
+          scores[t] = (scores[t] || 0) + 1;
+          step++; renderQ();
+        });
+      });
+    }
+    function renderResult() {
+      var best = null, bs = -1;
+      Object.keys(scores).forEach(function (k) { if (scores[k] > bs) { bs = scores[k]; best = k; } });
+      var T = KD_TYPES[best] || KD_TYPES.collector;
+      quizArea.innerHTML =
+        '<div class="result-card"><div class="en">' + esc(T.en) + "</div>" +
+        "<h3>" + esc(T.name) + '</h3><div class="kw">' + esc(T.kw) + "</div>" +
+        '<p class="desc">' + esc(T.desc) + "</p>" +
+        '<div class="mt" style="text-align:left"><h4 style="font-family:\'Shippori Mincho B1\',serif;margin:0 0 8px">あなたへのおすすめ記事</h4>' +
+        T.articles.map(function (id) {
+          var a = (typeof KD_ARTICLES !== "undefined") ? KD_ARTICLES[id] : null;
+          return a ? '<p style="margin:4px 0"><a href="/news/' + id + '/" style="color:var(--pink-deep)">・' + esc(a) + "</a></p>" : "";
+        }).join("") + "</div>" +
+        '<div class="mt"><button class="btn ghost" id="retryBtn" type="button">もう一度診断する</button></div></div>';
+      var r = document.getElementById("retryBtn");
+      if (r) r.addEventListener("click", function () { step = 0; scores = {}; renderQ(); });
+    }
+    renderQ();
+  }
+
+  /* ---------- ホーム画面に追加（beforeinstallprompt） ---------- */
+  var deferredPrompt = null;
+  var installBtn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = "";
+  });
+  if (installBtn) {
+    installBtn.addEventListener("click", function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+      } else {
+        var el = document.getElementById("installSteps");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  /* ---------- 発売日カレンダー出力（.ics） ----------
+     生成器が data-ics 属性つきボタン（日にち確定の商品のみ有効）を出力する。
+     クリックで、その商品の発売日（終日イベント）の .ics をクライアント側で
+     生成してダウンロードする。日にち未確定（dateText）の商品には
+     無効ボタン＋案内文が出力され、.ics は作られない。 */
+  function icsEscape(s) {
+    return String(s == null ? "" : s)
+      .replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+  }
+  function icsFold(line) {
+    var out = "";
+    while (line.length > 70) { out += line.slice(0, 70) + "\r\n "; line = line.slice(70); }
+    return out + line;
+  }
+  function icsDate(d) { return d.replace(/-/g, ""); } // YYYY-MM-DD -> YYYYMMDD
+  function icsNextDay(d) {
+    var t = new Date(d + "T00:00:00Z");
+    t.setUTCDate(t.getUTCDate() + 1);
+    return t.toISOString().slice(0, 10).replace(/-/g, "");
+  }
+  function icsStamp() {
+    return new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  }
+  document.addEventListener("click", function (e) {
+    var b = (e.target && e.target.closest) ? e.target.closest("[data-ics]") : null;
+    if (!b || b.disabled) return;
+    var date = b.getAttribute("data-ics-date"),
+        title = b.getAttribute("data-ics-title") || "",
+        id = b.getAttribute("data-ics-id") || "",
+        price = b.getAttribute("data-ics-price") || "",
+        url = b.getAttribute("data-ics-url") || "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
+    var desc = "発売日です。\n商品ページ: " + url + (price ? "\n価格: " + Number(price).toLocaleString("ja-JP") + "円（税込）" : "");
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//KIDULTIA//Release Calendar//JA",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:" + id + "-" + icsDate(date) + "@kidultia.com",
+      "DTSTAMP:" + icsStamp(),
+      "DTSTART;VALUE=DATE:" + icsDate(date),
+      "DTEND;VALUE=DATE:" + icsNextDay(date),
+      "SUMMARY:" + icsEscape(title),
+      "DESCRIPTION:" + icsEscape(desc),
+      "URL:" + url,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+    var ics = lines.map(icsFold).join("\r\n") + "\r\n";
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var objUrl = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = objUrl;
+    a.download = "kidultia-" + id + "-" + icsDate(date) + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
+    kdEvent("calendar_export", { content_type: "product", content_id: id });
+  });
+
+  /* ---------- 読者評価（helpful_vote） ----------
+     商品・記事個別ページ下部の評価UI。送信は同一ページで1回まで。
+     helpful_vote は helped_action に算入しない（別集計）。 */
+  document.querySelectorAll("[data-helpful-vote]").forEach(function (box) {
+    var ctype = box.getAttribute("data-content-type") || "",
+        cid = box.getAttribute("data-content-id") || "";
+    box.querySelectorAll("[data-vote]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (box.getAttribute("data-voted")) return;
+        box.setAttribute("data-voted", "1");
+        kdEvent("helpful_vote", {
+          vote: btn.getAttribute("data-vote"),
+          content_type: ctype,
+          content_id: cid
+        });
+        box.innerHTML = '<p class="helpful-thanks">ありがとうございます。編集部の参考にします。</p>';
+      });
+    });
+  });
+
+  /* ---------- 固定の1問（helped_check） ----------
+     「この情報で、買い方は変わりましたか？」を全ページ同じ文面で聞く。
+     「助けた人数」（北極星）の確認済みカウントの入口。回答は同一ページで1回まで。
+     helped_check は現時点では helped_action に算入せず、GA4で別集計する。 */
+  document.querySelectorAll("[data-helped-check]").forEach(function (box) {
+    var ctype = box.getAttribute("data-content-type") || "",
+        cid = box.getAttribute("data-content-id") || "";
+    box.querySelectorAll("[data-helped]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (box.getAttribute("data-answered")) return;
+        box.setAttribute("data-answered", "1");
+        kdEvent("helped_check", {
+          answer: btn.getAttribute("data-helped"),
+          content_type: ctype,
+          content_id: cid
+        });
+        box.innerHTML = '<p class="helpful-thanks">ありがとうございます。あなたの答えが、次のファンを助ける情報になります。</p>';
+      });
+    });
+  });
+})();

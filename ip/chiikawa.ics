@@ -1,0 +1,83 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KIDULTIA//IP//JA
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KIDULTIA ちいかわ
+BEGIN:VEVENT
+UID:chiikawa-clinic-popup-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261127
+SUMMARY:期間限定ショップ『ちいかわクリニック』
+DESCRIPTION:キデイランド（ちいかわらんど含む全国19か所）／2026年11月27日(金)〜（終了日は会場により異なる。東京駅一番街〜12月24日、ギンザミライミュージアム〜12月27日、名古屋PARCO〜12月20日、キデイランド大阪梅田店POP UP〜12月9日、キデイランド広島パルコ店POP UP〜2027年1月6日、アピア（札幌）〜2027年1月5日、アミュプラザくまもと〜2027年1月11日。ちいかわらんど11店舗は終了日未定）／出典：https://chiikawa-info.jp/p26/chiikawaclinic/
+URL:https://kidultia.com/retail/chiikawa-clinic-popup-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:seven-chiikawa-fair-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261203
+SUMMARY:セブン-イレブン×ちいかわ『冬もちいかわとワクワクしよっ！』コラボフェア
+DESCRIPTION:セブン-イレブン／2026年12月3日(木)より順次開催（フェア全体の終了日は公式発表に明記なし）／出典：https://www.sej.co.jp/company/news_release/news/2026/20261124.html
+URL:https://kidultia.com/retail/seven-chiikawa-fair-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:chiikawa-stamp-rally-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261226
+SUMMARY:ちいかわ LINEスタンプラリーキャンペーン
+DESCRIPTION:セブン-イレブン／2026年12月26日(土)〜2027年1月4日(月)（実施時間5:00〜21:59、引換締切2027年1月6日）／出典：https://www.sej.co.jp/company/news_release/news/2026/20261124.html
+URL:https://kidultia.com/retail/chiikawa-stamp-rally-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:chiikawa-stamp-rally-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20270104
+SUMMARY:ちいかわ LINEスタンプラリーキャンペーン
+DESCRIPTION:セブン-イレブン／2026年12月26日(土)〜2027年1月4日(月)（実施時間5:00〜21:59、引換締切2027年1月6日）／出典：https://www.sej.co.jp/company/news_release/news/2026/20261124.html
+URL:https://kidultia.com/retail/chiikawa-stamp-rally-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:seven-chiikawa-x-cp-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261203
+SUMMARY:セブン-イレブン公式X フォロー＆引用ポストキャンペーン
+DESCRIPTION:セブン-イレブン／2026年12月3日(木)〜12月9日(水)／出典：https://www.sej.co.jp/company/news_release/news/2026/20261124.html
+URL:https://kidultia.com/retail/seven-chiikawa-x-cp-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:seven-chiikawa-x-cp-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20261209
+SUMMARY:セブン-イレブン公式X フォロー＆引用ポストキャンペーン
+DESCRIPTION:セブン-イレブン／2026年12月3日(木)〜12月9日(水)／出典：https://www.sej.co.jp/company/news_release/news/2026/20261124.html
+URL:https://kidultia.com/retail/seven-chiikawa-x-cp-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:anymy-chiikawa-cp-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:エニマイチャンス賞キャンペーン（エニマイくじ ちいかわ連動）
+DESCRIPTION:株式会社レッグス（エニマイくじ）／応募期間は2027年1月11日(月・祝)23:59まで（くじ発売は2026年12月12日〜）／出典：https://prtimes.jp/main/html/rd/p/000000075.000138299.html
+URL:https://kidultia.com/retail/anymy-chiikawa-cp-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:anymy-chiikawa-cp-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20270111
+SUMMARY:エニマイチャンス賞キャンペーン（エニマイくじ ちいかわ連動）
+DESCRIPTION:株式会社レッグス（エニマイくじ）／応募期間は2027年1月11日(月・祝)23:59まで（くじ発売は2026年12月12日〜）／出典：https://prtimes.jp/main/html/rd/p/000000075.000138299.html
+URL:https://kidultia.com/retail/anymy-chiikawa-cp-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:chiikawamarket-clinic-novelty-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261127
+SUMMARY:ちいかわマーケット『ちいかわクリニック』購入特典
+DESCRIPTION:ちいかわマーケット（公式通販）／2026年11月27日(金)11:00〜（いずれも数量に達し次第終了）／出典：https://chiikawa-info.jp/p26/chiikawaclinic/
+URL:https://kidultia.com/retail/chiikawamarket-clinic-novelty-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:chiikawa-escape-home-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261109
+SUMMARY:『映画ちいかわ』東京メトロ脱出ゲーム「おうちで遊べる版」
+DESCRIPTION:ESCAPE株式会社（販売：ローソンメトロス11店舗／ESCAPE.ID郵送販売）／プレイ期間 2026年11月9日(月)〜2027年2月28日(日)（キットは2026年11月4日より郵送販売開始、ローソンメトロス11店舗では11月9日より店頭販売）／出典：https://prtimes.jp/main/html/rd/p/000000192.000148619.html
+URL:https://kidultia.com/retail/chiikawa-escape-home-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:chiikawa-escape-home-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20270228
+SUMMARY:『映画ちいかわ』東京メトロ脱出ゲーム「おうちで遊べる版」
+DESCRIPTION:ESCAPE株式会社（販売：ローソンメトロス11店舗／ESCAPE.ID郵送販売）／プレイ期間 2026年11月9日(月)〜2027年2月28日(日)（キットは2026年11月4日より郵送販売開始、ローソンメトロス11店舗では11月9日より店頭販売）／出典：https://prtimes.jp/main/html/rd/p/000000192.000148619.html
+URL:https://kidultia.com/retail/chiikawa-escape-home-2026/
+END:VEVENT
+END:VCALENDAR

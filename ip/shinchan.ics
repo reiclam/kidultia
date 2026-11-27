@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KIDULTIA//IP//JA
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KIDULTIA クレヨンしんちゃん
+BEGIN:VEVENT
+UID:3coins-shinchan-happybox-s@kidultia.com
+DTSTART;VALUE=DATE:20261118
+SUMMARY:クレヨンしんちゃん HAPPY BOX 2027｜PAL CLOSET限定
+DESCRIPTION:3COINS／予約販売期間 2026年11月18日（水）～12月21日（月）12:00まで／出典：https://www.palcloset.jp/display/article/detail/?acd=2611133co_001
+URL:https://kidultia.com/retail/3coins-shinchan-happybox/
+END:VEVENT
+BEGIN:VEVENT
+UID:3coins-shinchan-happybox-e@kidultia.com
+DTSTART;VALUE=DATE:20261221
+SUMMARY:クレヨンしんちゃん HAPPY BOX 2027｜PAL CLOSET限定
+DESCRIPTION:3COINS／予約販売期間 2026年11月18日（水）～12月21日（月）12:00まで／出典：https://www.palcloset.jp/display/article/detail/?acd=2611133co_001
+URL:https://kidultia.com/retail/3coins-shinchan-happybox/
+END:VEVENT
+BEGIN:VEVENT
+UID:cinemaparade-selection1999-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261126
+SUMMARY:新シリーズ「シネマセレクション1999」発売（ケロリンコラボ同時発売）
+DESCRIPTION:双葉社（シネマパレード）／2026年11月26日(木)「いいふろの日」より発売（終了日は公式発表に明記なし）／出典：https://prtimes.jp/main/html/rd/p/000001156.000014531.html
+URL:https://kidultia.com/retail/cinemaparade-selection1999-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:nijigennomori-shinchan-room-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261013
+SUMMARY:GRAND CHARIOT 北斗七星135° クレヨンしんちゃんコラボルーム「選べる宿泊特典」
+DESCRIPTION:ニジゲンノモリ／2026年10月13日(火)～2027年春（予定）／出典：https://www.nijigennomori.com/2026/10/08/nijigennomori-583/
+URL:https://kidultia.com/retail/nijigennomori-shinchan-room-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:travelmin-shinchan-cp2-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261001
+SUMMARY:「トラベルミンシリーズをもってお出かけだゾ！！」キャンペーン第2弾
+DESCRIPTION:エーザイ（トラベルミン）／キャンペーン第2弾の応募は2026年12月18日(金)17時まで／出典：https://www.shinchan-app.jp/?utm_source=website&utm_medium=banner&utm_campaign=tvasahi_shinchan
+URL:https://kidultia.com/retail/travelmin-shinchan-cp2-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:travelmin-shinchan-cp2-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20261218
+SUMMARY:「トラベルミンシリーズをもってお出かけだゾ！！」キャンペーン第2弾
+DESCRIPTION:エーザイ（トラベルミン）／キャンペーン第2弾の応募は2026年12月18日(金)17時まで／出典：https://www.shinchan-app.jp/?utm_source=website&utm_medium=banner&utm_campaign=tvasahi_shinchan
+URL:https://kidultia.com/retail/travelmin-shinchan-cp2-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:shinchan-fb-present-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20261221
+SUMMARY:クレヨンしんちゃん公式Facebook プレゼントキャンペーン（ぶりぶりざえもん名言カレンダー2027）
+DESCRIPTION:クレヨンしんちゃん公式（双葉社）／応募締切 2026年12月21日(月)12:00（公式Facebook投稿 2026-11-23）／出典：https://www.facebook.com/shinchan.japan/posts/pfbid02M2n5H28MsRZ4NNVkvXH6DCcTtGoThA32wxARJNFxoq1nHaH2fiAg1Vimq4dKA4TFl
+URL:https://kidultia.com/retail/shinchan-fb-present-2026/
+END:VEVENT
+END:VCALENDAR

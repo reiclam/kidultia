@@ -1,0 +1,90 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KIDULTIA//IP//JA
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KIDULTIA サンリオ
+BEGIN:VEVENT
+UID:p1@kidultia.com
+DTSTART;VALUE=DATE:20261221
+SUMMARY:ポチャッコのふんわりレシピ
+DESCRIPTION:株式会社リーメント／1\,595円（税込）／販売先：玩具・雑貨店、キャラクターショップ等／出典：https://www.re-ment.co.jp/product/r70174
+URL:https://kidultia.com/goods/p1/
+END:VEVENT
+BEGIN:VEVENT
+UID:p6@kidultia.com
+DTSTART;VALUE=DATE:20261214
+SUMMARY:ハローキティ ひみつのROOM TOUR
+DESCRIPTION:株式会社リーメント／1\,650円（税込）／販売先：玩具・雑貨店、キャラクターショップ等／出典：https://www.re-ment.co.jp/product/r70129
+URL:https://kidultia.com/goods/p6/
+END:VEVENT
+BEGIN:VEVENT
+UID:p44@kidultia.com
+DTSTART;VALUE=DATE:20261022
+SUMMARY:回転マスコット付きボールペン／サンリオキャラクターズ
+DESCRIPTION:株式会社カミオジャパン／748円（税込）／販売先：全国のキャラクター商品取り扱い売り場、雑貨専門店、ファンシーショップ、公式通販「カミオジャパンショップ」／出典：https://www.sanrio.co.jp/news/goods/mx-kamiojapan-20261020/
+URL:https://kidultia.com/goods/p44/
+END:VEVENT
+BEGIN:VEVENT
+UID:p69@kidultia.com
+DTSTART;VALUE=DATE:20261102
+SUMMARY:スクエアハンドル付きステンレスマグボトル マイメロディ
+DESCRIPTION:スケーター株式会社／3\,850円（税込）／販売先：スケーター公式オンラインショップ（本店・楽天店）、全国の専門店・雑貨店・量販店など／出典：https://www.skater-onlineshop.com/shop/g/g4973307763465/
+URL:https://kidultia.com/goods/p69/
+END:VEVENT
+BEGIN:VEVENT
+UID:p83@kidultia.com
+DTSTART;VALUE=DATE:20250717
+SUMMARY:デイリーパスケース エンジェル（マイメロディ／クロミ）
+DESCRIPTION:株式会社マリモクラフト／2\,640円（税込）／販売先：マリモクラフト公式オンラインショップ、雑貨販売店・キャラクターショップ・ファンシーグッズショップ／出典：https://marimocraft-shop.com/shops/mymelody50th_kuromi20th
+URL:https://kidultia.com/goods/p83/
+END:VEVENT
+BEGIN:VEVENT
+UID:p158@kidultia.com
+DTSTART;VALUE=DATE:20261130
+SUMMARY:LITTLE TWIN STARS ほしぞらトゥインクルストーリー
+DESCRIPTION:株式会社リーメント／1\,870円（税込）／販売先：玩具・雑貨店、キャラクターショップ等／出典：https://re-ment.co.jp/product/r70059
+URL:https://kidultia.com/goods/p158/
+END:VEVENT
+BEGIN:VEVENT
+UID:p189@kidultia.com
+DTSTART;VALUE=DATE:20261204
+SUMMARY:Happyくじ『Sanrio characters Holiday Collection 2026』
+DESCRIPTION:株式会社サニーサイドアップ（Happyくじ）／880円（税込）／販売先：ローソン、ファミリーマート、ローソンストア100、ミニストップ、書店・ホビーショップ、イトーヨーカドーなど／出典：https://www.h-kuji.com/goods/sanrio-holiday2026/
+URL:https://kidultia.com/goods/p189/
+END:VEVENT
+BEGIN:VEVENT
+UID:sanrio-xmas-novelty-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261120
+SUMMARY:クリスマス限定ノベルティ「キラキラチャーム」プレゼント
+DESCRIPTION:サンリオショップ／配付開始：11月20日（金） ※サンリオオンラインショップは同日10:00～／※数量限定のため、なくなり次第終了です。／出典：https://www.sanrio.co.jp/news/shop/mx-xmas-novelty-20261113/?id=i5
+URL:https://kidultia.com/retail/sanrio-xmas-novelty-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:loft-cinnamoroll-popup-shibuya-s@kidultia.com
+DTSTART;VALUE=DATE:20261121
+SUMMARY:シナモロール＆シナモエンジェルス POP-UP STORE in 渋谷ロフト
+DESCRIPTION:ロフト／11月21日(土)～12月9日(水) ※最終日は午後6時に閉場／出典：https://www.loft.co.jp/shop_list/info.php?info_id=720551&shop_id=189
+URL:https://kidultia.com/retail/loft-cinnamoroll-popup-shibuya/
+END:VEVENT
+BEGIN:VEVENT
+UID:loft-cinnamoroll-popup-shibuya-e@kidultia.com
+DTSTART;VALUE=DATE:20261209
+SUMMARY:シナモロール＆シナモエンジェルス POP-UP STORE in 渋谷ロフト
+DESCRIPTION:ロフト／11月21日(土)～12月9日(水) ※最終日は午後6時に閉場／出典：https://www.loft.co.jp/shop_list/info.php?info_id=720551&shop_id=189
+URL:https://kidultia.com/retail/loft-cinnamoroll-popup-shibuya/
+END:VEVENT
+BEGIN:VEVENT
+UID:thankyo-pompompurin-s@kidultia.com
+DTSTART;VALUE=DATE:20261118
+SUMMARY:デビュー30周年「ポムポムプリン」限定アイテム
+DESCRIPTION:サンキューマート／WEB先行予約：2026年11月18日（水）12:00～（各商品上限数に達し次第、受付終了）／店頭販売：2026年12月中旬より、店舗毎・アイテム毎に入荷順次販売／出典：https://thankyoumart.jp/blogs/news/pompompurin-sanrio
+URL:https://kidultia.com/retail/thankyo-pompompurin/
+END:VEVENT
+BEGIN:VEVENT
+UID:kiddyland-littletwinstars-dreamy2-s@kidultia.com
+DTSTART;VALUE=DATE:20261204
+SUMMARY:Little Twin Stars～Dreamy journey2～
+DESCRIPTION:キデイランド／2026年12月4日(金)～開催／出典：https://www.kiddyland.co.jp/event/202612littletwinstars/
+URL:https://kidultia.com/retail/kiddyland-littletwinstars-dreamy2/
+END:VEVENT
+END:VCALENDAR

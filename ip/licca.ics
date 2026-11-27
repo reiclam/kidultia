@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KIDULTIA//IP//JA
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KIDULTIA リカちゃん
+BEGIN:VEVENT
+UID:licca-stella-cookies-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261106
+SUMMARY:ステラおばさんのクッキー×リカちゃん コラボクッキーが11月6日（金）より発売！
+DESCRIPTION:ステラおばさんのクッキー（全国の店舗）／2026年11月6日（金）から12月27日（日）までの期間限定／出典：https://licca.takaratomy.co.jp/official/archives/3744/
+URL:https://kidultia.com/retail/licca-stella-cookies-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:licca-stella-cookies-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20261227
+SUMMARY:ステラおばさんのクッキー×リカちゃん コラボクッキーが11月6日（金）より発売！
+DESCRIPTION:ステラおばさんのクッキー（全国の店舗）／2026年11月6日（金）から12月27日（日）までの期間限定／出典：https://licca.takaratomy.co.jp/official/archives/3744/
+URL:https://kidultia.com/retail/licca-stella-cookies-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:licca-kenvue-selfcare-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261101
+SUMMARY:「リカちゃん 私のセルフケアキャンペーン」開催！Kenvueの6ブランドを横断したレシート応募キャンペーン
+DESCRIPTION:全国の対象商品取扱店（リステリン®／バンドエイド®／ジョンソン®ボディケア／ニュートロジーナ®／ジョンソン®ベビー／アビーノ®ベビー）／2026年11月1日（日）0:00～12月31日（木）23:59／出典：https://licca.takaratomy.co.jp/official/archives/3772/
+URL:https://kidultia.com/retail/licca-kenvue-selfcare-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:licca-kenvue-selfcare-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20261231
+SUMMARY:「リカちゃん 私のセルフケアキャンペーン」開催！Kenvueの6ブランドを横断したレシート応募キャンペーン
+DESCRIPTION:全国の対象商品取扱店（リステリン®／バンドエイド®／ジョンソン®ボディケア／ニュートロジーナ®／ジョンソン®ベビー／アビーノ®ベビー）／2026年11月1日（日）0:00～12月31日（木）23:59／出典：https://licca.takaratomy.co.jp/official/archives/3772/
+URL:https://kidultia.com/retail/licca-kenvue-selfcare-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:takaratomymall-licca-point10-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20261218
+SUMMARY:タカラトミーモール リカちゃん対象商品 ポイント10倍キャンペーン
+DESCRIPTION:タカラトミーモール／12/18 23:59まで（開始日は公式ページに明記なし）／出典：https://takaratomymall.jp/shop/goods/search.aspx?all=0&category=Licca&max_price=10000&optionalcategory=collect&min_price=1000&ps=40&sort=rd&ismodesmartphone=off&search=true
+URL:https://kidultia.com/retail/takaratomymall-licca-point10-2026/
+END:VEVENT
+END:VCALENDAR
