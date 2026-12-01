@@ -315,3 +315,39 @@ KIDULTIA v2 — 共通インタラクション
     });
   });
 })();
+
+/* ロゴサウンド（テーマソング『大人ですが、何か？』のサビ）。ブラウザの仕様で開いた瞬間には鳴らせないため、最初のタップ／クリックで1回だけ鳴らす。1回の訪問（セッション）につき1回まで。フッターのボタンでオフにできる。 */
+(function () {
+  var KEY = "kidultia_sound";
+  var played = false;
+  try { played = sessionStorage.getItem("kidultia_logo_played") === "1"; } catch (e) {}
+  function enabled() {
+    try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; }
+  }
+  var audio = null;
+  function play() {
+    if (!audio) { audio = new Audio("/assets/audio/logo.mp3"); audio.volume = 0.7; }
+    audio.currentTime = 0;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function onFirstTap() {
+    if (played || !enabled()) return;
+    played = true;
+    try { sessionStorage.setItem("kidultia_logo_played", "1"); } catch (e) {}
+    play();
+  }
+  document.addEventListener("pointerdown", onFirstTap, { once: false });
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("logoSoundBtn");
+    if (!btn) return;
+    function label() { btn.textContent = enabled() ? "♪ ロゴサウンド：オン" : "♪ ロゴサウンド：オフ"; }
+    label();
+    btn.addEventListener("click", function () {
+      var next = !enabled();
+      try { localStorage.setItem(KEY, next ? "on" : "off"); } catch (e) {}
+      label();
+      if (next) { played = true; try { sessionStorage.setItem("kidultia_logo_played", "1"); } catch (e) {} play(); }
+    });
+  });
+})();
