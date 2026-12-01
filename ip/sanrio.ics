@@ -60,6 +60,13 @@ DESCRIPTION:株式会社マッシュスタイルラボ（sanrio house）／3\,52
 URL:https://kidultia.com/goods/p198/
 END:VEVENT
 BEGIN:VEVENT
+UID:p200@kidultia.com
+DTSTART;VALUE=DATE:20261228
+SUMMARY:サンリオキャラクターズ もちマロチョコチャーム&チョコマシュマロ
+DESCRIPTION:バンダイ（キャンディ事業部）／396円（税込）／販売先：全国量販店の菓子売場等／出典：https://www.bandai.co.jp/candy/products/2026/4570117928352000.html
+URL:https://kidultia.com/goods/p200/
+END:VEVENT
+BEGIN:VEVENT
 UID:sanrio-xmas-novelty-2026-s@kidultia.com
 DTSTART;VALUE=DATE:20261120
 SUMMARY:クリスマス限定ノベルティ「キラキラチャーム」プレゼント
