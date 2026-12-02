@@ -67,6 +67,13 @@ DESCRIPTION:バンダイ（キャンディ事業部）／396円（税込）／�
 URL:https://kidultia.com/goods/p200/
 END:VEVENT
 BEGIN:VEVENT
+UID:p202@kidultia.com
+DTSTART;VALUE=DATE:20261201
+SUMMARY:サンリオキャラクターズ 2WAYボトルカバー
+DESCRIPTION:粧美堂株式会社／1\,320円（税込）／販売先：粧美堂公式オンラインストア「粧美堂ONLINE STORE」／出典：https://prtimes.jp/main/html/rd/p/000000464.000057928.html
+URL:https://kidultia.com/goods/p202/
+END:VEVENT
+BEGIN:VEVENT
 UID:sanrio-xmas-novelty-2026-s@kidultia.com
 DTSTART;VALUE=DATE:20261120
 SUMMARY:クリスマス限定ノベルティ「キラキラチャーム」プレゼント
@@ -100,5 +107,12 @@ DTSTART;VALUE=DATE:20261204
 SUMMARY:Little Twin Stars～Dreamy journey2～
 DESCRIPTION:キデイランド／2026年12月4日(金)～開催／出典：https://www.kiddyland.co.jp/event/202612littletwinstars/
 URL:https://kidultia.com/retail/kiddyland-littletwinstars-dreamy2/
+END:VEVENT
+BEGIN:VEVENT
+UID:andst-sanrio-collab9-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261211
+SUMMARY:サンリオキャラクターズ×アダストリア9ブランド コラボ第9弾 ホリデーコレクション
+DESCRIPTION:and ST（アダストリア）／2026年12月11日（金）10:00～順次発売。店舗限定ショッピングバッグは先着・なくなり次第終了（終了日は公式発表に明記なし）／出典：https://www.jiji.com/jc/article?g=prt&k=000003380.000001304
+URL:https://kidultia.com/retail/andst-sanrio-collab9-2026/
 END:VEVENT
 END:VCALENDAR
