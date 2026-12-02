@@ -460,3 +460,23 @@ footer{margin-top:80px;border-top:1px solid var(--line);background:var(--surface
 .oshi-btn.on{background:var(--pink-deep,#c2547a);color:#fff}
 .oshi-off{display:none!important}
 .hero-credit{max-width:1060px;margin:8px auto 0;padding:0 4px;text-align:right;font-size:11px;color:var(--muted);letter-spacing:.05em}
+
+/* ---- v5: 約束ブロック／入口タイル／決着段階／シート（2026-12-02） ---- */
+.promise-box{border:1px solid var(--line);background:var(--surface);padding:22px 24px;margin:26px 0 6px}
+.promise-box .promise-lead{font-family:"Shippori Mincho B1",serif;font-size:22px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.promise-box ul{margin:0;padding-left:20px;line-height:2}
+.promise-box .promise-note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.pr-box{border:1px solid var(--accent);background:var(--surface2);padding:14px 16px;font-size:14px;line-height:1.8}
+.afil-card{display:flex;gap:18px;border:1px solid var(--line);background:var(--surface);padding:18px;margin:0 0 18px}
+.afil-card img{width:180px;height:180px;object-fit:contain;display:block;background:#fff}
+.afil-card h3{margin:0 0 8px;font-size:17px}
+.afil-price{font-size:20px;font-weight:700;color:var(--accent);margin:0 0 4px}
+.afil-price span{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.afil-shop{font-size:12px;color:var(--muted);margin:0 0 10px}
+.sheet-box{border:2px solid var(--ink);padding:22px 24px;background:#fff;color:#1D1712;max-width:680px;margin:0 auto 20px}
+.sheet-title{font-size:11px;letter-spacing:.3em;color:#A96F7E}
+.sheet-month{font-family:"Shippori Mincho B1",serif;font-size:20px;font-weight:700;margin:6px 0 14px}
+.sheet-row{border-bottom:1px solid #B4A696;padding:16px 2px 8px;font-size:13px;min-height:44px}
+.sheet-note{font-size:11px;color:#8B7E72;margin:12px 0 0}
+@media (max-width:640px){.afil-card{flex-direction:column}.afil-card img{width:100%;height:auto;max-height:240px}}
+@media print{header,footer,.no-print,.crumbs{display:none!important}body{background:#fff}.sheet-box{border-color:#000}}
