@@ -7,7 +7,7 @@ KIDULTIA — Service Worker
     サービス指定の Service Worker への差し替え／統合が必要
     （アカウント登録・初期化スニペットは親側で実施）
 ============================================================ */
-var CACHE_NAME = "kidultia-v2-35";
+var CACHE_NAME = "kidultia-v2-36";
 var PRECACHE_URLS = [
   "/",
   "/goods/",
