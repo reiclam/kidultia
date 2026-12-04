@@ -20,7 +20,7 @@ KIDULTIA v2 — 共通インタラクション
     return d[0] + "." + d[1] + "." + d[2] + (p.released ? "発売（発売中）" : "発売");
   }
   function thumb(p, label) {
-    if (p.photo) return '<img src="/' + esc(p.photo) + '" alt="' + esc(label || p.name) + '" loading="lazy" />' + (p.photoCredit ? '<span class="img-credit">' + esc(p.photoCredit) + '</span>' : '');
+    if (p.photo) return '<img src="/' + esc(p.photo) + '" alt="' + esc(label || p.name) + '" loading="lazy" />' + (p.photoCredit ? '<span class="img-credit">' + (p.photoCreditUrl ? '<a href="' + esc(p.photoCreditUrl) + '" target="_blank" rel="noopener">' + esc(p.photoCredit) + '</a>' : esc(p.photoCredit)) + '</span>' : '');
     if (typeof thumbType === "function") return thumbType(p);
     if (typeof thumbSVG === "function") return thumbSVG(p.thumb, label || p.name, p.id);
     return "";

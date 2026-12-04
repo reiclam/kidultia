@@ -196,7 +196,7 @@ var CAMPAIGN_TYPE_EN = {
    c : キャンペーンオブジェクト { id, retailer, type, characters } */
 function thumbRetail(c) {
   c = c || {};
-  if (c.photo) return '<img src="/' + c.photo + '" alt="" loading="lazy" />' + (c.photoCredit ? '<span class="img-credit">' + c.photoCredit + '</span>' : '');
+  if (c.photo) return '<img src="/' + c.photo + '" alt="" loading="lazy" />' + (c.photoCredit ? '<span class="img-credit">' + (c.photoCreditUrl ? '<a href="' + c.photoCreditUrl + '" target="_blank" rel="noopener">' + c.photoCredit + '</a>' : c.photoCredit) + '</span>' : '');
   var seed = (c.id || "") + "|" + (c.retailer || "") + "|retail";
   var tone = TYPE_TONES[kdHash(seed) % TYPE_TONES.length];
   var bg = tone[0], panel = tone[1], ink = TYPE_INK;
