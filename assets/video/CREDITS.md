@@ -12,3 +12,4 @@
 | v003 | 赤いガムボールマシン（テーマイメージ） | https://www.pexels.com/photo/6708775/ | RDNE Stock project / Pexels |
 | v004 | 本棚に並ぶぬいぐるみ（テーマイメージ） | https://www.pexels.com/photo/36873353/ | Nguyễn Tiến Thịnh / Pexels |
 | v005 | 初代ゲームボーイ（30周年の原点を想起させるテーマイメージ。ポケモンの公式画像は広報事務局から使用を辞退されているため、商品・キャラ画像は使っていない） | https://www.pexels.com/photo/19658253/ | William Warby / Pexels |
+| v006 | にじさんじ「Happiness Gifts ～ウィンターデート2026～」アクリルスタンド公式発表画像 | ANYCOLOR株式会社 公式プレスリリース（PR TIMES）より。サイト内 assets/photos/bf-p208.jpg | 画像提供：ANYCOLOR株式会社 |
