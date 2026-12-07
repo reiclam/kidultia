@@ -58,7 +58,10 @@ KIDULTIA v2 — 共通インタラクション
   /* official_link_click：「公式情報を見る」「公式ショップで見る」（data-official-link 属性つき）のクリック時に発火 */
   document.addEventListener("click", function (e) {
     var a = (e.target && e.target.closest) ? e.target.closest("a[data-official-link]") : null;
-    if (a) kdEvent("official_link_click");
+    if (a) {
+      kdEvent("official_link_click");
+      kdEvent("affiliate_click", { site: "kidultia", program_name: "official", link_position: "official_link" });
+    }
   });
 
   /* ---------- お気に入り（localStorage） ---------- */
