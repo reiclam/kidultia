@@ -56,8 +56,8 @@ nav.main-nav a:hover{color:var(--pink-deep)}
 
 /* hero */
 .hero{margin:38px auto 0;max-width:1060px;padding:0 20px}
-.hero-card{display:block;position:relative;border-radius:0;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;background:var(--surface2)}
-.hero-card img{width:100%;height:min(48vh,440px);object-fit:cover;object-position:center 30%}
+.hero-card{display:block;position:relative;border-radius:6px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;background:var(--surface2)}
+.hero-card img{width:100%;height:min(62vh,560px);object-fit:cover;object-position:center 30%}
 .hero-txt{display:block;position:absolute;left:0;right:0;bottom:0;padding:64px 28px 24px;background:linear-gradient(transparent,rgba(43,32,26,.72));color:#FFF9F2}
 .hero-txt .k{font-size:11px;letter-spacing:.34em;opacity:.85}
 .hero-txt h2{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(26px,6vw,44px);line-height:1.45;margin:8px 0 6px}
