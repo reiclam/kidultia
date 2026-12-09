@@ -462,6 +462,10 @@ h1, h2, h3 {
   font-weight: var(--weight-heavy);
 }
 
+.logo-box {
+  flex: none;
+}
+
 .tagline {
   margin-top: 5px;
   color: var(--white);
@@ -1344,6 +1348,12 @@ section.blk {
   font-weight: var(--weight-heavy);
 }
 
+/* ページ見出し・セクション見出しも意味の切れ目で改行する */
+.page-head .jp,
+.sec-head .jp {
+  word-break: auto-phrase;
+}
+
 .page-head .rule {
   width: 64px;
   height: 5px;
@@ -1528,12 +1538,33 @@ button.card {
     line-height: 1.7;
   }
 
-  /* スマホでは写真をボタンの前へ：ファーストビューに必ず商品写真を入れる */
+  /* スマホでは写真を見出しの直後へ：ファーストビューに商品写真を大きく入れる。
+     説明文（fan）と掲載件数は写真の下へ回す */
   .ip-hero-copy {
     display: contents;
   }
 
+  .ip-hero-copy > .latin {
+    order: 1;
+  }
+
+  .ip-hero-copy h1 {
+    order: 2;
+  }
+
+  .ip-hero-copy .promise {
+    order: 3;
+  }
+
   .ip-hero-photo {
+    order: 4;
+  }
+
+  .ip-hero-copy .ip-counts {
+    order: 5;
+  }
+
+  .ip-hero-copy .ip-fan {
     order: 6;
   }
 
@@ -1557,6 +1588,45 @@ button.card {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* IP索引のファーストビュー：推しIPの写真帯（各ハブの顔の写真を並べる） */
+.ip-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ip-band-item {
+  display: block;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  background: var(--white);
+  text-decoration: none;
+}
+
+.ip-band-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.ip-band-item > span {
+  display: block;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  padding: 6px 10px;
+}
+
+@media (max-width: 760px) {
+  .ip-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 }
 
 .card .body {
@@ -2620,6 +2690,27 @@ button.list-row:hover {
 .prod-hero .frame svg {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+}
+
+/* 実写真のときは、枠が写真のアスペクトをそのまま抱える（固定比率の白帯を作らない）。
+   背の高い写真だけ高さ上限で止める。プレート（SVG）の枠は従来どおり 16/10 */
+.art-hero .frame.frame-photo,
+.prod-hero .frame.frame-photo {
+  aspect-ratio: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.art-hero .frame.frame-photo img,
+.prod-hero .frame.frame-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 720px;
   object-fit: contain;
 }
 
@@ -4267,6 +4358,17 @@ footer button:focus-visible {
   .tagline {
     font-size: 9px;
     letter-spacing: .1em;
+  }
+
+  /* パンくずは折り返さず横スクロール：行頭に区切りの「›」だけが残る見え方を防ぐ */
+  .crumbs ol {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .crumbs li {
+    flex: none;
   }
 
   nav.main-nav {
