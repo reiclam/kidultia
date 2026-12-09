@@ -346,6 +346,15 @@ b {
 }
 
 
+/* 見出しは意味の切れ目で改行する（単語の途中では割らない） */
+h1, h2, h3 {
+  word-break: auto-phrase;
+}
+
+.h-nw {
+  white-space: nowrap;
+}
+
 /* ============================================================
    04. CAPSULE
    発売状態・価格表示専用
@@ -945,6 +954,7 @@ nav.main-nav button:hover {
 }
 
 .hero-photo figure {
+  position: relative;
   transform: rotate(2deg);
   border: 4px solid var(--ink);
   box-shadow: 12px 12px 0 var(--ink);
@@ -964,9 +974,9 @@ nav.main-nav button:hover {
 .hero-capsule {
   position: absolute;
   z-index: 2;
-  left: 0;
-  top: 16px;
-  transform: rotate(-4deg);
+  left: 12px;
+  bottom: 12px;
+  transform: rotate(-3deg);
 }
 
 .hero-credit {
@@ -1416,6 +1426,137 @@ button.card {
 .card.article-card .thumb img,
 .card.editorial-card .thumb img {
   object-fit: cover;
+}
+
+/* 小売カード：キャンペーンKVは枠いっぱいに見せる（レターボックスにしない） */
+.card.retail-card .thumb {
+  aspect-ratio: 16 / 10;
+}
+
+.card.retail-card .thumb img {
+  object-fit: cover;
+}
+
+.grid.retail-grid {
+  gap: 22px;
+}
+
+/* IPハブのファーストビュー：文章と、そのIPの商品写真を並べる */
+.ip-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.ip-hero-copy h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: var(--weight-heavy);
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.ip-hero-copy .ip-fan {
+  max-width: 34em;
+  line-height: 1.85;
+}
+
+.ip-hero-copy .ip-counts {
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+}
+
+.ip-hero-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.ip-hero-photo {
+  position: relative;
+  min-width: 0;
+}
+
+.ip-hero-photo figure {
+  position: relative;
+  margin: 0;
+  transform: rotate(2deg);
+  border: 4px solid var(--ink);
+  box-shadow: 12px 12px 0 var(--ink);
+  background: var(--white);
+}
+
+.ip-hero-photo figure a {
+  display: block;
+}
+
+.ip-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ip-hero-photo .hero-credit {
+  display: block;
+  margin-top: 22px;
+  padding: 5px 8px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  line-height: 1.6;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .ip-head {
+    padding: 24px 16px;
+  }
+
+  .ip-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ip-hero-copy .ip-fan {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* スマホでは写真をボタンの前へ：ファーストビューに必ず商品写真を入れる */
+  .ip-hero-copy {
+    display: contents;
+  }
+
+  .ip-hero-photo {
+    order: 6;
+  }
+
+  .ip-hero-btns {
+    order: 7;
+  }
+}
+
+/* IP索引カードの写真 */
+.ip-card-thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  background: var(--white);
+}
+
+.ip-card-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .card .body {
@@ -4218,8 +4359,9 @@ footer button:focus-visible {
   }
 
   .hero-capsule {
-    top: 8px;
-    left: 0;
+    top: auto;
+    left: 8px;
+    bottom: 8px;
   }
 
   .capsule {
