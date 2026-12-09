@@ -81,20 +81,6 @@ DESCRIPTION:サンリオショップ／配付開始：11月20日（金） ※サ
 URL:https://kidultia.com/retail/sanrio-xmas-novelty-2026/
 END:VEVENT
 BEGIN:VEVENT
-UID:loft-cinnamoroll-popup-shibuya-s@kidultia.com
-DTSTART;VALUE=DATE:20261121
-SUMMARY:シナモロール＆シナモエンジェルス POP-UP STORE in 渋谷ロフト
-DESCRIPTION:ロフト／11月21日(土)～12月9日(水) ※最終日は午後6時に閉場／出典：https://www.loft.co.jp/shop_list/info.php?info_id=720551&shop_id=189
-URL:https://kidultia.com/retail/loft-cinnamoroll-popup-shibuya/
-END:VEVENT
-BEGIN:VEVENT
-UID:loft-cinnamoroll-popup-shibuya-e@kidultia.com
-DTSTART;VALUE=DATE:20261209
-SUMMARY:シナモロール＆シナモエンジェルス POP-UP STORE in 渋谷ロフト
-DESCRIPTION:ロフト／11月21日(土)～12月9日(水) ※最終日は午後6時に閉場／出典：https://www.loft.co.jp/shop_list/info.php?info_id=720551&shop_id=189
-URL:https://kidultia.com/retail/loft-cinnamoroll-popup-shibuya/
-END:VEVENT
-BEGIN:VEVENT
 UID:thankyo-pompompurin-s@kidultia.com
 DTSTART;VALUE=DATE:20261118
 SUMMARY:デビュー30周年「ポムポムプリン」限定アイテム

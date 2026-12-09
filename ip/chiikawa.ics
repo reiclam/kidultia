@@ -32,20 +32,6 @@ DESCRIPTION:セブン-イレブン／2026年12月26日(土)〜2027年1月4日(�
 URL:https://kidultia.com/retail/chiikawa-stamp-rally-2026/
 END:VEVENT
 BEGIN:VEVENT
-UID:seven-chiikawa-x-cp-2026-s@kidultia.com
-DTSTART;VALUE=DATE:20261203
-SUMMARY:セブン-イレブン公式X フォロー＆引用ポストキャンペーン
-DESCRIPTION:セブン-イレブン／2026年12月3日(木)〜12月9日(水)／出典：https://www.sej.co.jp/company/news_release/news/2026/20261124.html
-URL:https://kidultia.com/retail/seven-chiikawa-x-cp-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:seven-chiikawa-x-cp-2026-e@kidultia.com
-DTSTART;VALUE=DATE:20261209
-SUMMARY:セブン-イレブン公式X フォロー＆引用ポストキャンペーン
-DESCRIPTION:セブン-イレブン／2026年12月3日(木)〜12月9日(水)／出典：https://www.sej.co.jp/company/news_release/news/2026/20261124.html
-URL:https://kidultia.com/retail/seven-chiikawa-x-cp-2026/
-END:VEVENT
-BEGIN:VEVENT
 UID:anymy-chiikawa-cp-2026-s@kidultia.com
 DTSTART;VALUE=DATE:20261212
 SUMMARY:エニマイチャンス賞キャンペーン（エニマイくじ ちいかわ連動）
