@@ -2667,6 +2667,24 @@ button.list-row:hover {
   font-weight: var(--weight-bold);
 }
 
+/* 記事ページの頭部（見出し→リード→写真）。
+   スマホでは写真をリードより前に出し、ファーストビューに入れる */
+.art-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.art-lead {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.9;
+  font-weight: var(--weight-bold);
+}
+
 .art-hero,
 .prod-hero {
   max-width: 1000px;
@@ -4604,10 +4622,20 @@ footer button:focus-visible {
   .art-head,
   .art-body,
   .art-hero,
+  .art-lead,
   .prod-hero,
   .prod-main {
     padding-left: 18px;
     padding-right: 18px;
+  }
+
+  /* 記事：スマホでは写真をリードより前へ（ファーストビューに写真を入れる） */
+  .art-top .art-hero {
+    order: 2;
+  }
+
+  .art-top .art-lead {
+    order: 3;
   }
 
   .art-body {

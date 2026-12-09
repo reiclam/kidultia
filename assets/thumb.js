@@ -4,11 +4,14 @@ KIDULTIA サムネイル生成（サーバー生成／クライアント共通�
 商品ビジュアルは、メーカー公式画像の使用許諾を申請中のため、
 イラストではなくタイポグラフィによる仮表示プレートにする。
 
+様式はブランドデザイン規定 v1「おもちゃ箱」に統一する：
+カプセル原色のベタ塗り地＋ゴシックのタイポグラフィ＋太い黒枠＋
+斜めの色帯＋黒帯。グラデーション・ベージュ・明朝は使わない。
+
 thumbType(item)
   item : 商品オブジェクト { id, maker, cat, character, name }
-  メーカー英字名を Playfair Display の大きなタイポグラフィで
-  見せる、雑誌の表紙のような意図のあるデザイン。
-  「公式画像 許諾申請中」の一文を小さく添える。
+  メーカー英字名をゴシックの大きなタイポグラフィで見せる。
+  下部の黒帯に「公式画像 許諾申請中」を白のゴシックで置く。
   商品に photo フィールドがある場合は呼び出し側が写真を優先する
   （thumbOrPhoto / productVisual / site.js の thumb が担当）。
 
@@ -55,19 +58,23 @@ var CAT_EN = {
   "バス・ビューティー": "BATH & BEAUTY",
   "その他": "SELECTED GOODS"
 };
-/* 背景トーン（クリーム〜グレージュ系。色数は絞り、種で微妙に変える） */
-var TYPE_TONES = [
-  ["#F7F2E9", "#EEE4D3"],
-  ["#F2EDE3", "#E6DCC9"],
-  ["#F5EDE7", "#EBDACE"],
-  ["#EDEBE3", "#DFDACB"],
-  ["#F4EEE1", "#E9DFC6"]
-];
-var TYPE_INK = "#463B31";
-var TYPE_ACCENT = "#A96F7E";
-var SERIF = "'Playfair Display',serif";
-var MINCHO = "'Shippori Mincho B1',serif";
-var GOTHIC = "'Zen Kaku Gothic New',sans-serif";
+/* おもちゃ箱プレートのパレット（規定 §2 のカプセル色のみ。地色は種で選ぶ） */
+var PLATE_FIELDS = ["#FFCF00", "#00A0E9", "#FF5FA2", "#00B16A", "#E60012"];
+var PLATE_INK = "#111111";
+/* 太い黒枠（写真の黒枠＋ハードシャドウの見せ方に揃える） */
+var PLATE_FRAME = '<rect x="8" y="8" width="384" height="284" fill="none" stroke="#111111" stroke-width="6"/>';
+var GOTHIC = "'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP','Zen Kaku Gothic New',sans-serif";
+
+/* 種からプレートの地色と文字色を決める（赤地のときだけ文字は白） */
+function kdPlate(seed) {
+  var field = PLATE_FIELDS[kdHash(seed) % PLATE_FIELDS.length];
+  return { field: field, ink: field === "#E60012" ? "#FFFFFF" : PLATE_INK };
+}
+/* 斜めの色帯：右上の角に、パレットで次の色を斜めに通す */
+function kdSlash(field) {
+  var next = PLATE_FIELDS[(PLATE_FIELDS.indexOf(field) + 1) % PLATE_FIELDS.length];
+  return '<polygon points="258,-5 332,-5 405,68 405,142" fill="' + next + '"/>';
+}
 
 function kdHash(s) {
   s = String(s == null ? "" : s);
@@ -86,13 +93,13 @@ function kdFit(text, fs, maxW, charW) {
   var est = String(text).length * fs * (charW || 0.62);
   return est > maxW ? ' textLength="' + maxW + '" lengthAdjust="spacingAndGlyphs"' : "";
 }
-/* 英字メーカー名を1〜2行に組む */
+/* 英字メーカー名を1〜2行に組む（ゴシック太字の幅に合わせたサイズ） */
 function kdMakerLines(en) {
   var len = en.length;
-  if (len <= 11) return { lines: [en], fs: 62 };
-  if (len <= 17) return { lines: [en], fs: 49 };
+  if (len <= 11) return { lines: [en], fs: 56 };
+  if (len <= 17) return { lines: [en], fs: 46 };
   var words = en.split(" ");
-  if (words.length < 2) return { lines: [en], fs: 40 };
+  if (words.length < 2) return { lines: [en], fs: 38 };
   var best = null;
   for (var i = 1; i < words.length; i++) {
     var a = words.slice(0, i).join(" "), b = words.slice(i).join(" ");
@@ -100,17 +107,15 @@ function kdMakerLines(en) {
     if (!best || score < best.score) best = { lines: [a, b], score: score };
   }
   var maxLen = Math.max(best.lines[0].length, best.lines[1].length);
-  best.fs = maxLen <= 12 ? 46 : maxLen <= 16 ? 40 : 34;
+  best.fs = maxLen <= 12 ? 44 : maxLen <= 16 ? 38 : 32;
   return best;
 }
 
 function thumbType(item) {
   item = item || {};
   var seed = (item.id || "") + "|" + (item.maker || "") + "|" + (item.cat || "");
-  var tone = TYPE_TONES[kdHash(seed) % TYPE_TONES.length];
-  var bg = tone[0], panel = tone[1], ink = TYPE_INK;
-  var uid = (kdHash(seed) % 1679616).toString(36);
-  var gid = "pg" + uid;
+  var plate = kdPlate(seed);
+  var field = plate.field, ink = plate.ink;
 
   var makerEn = MAKER_EN[item.maker] || "";
   var mainSvg, ghost;
@@ -118,44 +123,42 @@ function thumbType(item) {
     var ml = kdMakerLines(makerEn);
     ghost = makerEn.charAt(0);
     if (ml.lines.length === 1) {
-      mainSvg = '<text x="200" y="152" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ml.lines[0], ml.fs, 322) + '>' + kdEsc(ml.lines[0]) + '</text>';
+      mainSvg = '<text x="200" y="148" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ml.lines[0], ml.fs, 330, 0.68) + '>' + kdEsc(ml.lines[0]) + '</text>';
     } else {
       mainSvg = ml.lines.map(function (ln, i) {
-        return '<text x="200" y="' + (i === 0 ? 126 : 172) + '" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ln, ml.fs, 322) + '>' + kdEsc(ln) + '</text>';
+        return '<text x="200" y="' + (i === 0 ? 120 : 166) + '" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ln, ml.fs, 330, 0.68) + '>' + kdEsc(ln) + '</text>';
       }).join("");
     }
   } else {
-    /* 英字表記が未登録のメーカーは、和字の明朝で組む（タイポグラフィとして成立させる） */
+    /* 英字表記が未登録のメーカーは、和字のゴシックで組む（タイポグラフィとして成立させる） */
     var jp = String(item.maker || "KIDULTIA").replace(/株式会社|有限会社/g, "").replace(/（.*?）/g, "");
     ghost = "";
     var jfs = jp.length <= 5 ? 54 : jp.length <= 8 ? 42 : 32;
-    mainSvg = '<text x="200" y="150" text-anchor="middle" font-family="' + MINCHO + '" font-weight="700" font-size="' + jfs + '" letter-spacing="2" fill="' + ink + '"' + kdFit(jp, jfs, 318, 1.02) + '>' + kdEsc(jp) + '</text>';
+    mainSvg = '<text x="200" y="148" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="' + jfs + '" letter-spacing="2" fill="' + ink + '"' + kdFit(jp, jfs, 322, 1.02) + '>' + kdEsc(jp) + '</text>';
     ml = { lines: [jp] };
   }
   var twoLines = ml.lines.length > 1;
   var catEn = CAT_EN[item.cat] || "SELECTED GOODS";
-  var catY = twoLines ? 204 : 192;
+  var catY = twoLines ? 198 : 190;
   var charY = catY + 22;
 
   var s = '<svg viewBox="0 0 400 300" role="img" aria-label="' + kdEsc((item.name || "商品") + "（公式画像 許諾申請中）") + '" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">'
-    + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="' + bg + '"/><stop offset="1" stop-color="' + panel + '"/></linearGradient></defs>'
-    + '<rect width="400" height="300" fill="url(#' + gid + ')"/>'
-    + (ghost ? '<text x="322" y="246" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="235" fill="' + ink + '" opacity="0.055">' + kdEsc(ghost) + '</text>' : "")
-    + '<rect x="13" y="13" width="374" height="274" fill="none" stroke="' + ink + '" stroke-opacity="0.5" stroke-width="1.4"/>'
-    + '<rect x="19" y="19" width="362" height="262" fill="none" stroke="' + ink + '" stroke-opacity="0.22" stroke-width="0.8"/>'
-    /* 上部キッカー：誌名＋罫 */
-    + '<line x1="58" y1="53" x2="138" y2="53" stroke="' + ink + '" stroke-opacity="0.32" stroke-width="1"/>'
-    + '<line x1="262" y1="53" x2="342" y2="53" stroke="' + ink + '" stroke-opacity="0.32" stroke-width="1"/>'
-    + '<text x="200" y="58" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="13" letter-spacing="7" fill="' + ink + '" fill-opacity="0.8">KIDULTIA</text>'
-    + '<line x1="184" y1="72" x2="216" y2="72" stroke="' + TYPE_ACCENT + '" stroke-width="2.4"/>'
+    + '<rect width="400" height="300" fill="' + field + '"/>'
+    + kdSlash(field)
+    + (ghost ? '<text x="330" y="240" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="220" fill="' + ink + '" opacity="0.07">' + kdEsc(ghost) + '</text>' : "")
+    /* 下部：黒帯（枠より先に置き、枠の線が帯の上でも途切れないようにする） */
+    + '<rect x="0" y="240" width="400" height="60" fill="#111111"/>'
+    + PLATE_FRAME
+    /* 上部キッカー：誌名＋太い下線 */
+    + '<text x="200" y="58" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="14" letter-spacing="6" fill="' + ink + '">KIDULTIA.</text>'
+    + '<rect x="174" y="70" width="52" height="6" fill="' + ink + '"/>'
     /* 主役：メーカー名タイポグラフィ */
     + mainSvg
     /* カテゴリ（英字＋キャラクター名） */
-    + '<text x="200" y="' + catY + '" text-anchor="middle" font-family="' + SERIF + '" font-weight="500" font-size="13.5" letter-spacing="4" fill="' + ink + '" fill-opacity="0.78">' + kdEsc(catEn) + '</text>'
-    + (item.character ? '<text x="200" y="' + charY + '" text-anchor="middle" font-family="' + GOTHIC + '" font-size="12" letter-spacing="1" fill="' + ink + '" fill-opacity="0.62"' + kdFit(item.character, 12, 300, 1.0) + '>' + kdEsc(item.character) + '</text>' : "")
-    /* 下部：許諾申請中の表示 */
-    + '<text x="200" y="242" text-anchor="middle" font-family="' + SERIF + '" font-size="8.5" letter-spacing="2.6" fill="' + ink + '" fill-opacity="0.55">OFFICIAL IMAGE — PENDING PERMISSION</text>'
-    + '<text x="200" y="264" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="500" font-size="15" letter-spacing="3" fill="' + ink + '" fill-opacity="0.9">公式画像 許諾申請中</text>'
+    + '<text x="200" y="' + catY + '" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="700" font-size="13" letter-spacing="4" fill="' + ink + '" fill-opacity="0.8">' + kdEsc(catEn) + '</text>'
+    + (item.character ? '<text x="200" y="' + charY + '" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="700" font-size="12" letter-spacing="1" fill="' + ink + '" fill-opacity="0.65"' + kdFit(item.character, 12, 300, 1.0) + '>' + kdEsc(item.character) + '</text>' : "")
+    /* 黒帯の中：許諾申請中の表示（16/10枠で上下が切り取られても読める位置に置く） */
+    + '<text x="200" y="272" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="700" font-size="16" letter-spacing="4" fill="#FFFFFF">公式画像 許諾申請中</text>'
     + '</svg>';
   return s;
 }
@@ -198,10 +201,8 @@ function thumbRetail(c, plainCredit) {
   c = c || {};
   if (c.photo) return '<img src="/' + c.photo + '" alt="" loading="lazy" />' + (c.photoCredit ? '<span class="img-credit">' + (!plainCredit && c.photoCreditUrl ? '<a href="' + c.photoCreditUrl + '" target="_blank" rel="noopener">' + c.photoCredit + '</a>' : c.photoCredit) + '</span>' : '');
   var seed = (c.id || "") + "|" + (c.retailer || "") + "|retail";
-  var tone = TYPE_TONES[kdHash(seed) % TYPE_TONES.length];
-  var bg = tone[0], panel = tone[1], ink = TYPE_INK;
-  var uid = (kdHash(seed) % 1679616).toString(36);
-  var gid = "rg" + uid;
+  var plate = kdPlate(seed);
+  var field = plate.field, ink = plate.ink;
 
   var retailerEn = RETAILER_EN[c.retailer] || "";
   var mainSvg, ghost;
@@ -209,54 +210,51 @@ function thumbRetail(c, plainCredit) {
     var ml = kdMakerLines(retailerEn);
     ghost = retailerEn.charAt(0);
     if (ml.lines.length === 1) {
-      mainSvg = '<text x="200" y="152" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ml.lines[0], ml.fs, 322) + '>' + kdEsc(ml.lines[0]) + '</text>';
+      mainSvg = '<text x="200" y="148" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ml.lines[0], ml.fs, 330, 0.68) + '>' + kdEsc(ml.lines[0]) + '</text>';
     } else {
       mainSvg = ml.lines.map(function (ln, i) {
-        return '<text x="200" y="' + (i === 0 ? 126 : 172) + '" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ln, ml.fs, 322) + '>' + kdEsc(ln) + '</text>';
+        return '<text x="200" y="' + (i === 0 ? 120 : 166) + '" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="' + ml.fs + '" letter-spacing="1" fill="' + ink + '"' + kdFit(ln, ml.fs, 330, 0.68) + '>' + kdEsc(ln) + '</text>';
       }).join("");
     }
   } else {
     var jp = String(c.retailer || "RETAIL").replace(/株式会社|有限会社/g, "").replace(/（.*?）/g, "");
     ghost = "";
     var jfs = jp.length <= 5 ? 54 : jp.length <= 8 ? 42 : 32;
-    mainSvg = '<text x="200" y="150" text-anchor="middle" font-family="' + MINCHO + '" font-weight="700" font-size="' + jfs + '" letter-spacing="2" fill="' + ink + '"' + kdFit(jp, jfs, 318, 1.02) + '>' + kdEsc(jp) + '</text>';
+    mainSvg = '<text x="200" y="148" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="' + jfs + '" letter-spacing="2" fill="' + ink + '"' + kdFit(jp, jfs, 322, 1.02) + '>' + kdEsc(jp) + '</text>';
     ml = { lines: [jp] };
   }
   var twoLines = ml.lines.length > 1;
   var typeEn = CAMPAIGN_TYPE_EN[c.type] || "RETAIL NEWS";
-  var typeY = twoLines ? 204 : 192;
+  var typeY = twoLines ? 198 : 190;
   var charY = typeY + 22;
   var charShort = c.characters ? String(c.characters).split("、")[0] : "";
 
   var s = '<svg viewBox="0 0 400 300" role="img" aria-label="' + kdEsc((c.retailer || "小売店") + "のキャンペーン") + '" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">'
-    + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="' + bg + '"/><stop offset="1" stop-color="' + panel + '"/></linearGradient></defs>'
-    + '<rect width="400" height="300" fill="url(#' + gid + ')"/>'
-    + (ghost ? '<text x="322" y="246" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="235" fill="' + ink + '" opacity="0.055">' + kdEsc(ghost) + '</text>' : "")
-    + '<rect x="13" y="13" width="374" height="274" fill="none" stroke="' + ink + '" stroke-opacity="0.5" stroke-width="1.4"/>'
-    + '<rect x="19" y="19" width="362" height="262" fill="none" stroke="' + ink + '" stroke-opacity="0.22" stroke-width="0.8"/>'
-    + '<line x1="58" y1="53" x2="138" y2="53" stroke="' + ink + '" stroke-opacity="0.32" stroke-width="1"/>'
-    + '<line x1="262" y1="53" x2="342" y2="53" stroke="' + ink + '" stroke-opacity="0.32" stroke-width="1"/>'
-    + '<text x="200" y="58" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="13" letter-spacing="7" fill="' + ink + '" fill-opacity="0.8">KIDULTIA</text>'
-    + '<line x1="184" y1="72" x2="216" y2="72" stroke="' + TYPE_ACCENT + '" stroke-width="2.4"/>'
+    + '<rect width="400" height="300" fill="' + field + '"/>'
+    + kdSlash(field)
+    + (ghost ? '<text x="330" y="240" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="220" fill="' + ink + '" opacity="0.07">' + kdEsc(ghost) + '</text>' : "")
+    + '<rect x="0" y="240" width="400" height="60" fill="#111111"/>'
+    + PLATE_FRAME
+    + '<text x="200" y="58" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="14" letter-spacing="6" fill="' + ink + '">KIDULTIA.</text>'
+    + '<rect x="174" y="70" width="52" height="6" fill="' + ink + '"/>'
     + mainSvg
-    + '<text x="200" y="' + typeY + '" text-anchor="middle" font-family="' + SERIF + '" font-weight="500" font-size="13.5" letter-spacing="4" fill="' + ink + '" fill-opacity="0.78">' + kdEsc(typeEn) + '</text>'
-    + (charShort ? '<text x="200" y="' + charY + '" text-anchor="middle" font-family="' + GOTHIC + '" font-size="12" letter-spacing="1" fill="' + ink + '" fill-opacity="0.62"' + kdFit(charShort, 12, 300, 1.0) + '>' + kdEsc(charShort) + '</text>' : "")
-    + '<text x="200" y="242" text-anchor="middle" font-family="' + SERIF + '" font-size="8.5" letter-spacing="2.6" fill="' + ink + '" fill-opacity="0.55">RETAIL CAMPAIGN — OFFICIAL INFO</text>'
-    + '<text x="200" y="264" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="500" font-size="15" letter-spacing="3" fill="' + ink + '" fill-opacity="0.9">小売店キャンペーン情報</text>'
+    + '<text x="200" y="' + typeY + '" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="700" font-size="13" letter-spacing="4" fill="' + ink + '" fill-opacity="0.8">' + kdEsc(typeEn) + '</text>'
+    + (charShort ? '<text x="200" y="' + charY + '" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="700" font-size="12" letter-spacing="1" fill="' + ink + '" fill-opacity="0.65"' + kdFit(charShort, 12, 300, 1.0) + '>' + kdEsc(charShort) + '</text>' : "")
+    + '<text x="200" y="272" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="700" font-size="16" letter-spacing="4" fill="#FFFFFF">小売店キャンペーン情報</text>'
     + '</svg>';
   return s;
 }
 
 /* 写真のない記事などのための汎用フォールバック（イラストは描かない） */
 function thumbSVG(key, label, seed) {
-  var tone = TYPE_TONES[kdHash(seed || label || key || "kd") % TYPE_TONES.length];
-  var ink = TYPE_INK;
+  var plate = kdPlate(seed || label || key || "kd");
+  var field = plate.field, ink = plate.ink;
   return '<svg viewBox="0 0 400 300" role="img" aria-label="' + kdEsc(label || "KIDULTIA") + '" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">'
-    + '<rect width="400" height="300" fill="' + tone[0] + '"/>'
-    + '<rect x="13" y="13" width="374" height="274" fill="none" stroke="' + ink + '" stroke-opacity="0.5" stroke-width="1.4"/>'
-    + '<rect x="19" y="19" width="362" height="262" fill="none" stroke="' + ink + '" stroke-opacity="0.22" stroke-width="0.8"/>'
-    + '<text x="200" y="146" text-anchor="middle" font-family="' + SERIF + '" font-weight="600" font-size="52" letter-spacing="2" fill="' + ink + '">KIDULTIA.</text>'
-    + '<line x1="184" y1="166" x2="216" y2="166" stroke="' + TYPE_ACCENT + '" stroke-width="2.4"/>'
-    + '<text x="200" y="192" text-anchor="middle" font-family="' + SERIF + '" font-size="11" letter-spacing="5" fill="' + ink + '" fill-opacity="0.7">EDITORIAL</text>'
+    + '<rect width="400" height="300" fill="' + field + '"/>'
+    + kdSlash(field)
+    + PLATE_FRAME
+    + '<text x="200" y="152" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="800" font-size="54" letter-spacing="2" fill="' + ink + '">KIDULTIA.</text>'
+    + '<rect x="172" y="172" width="56" height="7" fill="' + ink + '"/>'
+    + '<text x="200" y="206" text-anchor="middle" font-family="' + GOTHIC + '" font-weight="700" font-size="11" letter-spacing="5" fill="' + ink + '" fill-opacity="0.75">EDITORIAL</text>'
     + '</svg>';
 }
