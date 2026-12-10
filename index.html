@@ -1433,7 +1433,8 @@ gtag('config', 'G-3EMPT4ZP30');
 .kcap-dome{position:relative;height:150px;border:4px solid #111;border-radius:115px 115px 12px 12px;background:#fff;overflow:hidden}
 .kcap-mini{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #111}
 .kcap-knobwrap{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px}
-.kcap-knob{width:64px;height:64px;border-radius:50%;border:4px solid #111;background:#E60012;position:relative;flex:none}
+.kcap-knob{width:64px;height:64px;border-radius:50%;border:4px solid #111;background:#E60012;position:relative;flex:none;cursor:pointer;animation:kcapPulse 1.8s ease-in-out infinite}
+@keyframes kcapPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,0,18,.45)}50%{box-shadow:0 0 0 12px rgba(230,0,18,0)}}
 .kcap-knob:before{content:"";position:absolute;left:50%;top:6px;width:8px;height:24px;margin-left:-4px;background:#fff;border:3px solid #111;border-radius:4px}
 .kcap-knoblb{font-size:12px;font-weight:800;color:#494949;text-align:left}
 .kcap-tray{margin:12px auto 0;width:210px;min-height:64px;border:4px solid #111;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;padding:8px;gap:8px}
@@ -1474,7 +1475,22 @@ gtag('config', 'G-3EMPT4ZP30');
 .kcap-rcard .kcap-meta a{color:#0057A8}
 .kcap-rcard .kcap-main{display:block;text-align:center;background:#111;color:#FFCF00;font-weight:900;font-size:14px;padding:11px;text-decoration:none;margin-top:11px}
 .kcap-rcard .kcap-again{display:block;width:100%;margin-top:8px;background:#fff;border:3px solid #111;font-weight:900;font-size:13px;padding:9px;cursor:pointer;border-radius:0}
-@media (prefers-reduced-motion: reduce){.kcap-machine.kcap-spinning .kcap-knob,.kcap-machine.kcap-spinning .kcap-dome,.kcap-machine.kcap-dropped .kcap-dropcap,.kcap-result.kcap-show{animation:none}}
+@media (max-width:640px){
+.kcap{padding:16px 12px 20px}
+.kcap .kcap-catch{font-size:20px}
+.kcap .kcap-sub{font-size:11px;margin-top:4px}
+.kcap-moods{margin:10px 0 2px}
+.kcap-chip{padding:5px 8px;font-size:11px}
+.kcap-moodlab{font-size:10px}
+.kcap-machine{margin-top:8px}
+.kcap-dome{height:104px}
+.kcap-mini{width:26px;height:26px}
+.kcap-knobwrap{margin-top:6px}
+.kcap-knob{width:54px;height:54px}
+.kcap-tray{min-height:48px;margin-top:8px;font-size:13px}
+.kcap-spin{margin-top:10px;height:56px}
+}
+@media (prefers-reduced-motion: reduce){.kcap-knob{animation:none}.kcap-machine.kcap-spinning .kcap-knob,.kcap-machine.kcap-spinning .kcap-dome,.kcap-machine.kcap-dropped .kcap-dropcap,.kcap-result.kcap-show{animation:none}}
 </style>
 <div class="kcap-catch">今日のカプセル、1つ開けてみませんか。</div>
 <p class="kcap-sub">中身は全部、実在の商品です。価格・発売日・出典つきで出てきます。これは販売ではなく、発見です。</p>
@@ -1487,7 +1503,7 @@ gtag('config', 'G-3EMPT4ZP30');
 <p class="kcap-moodlab">気分を選んでから「まわす」（選ばなくても回せます）</p>
 <div class="kcap-machine" id="kcapMachine">
 <div class="kcap-dome" id="kcapDome"></div>
-<div class="kcap-knobwrap"><div class="kcap-knob"></div><div class="kcap-knoblb">← ハンドルが<br>1回転します</div></div>
+<div class="kcap-knobwrap"><div class="kcap-knob" id="kcapKnob" role="button" tabindex="0" aria-label="まわす"></div><div class="kcap-knoblb">← つまみを押しても<br>回ります</div></div>
 <div class="kcap-tray"><span id="kcapSlot">掲載中の222件から、1つ出ます</span><span class="kcap-dropcap" id="kcapDropcap"><span class="t"></span><span class="b"></span></span></div>
 </div>
 <button class="kcap-spin" id="kcapSpinBtn">まわす</button>
@@ -1533,12 +1549,13 @@ function poolFor(mood){
 function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 (function fillDome(){
   var colors = ["#E60012","#FFCF00","#FF5FA2","#00B16A","#00A0E9"];
-  var pos = [[18,78],[62,86],[106,74],[148,84],[40,44],[92,38],[140,42],[70,10],[122,12]];
+  var pos = [[0.08,0.52],[0.27,0.57],[0.46,0.49],[0.64,0.56],[0.17,0.29],[0.40,0.25],[0.61,0.28],[0.30,0.07],[0.53,0.08]];
   var dome = $("#kcapDome");
+  var dw = dome.clientWidth || 222, dh = dome.clientHeight || 142, ms = dw < 200 ? 26 : 34;
   pos.forEach(function(xy,i){
     var d = document.createElement("div");
     d.className = "kcap-mini";
-    d.style.left = xy[0]+"px"; d.style.top = xy[1]+"px";
+    d.style.left = Math.round(xy[0]*(dw-ms))+"px"; d.style.top = Math.round(xy[1]*(dh-ms))+"px";
     d.style.background = "linear-gradient(180deg," + colors[i%5] + " 50%,#fff 50%)";
     dome.appendChild(d);
   });
@@ -1629,6 +1646,8 @@ function spin(){
   }, wait);
 }
 $("#kcapSpinBtn").addEventListener("click", spin);
+$("#kcapKnob").addEventListener("click", spin);
+$("#kcapKnob").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); spin(); } });
 })();
 </script>
 </section>
