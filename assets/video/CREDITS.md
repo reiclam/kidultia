@@ -20,3 +20,4 @@
 | v009 | 魔法少女リリカルなのは アクリルスタンド（ウィンターバケーションver.）公式発表画像 | 株式会社カードラボ ゲーマーズ 公式プレスリリース（PR TIMES）より。サイト内 assets/photos/bf-p217.jpg | 画像提供：株式会社カードラボ |
 - poster-yuhaku-total.jpg / yuhaku-total.mp4 KV: 株式会社Creative Plus公式発表画像（幽☆遊☆白書 アクリルスタンド）出典 https://prtimes.jp/main/html/rd/p/000000317.000074967.html （画像提供：株式会社Creative Plus、2026-12-09確認）
 - poster-yancha-buddies-total.jpg / yancha-buddies-total.mp4 (v011): 公式発表画像（ANYCOLOR株式会社「YANCHA BUDDIES」箔押しアクリルスタンド発表画像、PR TIMES https://prtimes.jp/main/html/rd/p/000001703.000030865.html ）、クレジット「画像提供：ANYCOLOR株式会社」をポスター下部に焼き込み
+- poster-azurlane-bisoku-total.jpg / azurlane-bisoku-total.mp4 (v012): 公式発表画像（株式会社A3「アズールレーン びそくぜんしんっ！にっ！！」アクリルスタンド発表画像、PR TIMES https://prtimes.jp/main/html/rd/p/000001291.000012048.html ）、クレジット「画像提供：株式会社A3」をポスター下部に焼き込み
