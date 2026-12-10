@@ -319,7 +319,7 @@ KIDULTIA v2 — 共通インタラクション
   });
 })();
 
-/* ロゴサウンド（テーマソング『大人ですが、何か？』のサビ）。ブラウザの仕様で開いた瞬間には鳴らせないため、最初のタップ／クリックで1回だけ鳴らす。1回の訪問（セッション）につき1回まで。フッターのボタンでオフにできる。 */
+/* オープニングサウンド（ガチャを回す音）。ブラウザの仕様で開いた瞬間には鳴らせないため、最初のタップ／クリックで1回だけ鳴らす。1回の訪問（セッション）につき1回まで。フッターのボタンでオフにできる。 */
 (function () {
   var KEY = "kidultia_sound";
   var played = false;
@@ -344,7 +344,7 @@ KIDULTIA v2 — 共通インタラクション
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("logoSoundBtn");
     if (!btn) return;
-    function label() { btn.textContent = enabled() ? "♪ ロゴサウンド：オン" : "♪ ロゴサウンド：オフ"; }
+    function label() { btn.textContent = enabled() ? "♪ オープニングサウンド：オン" : "♪ オープニングサウンド：オフ"; }
     label();
     btn.addEventListener("click", function () {
       var next = !enabled();
