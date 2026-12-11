@@ -4291,6 +4291,21 @@ footer button:focus-visible {
 /* ============================================================
    35. RESPONSIVE / TABLET
    ============================================================ */
+/* ヘッダー1段組は約1320px以上でないとナビ8項目が収まらず、末尾の
+   「アプリ」が半分切れた見え方になる（2026-12-12 実画面監査で確認）。
+   1340px以下では2段組（ロゴ段＋ナビ段）に切り替える。 */
+@media (max-width: 1340px) {
+  .head-in {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  nav.main-nav {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 1100px) {
   .head-in {
     flex-wrap: wrap;
