@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KIDULTIA//IP//JA
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KIDULTIA すみっコぐらし
+BEGIN:VEVENT
+UID:p190@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:Maison de FLEUR×すみっコぐらし バッグチャーム
+DESCRIPTION:サンエックス株式会社／3\,080円（税込）／販売先：Maison de FLEUR 全国ショップ、公式通販STRIPE CLUB、ZOZOTOWN、サンエックスネットショップ、すみっコぐらしshop全店ほか（店舗により販売開始日が異なります）／出典：https://www.san-x.co.jp/ja/store-blogs/2026-11-post-0557140/
+URL:https://kidultia.com/goods/p190/
+END:VEVENT
+BEGIN:VEVENT
+UID:p231@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:Maison de FLEUR×すみっコぐらし チャーム
+DESCRIPTION:サンエックス株式会社／880円（税込）／販売先：Maison de FLEUR 全国ショップ、公式通販STRIPE CLUB、ZOZOTOWN、すみっコぐらしshop（店舗により販売開始日が異なります）／出典：https://prtimes.jp/main/html/rd/p/000001008.000018631.html
+URL:https://kidultia.com/goods/p231/
+END:VEVENT
+BEGIN:VEVENT
+UID:p232@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:Maison de FLEUR×すみっコぐらし トートバッグ
+DESCRIPTION:サンエックス株式会社／7\,700円（税込）／販売先：Maison de FLEUR 全国ショップ、公式通販STRIPE CLUB、ZOZOTOWN、すみっコぐらしshop（店舗により販売開始日が異なります）／出典：https://prtimes.jp/main/html/rd/p/000001008.000018631.html
+URL:https://kidultia.com/goods/p232/
+END:VEVENT
+BEGIN:VEVENT
+UID:p233@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:Maison de FLEUR×すみっコぐらし クリアポーチ
+DESCRIPTION:サンエックス株式会社／5\,500円（税込）／販売先：Maison de FLEUR 全国ショップ、公式通販STRIPE CLUB、ZOZOTOWN、すみっコぐらしshop（店舗により販売開始日が異なります）／出典：https://prtimes.jp/main/html/rd/p/000001008.000018631.html
+URL:https://kidultia.com/goods/p233/
+END:VEVENT
+BEGIN:VEVENT
+UID:p234@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:Maison de FLEUR×すみっコぐらし ロングポーチ
+DESCRIPTION:サンエックス株式会社／4\,700円（税込）／販売先：Maison de FLEUR 全国ショップ、公式通販STRIPE CLUB、ZOZOTOWN、すみっコぐらしshop（店舗により販売開始日が異なります）／出典：https://prtimes.jp/main/html/rd/p/000001008.000018631.html
+URL:https://kidultia.com/goods/p234/
+END:VEVENT
+BEGIN:VEVENT
+UID:p235@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:Maison de FLEUR×すみっコぐらし スカーフ
+DESCRIPTION:サンエックス株式会社／3\,700円（税込）／販売先：Maison de FLEUR 全国ショップ、公式通販STRIPE CLUB、ZOZOTOWN、すみっコぐらしshop（店舗により販売開始日が異なります）／出典：https://prtimes.jp/main/html/rd/p/000001008.000018631.html
+URL:https://kidultia.com/goods/p235/
+END:VEVENT
+BEGIN:VEVENT
+UID:p236@kidultia.com
+DTSTART;VALUE=DATE:20261212
+SUMMARY:Maison de FLEUR×すみっコぐらし タオルハンカチ
+DESCRIPTION:サンエックス株式会社／1\,870円（税込）／販売先：Maison de FLEUR 全国ショップ、公式通販STRIPE CLUB、ZOZOTOWN、すみっコぐらしshop（店舗により販売開始日が異なります）／出典：https://prtimes.jp/main/html/rd/p/000001008.000018631.html
+URL:https://kidultia.com/goods/p236/
+END:VEVENT
+END:VCALENDAR
