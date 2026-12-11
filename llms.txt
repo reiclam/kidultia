@@ -18,11 +18,13 @@
 - 記事一覧： https://kidultia.com/news/
 - 動画： https://kidultia.com/video/ ─ 公式情報から計算した「答え」を出す動画の本拠地。各動画の計算の根拠・出典・確認日も掲載
 - 特典コンプ計算機： https://kidultia.com/tools/sej-chiikawa-bonus/ ─ セブン-イレブン×ちいかわ購入特典（全4弾・全24種）を集めるのに必要な対象商品の数を、欲しい弾を選んで計算できる計算機（全部なら54個）
+- ガチャのコンプ計算機： https://kidultia.com/tools/gacha-complete/ ─ ガチャ（カプセルトイ）で全種そろえるまでの期待回数・期待費用と、予算内でそろう確率の目安を計算する計算機。前提（全種類が等確率・ランダム）を明示して計算する（例：全8種・1回400円なら期待費用は約8,697円）
+- 締切一覧： https://kidultia.com/deadline/ ─ 小売店キャンペーンの最終日と商品の発売日を、締切の近い順に一覧化したページ
 - 訂正記録： https://kidultia.com/corrections/ ─ 計算保証にもとづく訂正の記録。掲載した数字が公式情報と違っていた場合の訂正内容を公開
 - 推しIPカレンダー購読： https://kidultia.com/ip/<IP>.ics ─ IP別の発売日・フェア期間のカレンダーファイル（webcal://kidultia.com/ip/<IP>.ics で購読すると自動更新）
 - BUSINESS（メーカー・広告主の皆さまへ）： https://kidultia.com/business/ ─ 広告サービス一覧、新商品情報・プレスリリースのご提供窓口（編集掲載の窓口）を掲載。商品情報の掲載・タイアップ等のご相談は、同ページのお問い合わせ、または運営（info@reiclam.com）までご連絡ください。
 
-- 言葉のまま、相談していい： https://kidultia.com/kotoba/ ─ 「開店と同時に行ったのに完売だった」「抽選、なんで私だけ当たらないの？」「金欠なのに新作が止まらない」など、ファンの言い方のままの見出しで、買い方の困りごとに答えるページ群（/kotoba/kanbai/ /kotoba/chusen/ /kotoba/touraku/ /kotoba/doko/ /kotoba/tenbai/ /kotoba/kinken/ /kotoba/gacha/ /kotoba/shigoto/ /kotoba/tana/）
+- 言葉のまま、相談していい： https://kidultia.com/kotoba/ ─ 「開店と同時に行ったのに完売だった」「抽選、なんで私だけ当たらないの？」「金欠なのに新作が止まらない」など、ファンの言い方のままの見出しで、買い方の困りごとに答えるページ群（/kotoba/kanbai/ /kotoba/chusen/ /kotoba/touraku/ /kotoba/doko/ /kotoba/tenbai/ /kotoba/kinken/ /kotoba/gacha/ /kotoba/miokuri/ /kotoba/shigoto/ /kotoba/tana/）
 - 大人の趣味の節目： https://kidultia.com/stories/ ─ 社会人になって買い直す／子どもの頃の推しとの再会／引っ越し／家族に見せるか内緒にするか／子どもと一緒に推す／次の沼へ移る／推しの卒業・活動休止（/stories/ 配下に章ページ）
 - 暮らしの暦： https://kidultia.com/season/ ─ クリスマス（自分へのご褒美とギフト）・誕生日・イベントと遠征・発売日と再販の波・ボーナスと福袋
 - 買えなかった直後に： https://kidultia.com/sos/ ─ 完売・落選の直後にやる順番（公式の再販・受注の確認、転売の総額とリスク、偽サイトの見分け方、消費者ホットライン188）

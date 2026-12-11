@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3EMPT4ZP30"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-3EMPT4ZP30');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="/icon.webp" type="image/webp" />
+<link rel="canonical" href="https://kidultia.com/tools/gacha-complete/" />
+<title>ガチャのコンプ計算機｜全種そろえるまで平均いくら？ 期待値と予算内でそろう確率 ─ KIDULTIA</title>
+<meta name="description" content="ガチャ（カプセルトイ）で全種類そろえるまでの期待回数・期待費用と、予算内でそろう確率の目安を計算する計算機。前提（全種類が等確率・ランダム）を明示して計算します。たとえば全8種・1回400円なら期待費用は約8,697円です。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://kidultia.com/tools/gacha-complete/" />
+<meta property="og:site_name" content="KIDULTIA" />
+<meta property="og:title" content="ガチャのコンプ計算機｜全種そろえるまで平均いくら？ 期待値と予算内でそろう確率 ─ KIDULTIA" />
+<meta property="og:description" content="ガチャ（カプセルトイ）で全種類そろえるまでの期待回数・期待費用と、予算内でそろう確率の目安を計算する計算機。前提（全種類が等確率・ランダム）を明示して計算します。たとえば全8種・1回400円なら期待費用は約8,697円です。" />
+<meta property="og:image" content="https://kidultia.com/assets/hero-photo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ガチャのコンプ計算機｜全種そろえるまで平均いくら？ 期待値と予算内でそろう確率 ─ KIDULTIA" />
+<meta name="twitter:description" content="ガチャ（カプセルトイ）で全種類そろえるまでの期待回数・期待費用と、予算内でそろう確率の目安を計算する計算機。前提（全種類が等確率・ランダム）を明示して計算します。たとえば全8種・1回400円なら期待費用は約8,697円です。" />
+<meta name="twitter:image" content="https://kidultia.com/assets/hero-photo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/site.css?v=12caaccdf6" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#A96F7E" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="KIDULTIA" />
+<!-- PUSH-SERVICE-PLACEHOLDER: プッシュ通知サービス（OneSignal等）の初期化スニペットはこの位置に差し込むこと（アカウント登録・実キーの設定は親側で実施） -->
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://kidultia.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "言葉のまま、相談していい",
+     "item": "https://kidultia.com/kotoba/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ガチャのコンプ計算機",
+     "item": "https://kidultia.com/tools/gacha-complete/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head><body>
+<header class="site-head">
+<div class="head-in">
+<div class="logo-box"><a class="logo" href="/">KIDULTIA<b>.</b></a><div class="tagline">FOR GROWN-UPS WHO NEVER STOP PLAYING</div></div>
+<nav class="main-nav" aria-label="メインナビゲーション">
+<a href="/goods/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">商品一覧</a>
+<a href="/news/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">記事</a>
+<a href="/video/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">動画</a>
+<a href="/retail/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">小売店キャンペーン</a>
+<a href="/calendar/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">お買い物カレンダー</a>
+<a href="/ip/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">推しから探す</a>
+<a href="/maker/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">作り手から探す</a>
+
+<a href="/#install" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">アプリ</a>
+</nav>
+</div>
+</header>
+<main>
+<nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/kotoba/">言葉のまま、相談していい</a></li><li aria-current="page">ガチャのコンプ計算機</li></ol></nav>
+<div class="prod-main">
+<h1 style="margin-top:26px">ガチャのコンプ計算機 ─ 全種そろえるまで、平均いくら？</h1>
+<p style="color:var(--muted)">ガチャは1回が安い。でも「全種そろえるまで」は、いくらになるか分からない買い方です。種類数と1回価格を選ぶと、平均の回数と金額（期待値）がその場で出ます。計算の前提は、このページに全部書いてあります。</p>
+<div class="answer-box">
+<p class="answer-label">答えの例（全8種・1回400円の場合）</p>
+<p class="answer-num">約8,697円</p>
+<p class="answer-note">全8種をそろえるまでの平均（期待値）は約21.7回で、約8,697円です。重複が一切なければ8回・3,200円で済みますが、ランダムでは平均してこのくらいかかります。</p>
+</div>
+<div class="tool-round">
+<div class="tool-round-head"><span class="tool-round-tag">種類数</span></div>
+<div class="tool-toggle" role="group" aria-label="種類数の選択" id="gachaNChips"><button type="button" class="btn ghost sm" data-gn="4" aria-pressed="false">全4種</button><button type="button" class="btn ghost sm" data-gn="5" aria-pressed="false">全5種</button><button type="button" class="btn ghost sm" data-gn="6" aria-pressed="false">全6種</button><button type="button" class="btn ghost sm" data-gn="7" aria-pressed="false">全7種</button><button type="button" class="btn pink sm" data-gn="8" aria-pressed="true">全8種</button><button type="button" class="btn ghost sm" data-gn="10" aria-pressed="false">全10種</button><button type="button" class="btn ghost sm" data-gn="12" aria-pressed="false">全12種</button></div>
+<p style="margin-top:10px">種類数：<input type="number" id="gachaN" value="8" min="2" max="30" step="1" inputmode="numeric" style="font-size:18px;padding:8px 10px;max-width:120px" /> 種（2〜30種）</p>
+<div class="tool-round-head" style="margin-top:14px"><span class="tool-round-tag">1回の価格</span></div>
+<div class="tool-toggle" role="group" aria-label="1回価格の選択" id="gachaPChips"><button type="button" class="btn ghost sm" data-gp="200" aria-pressed="false">200円</button><button type="button" class="btn ghost sm" data-gp="300" aria-pressed="false">300円</button><button type="button" class="btn pink sm" data-gp="400" aria-pressed="true">400円</button><button type="button" class="btn ghost sm" data-gp="500" aria-pressed="false">500円</button></div>
+<p style="margin-top:10px">1回：<input type="number" id="gachaPrice" value="400" min="10" step="10" inputmode="numeric" style="font-size:18px;padding:8px 10px;max-width:160px" /> 円</p>
+<div class="tool-round-head" style="margin-top:14px"><span class="tool-round-tag">予算（そろう確率の目安を出すため）</span></div>
+<div class="tool-toggle" role="group" aria-label="予算の選択" id="gachaBChips"><button type="button" class="btn ghost sm" data-gb="3000" aria-pressed="false">3,000円</button><button type="button" class="btn ghost sm" data-gb="5000" aria-pressed="false">5,000円</button><button type="button" class="btn pink sm" data-gb="10000" aria-pressed="true">10,000円</button><button type="button" class="btn ghost sm" data-gb="20000" aria-pressed="false">20,000円</button></div>
+<p style="margin-top:10px">予算：<input type="number" id="gachaBudget" value="10000" min="0" step="100" inputmode="numeric" style="font-size:18px;padding:8px 10px;max-width:160px" /> 円</p>
+</div>
+<div class="answer-box" aria-live="polite">
+<p class="answer-label">あなたの条件では</p>
+<p class="answer-num" style="font-size:30px;line-height:1.5">期待費用 約<span id="gachaExpCost">8,697円</span></p>
+<p class="answer-note" id="gachaDetail">重複なしの下限：8回・3,200円／平均（期待値）：約21.7回・約8,697円／予算10,000円では25回回せて、全種そろう確率の目安は約73.7%、推し1点が出る確率は約96.5%です。</p>
+</div>
+<h2 style="margin-top:34px">この計算の前提（大事なところ）</h2>
+<ul class="caution-list">
+<li>※ 前提は3つです。①全種類が同じ確率で出ること（等確率）、②出る種類はランダムで選べないこと、③1回ごとの結果が次に影響しないこと。この前提で成り立つ計算（クーポンコレクターという考え方）です。式は「種類の数 ×（1 + 1/2 + … + 1/種類の数）」です。</li>
+<li>※ 種類ごとに出やすさが違う商品（レア枠があるもの）では、この計算は当てはまりません。出やすさが公式に公表されていない商品では、実際の回数は平均から大きく外れることがあります。</li>
+<li>※ 「平均（期待値）」は目安です。平均より早くそろうこともあれば、平均の2倍近くかかることもあります。確率の目安も、同じ前提の上での計算です。</li>
+<li>※ 予算は先に決めるための数字です。期待費用が予算を超える場合は、「全種は狙わず、推し1点だけ」「コンプリートセットで買う」という選び方もあります。やめどきは回し始める前に決めてください。</li>
+<li>※ この計算も計算保証の対象です。計算や前提の書き方に誤りがあったら、確認から24時間以内に直し、<a href="/corrections/" style="color:var(--pink-deep)">訂正記録</a>に残します。</li>
+</ul>
+<p class="source-line">計算の土台：<a href="/kotoba/gacha/" style="color:var(--pink-deep)">「推しが出るまで回したら、いくらかかるの？」</a>（計算式と具体例の解説） ─ 2026年12月12日確認</p>
+<p style="margin-top:26px"><a href="/kotoba/gacha/" style="color:var(--pink-deep)">計算の考え方を、文章で読む</a>　<a href="/kimeru/" style="color:var(--pink-deep)">コンプリートセットという選び方（最終段階）</a>　<a href="/calendar/" style="color:var(--pink-deep)">お買い物カレンダーを見る</a></p>
+<div style="max-width:680px;margin:26px auto 0">
+<div class="helped-check" data-helped-check data-content-type="tool" data-content-id="gacha-complete">
+<p class="helpful-q">この情報で、買い方は変わりましたか？</p>
+<div class="helpful-btns">
+<button type="button" class="btn ghost sm" data-helped="買う数が減った">買う数が減った</button>
+<button type="button" class="btn ghost sm" data-helped="買う順番を変えた">買う順番を変えた</button>
+<button type="button" class="btn ghost sm" data-helped="買うのをやめた">買うのをやめた</button>
+<button type="button" class="btn ghost sm" data-helped="不安が減った">不安が減った</button>
+<button type="button" class="btn ghost sm" data-helped="変わらなかった">変わらなかった</button>
+<button type="button" class="btn ghost sm" data-helped="かえって分かりにくくなった">かえって分かりにくくなった</button>
+</div>
+<p class="helped-note">匿名で集計します。会員登録は不要です。答えは次のファンのための情報づくりに使います。</p>
+</div>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var nEl = document.getElementById("gachaN");
+  var priceEl = document.getElementById("gachaPrice");
+  var budgetEl = document.getElementById("gachaBudget");
+  var costEl = document.getElementById("gachaExpCost");
+  var detailEl = document.getElementById("gachaDetail");
+  function yen(n){ return Math.round(n).toLocaleString("ja-JP") + "円"; }
+  function harm(n){ var s = 0; for (var i = 1; i <= n; i++) s += 1 / i; return s; }
+  function binom(n, k){ var r = 1; for (var i = 0; i < k; i++) r = r * (n - i) / (i + 1); return r; }
+  function completeProb(n, k){
+    if (k < n) return 0;
+    var p = 0;
+    for (var j = 0; j <= n; j++){
+      var t = binom(n, j) * Math.pow((n - j) / n, k);
+      p += (j % 2 === 0) ? t : -t;
+    }
+    return Math.min(1, Math.max(0, p));
+  }
+  function pct(x){ return (x * 100).toFixed(1) + "%"; }
+  function recalc(){
+    var n = Math.min(30, Math.max(2, Math.floor(Number(nEl.value) || 2)));
+    var price = Math.max(0, Number(priceEl.value) || 0);
+    var budget = Math.max(0, Number(budgetEl.value) || 0);
+    var draws = harm(n) * n;
+    var cost = draws * price;
+    var k = price > 0 ? Math.floor(budget / price) : 0;
+    var pc = completeProb(n, k);
+    var po = 1 - Math.pow((n - 1) / n, k);
+    costEl.textContent = yen(cost);
+    detailEl.textContent = "重複なしの下限：" + n + "回・" + yen(n * price) +
+      "／平均（期待値）：約" + draws.toFixed(1) + "回・約" + yen(cost) +
+      "／予算" + yen(budget) + "では" + k + "回回せて、全種そろう確率の目安は約" + pct(pc) +
+      "、推し1点が出る確率は約" + pct(po) + "です。" +
+      "（推し1点狙いの平均は" + n + "回です）";
+  }
+  function wire(id, attr, apply){
+    var box = document.getElementById(id);
+    if (!box) return;
+    box.querySelectorAll("[data-" + attr + "]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        box.querySelectorAll("[data-" + attr + "]").forEach(function(b){
+          var on = b === btn;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.className = "btn sm " + (on ? "pink" : "ghost");
+        });
+        apply(Number(btn.getAttribute("data-" + attr)));
+        recalc();
+      });
+    });
+  }
+  function clearChips(id, attr){
+    var box = document.getElementById(id);
+    if (!box) return;
+    box.querySelectorAll("[data-" + attr + "]").forEach(function(b){
+      b.setAttribute("aria-pressed", "false");
+      b.className = "btn sm ghost";
+    });
+  }
+  wire("gachaNChips", "gn", function(v){ nEl.value = v; });
+  wire("gachaPChips", "gp", function(v){ priceEl.value = v; });
+  wire("gachaBChips", "gb", function(v){ budgetEl.value = v; });
+  nEl.addEventListener("input", function(){ clearChips("gachaNChips", "gn"); recalc(); });
+  priceEl.addEventListener("input", function(){ clearChips("gachaPChips", "gp"); recalc(); });
+  budgetEl.addEventListener("input", function(){ clearChips("gachaBChips", "gb"); recalc(); });
+  recalc();
+})();
+</script>
+<div class="wrap"><div class="public-help">
+<p class="public-help-title">買い物で困ったときの、公的な相談先</p>
+<p>消費者ホットライン <span class="ph-num">188</span>（いやや）に電話すると、最寄りの消費生活センターにつながります。契約・解約・購入後の困りごとは、公的な窓口にも相談できます。買えなかった直後の動き方は <a href="/sos/">買えなかった直後に</a> のページにまとめてあります。</p>
+</div></div>
+<footer>
+<div class="foot-in">
+<div class="foot-logo">KIDULTIA.</div>
+<div class="foot-catch">大人ですが、何か？ ─ 年齢なんて、かわいいものを諦める理由にならない。</div>
+<div class="foot-links">
+<a href="/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">トップ</a>
+<a href="/goods/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">商品一覧</a>
+<a href="/news/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">記事一覧</a>
+<a href="/video/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">動画一覧</a>
+<a href="/retail/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">小売店キャンペーン</a>
+<a href="/calendar/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">お買い物カレンダー</a>
+<a href="/ip/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">推しから探す</a>
+<a href="/maker/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">メーカー一覧</a>
+<a href="/business/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">事業者の方へ（広告掲載のご案内）</a>
+<a href="/business/#contact" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">お問い合わせ</a>
+<a href="/corrections/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">訂正記録</a>
+<a href="/kotoba/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">言葉のまま、相談していい</a>
+<a href="/stories/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">大人の趣味の節目</a>
+<a href="/season/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">暮らしの暦</a>
+<a href="/sos/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">買えなかった直後に</a>
+<a href="/sheet/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">今月の推し活シート</a>
+<a href="/after/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">買ったあと</a>
+<a href="/kimeru/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">候補が決まったら（PR）</a>
+<a href="/tools/sej-chiikawa-bonus/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">特典コンプ計算機</a>
+<a href="/fukubukuro/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">福袋まとめ</a>
+<a href="/kuji-online/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">オンラインくじの計算と条件</a>
+<a href="/prize/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">プライズ登場カレンダー</a>
+<a href="/tools/gacha-complete/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">ガチャのコンプ計算機</a>
+<a href="/deadline/" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">締切一覧</a>
+<a href="/#install" style="padding:10px 12px;font-size:13px;letter-spacing:.08em">ホーム画面に追加（アプリ化）</a>
+</div>
+<nav class="sns-links" aria-label="SNS"><a href="https://www.instagram.com/kidultia.jp/" rel="noopener" target="_blank">Instagram</a><a href="https://www.threads.com/@kidultia.jp" rel="noopener" target="_blank">Threads</a><a href="https://www.tiktok.com/@kidultia.jp" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@kidultia" rel="noopener" target="_blank">YouTube</a></nav>
+<p class="sound-row" style="margin:14px 0 0"><button class="btn ghost" id="logoSoundBtn" type="button">♪ オープニングサウンド：オン</button> <span style="font-size:12px;color:#8a8378">サイトを開いて最初のタップで、ガチャを回す音が短く流れます。</span></p>
+<p class="guarantee">計算保証：掲載した数字が公式情報と違っていたら、確認から24時間以内に直し、<a href="/corrections/">訂正記録</a>に残します。お気づきの点は <a href="mailto:info@reiclam.com">info@reiclam.com</a> までお知らせください。</p>
+<p class="foot-note">
+KIDULTIA は、レイクラム合同会社が運営する独立したWEBマガジンです。Produced by reiclam<br />
+編集記事と広告（PR表記のもの）は明確に区別しています。商品のビジュアルは、メーカーの使用許諾を得た公式画像、または公式発表で使用条件が明記された画像を、クレジット表記つきで掲載しています。それ以外はタイポグラフィによる仮表示です。記事の写真はフリー素材等のテーマイメージであり、特定の商品を写したものではありません。生成写真に写る商品は実在しないイメージ画像です。<br />
+© KIDULTIA Produced by reiclam ─ Prototype Ver.0.5
+</p>
+</div>
+</footer>
+<script src="/assets/thumb.js?v=c2a2f67138"></script>
+<script src="/assets/site.js?v=db9d21d4ce"></script>
+</body>
+</html>
