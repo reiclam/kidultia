@@ -30,6 +30,16 @@ gtag('config', 'G-3EMPT4ZP30');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/site.css?v=12caaccdf6" />
+<style>
+/* K-3やり直し：メディアの名乗りをヘッダー（ロゴ直下）へ。トップページ専用の指定 */
+.media-name{margin-top:4px;color:var(--yellow);font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.5;white-space:nowrap}
+@media (max-width:760px){
+.media-name{font-size:10.5px;margin-top:3px}
+.head-in{padding-top:9px;padding-bottom:9px}
+.tagline{margin-top:2px}
+nav.main-nav a,nav.main-nav button{padding-top:6px;padding-bottom:6px}
+}
+</style>
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#A96F7E" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
@@ -1560,7 +1570,7 @@ gtag('config', 'G-3EMPT4ZP30');
 </head><body>
 <header class="site-head">
 <div class="head-in">
-<div class="logo-box"><a class="logo" href="/">KIDULTIA<b>.</b></a><div class="tagline">FOR GROWN-UPS WHO NEVER STOP PLAYING</div></div>
+<div class="logo-box"><a class="logo" href="/">KIDULTIA<b>.</b></a><div class="media-name">大人のキャラ雑貨メディア</div><div class="tagline">FOR GROWN-UPS WHO NEVER STOP PLAYING</div></div>
 <nav class="main-nav" aria-label="メインナビゲーション">
 <a href="/goods/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">商品一覧</a>
 <a href="/news/" style="padding:10px 11px;font-size:12.5px;letter-spacing:.14em;display:inline-block">記事</a>
@@ -1579,7 +1589,6 @@ gtag('config', 'G-3EMPT4ZP30');
 <section class="kcap">
 <style>
 .kcap{background:#FFFDF5;border-bottom:4px solid #111;padding:26px 16px 30px;text-align:center}
-.kcap-media{display:inline-block;background:#FFCF00;border:3px solid #111;box-shadow:3px 3px 0 #111;font-size:13px;font-weight:900;letter-spacing:.08em;padding:4px 12px;margin-bottom:10px}
 .kcap .kcap-catch{font-size:clamp(20px,5.4vw,30px);font-weight:900;line-height:1.3}
 .kcap .kcap-sub{font-size:12px;color:#494949;margin-top:6px}
 .kcap-nw{white-space:nowrap}
@@ -1641,8 +1650,7 @@ gtag('config', 'G-3EMPT4ZP30');
 .kcap-rcard .kcap-main{display:block;text-align:center;background:#111;color:#FFCF00;font-weight:900;font-size:14px;padding:11px;text-decoration:none;margin-top:11px}
 .kcap-rcard .kcap-again{display:block;width:100%;margin-top:8px;background:#fff;border:3px solid #111;font-weight:900;font-size:13px;padding:9px;cursor:pointer;border-radius:0}
 @media (max-width:640px){
-.kcap{padding:12px 12px 20px}
-.kcap-media{font-size:12px;padding:3px 10px;margin-bottom:8px}
+.kcap{padding:6px 12px 20px}
 .kcap .kcap-catch{font-size:20px}
 .kcap .kcap-sub{font-size:11px;margin-top:4px}
 .kcap-moods{margin:10px 0 2px}
@@ -1660,7 +1668,6 @@ gtag('config', 'G-3EMPT4ZP30');
 }
 @media (prefers-reduced-motion: reduce){.kcap-knob{animation:none}.kcap-machine.kcap-spinning .kcap-knob,.kcap-machine.kcap-spinning .kcap-dome,.kcap-machine.kcap-dropped .kcap-dropcap,.kcap-result.kcap-show{animation:none}}
 </style>
-<div class="kcap-media">大人のキャラ雑貨メディア</div>
 <div class="kcap-catch">今日のカプセル、1つ開けてみませんか。</div>
 <p class="kcap-sub">中身は全部、実在の商品です。価格・発売日・出典つきで出てきます。<span class="kcap-nw">これは販売ではなく、発見です。</span></p>
 <div class="kcap-photos">
