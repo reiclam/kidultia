@@ -4989,3 +4989,10 @@ footer button:focus-visible {
 /* ============================================================
    END OF KIDULTIA BRAND DESIGN SYSTEM v1.0
    ============================================================ */
+
+/* 自分のAIへ通知させるボタン（2026-12-17） */
+.ai-notify{margin:14px 0;padding:14px 16px;border:1px solid var(--pink-deep,#c2546e);background:#fff}
+.ai-notify-lead{margin:0 0 10px;font-size:13.5px;font-weight:700}
+.ai-notify-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ai-notify-open{font-size:13px;color:var(--pink-deep,#c2546e)}
+.ai-notify-done{margin:10px 0 0;font-size:13px;color:var(--pink-deep,#c2546e);font-weight:700}

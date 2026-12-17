@@ -354,3 +354,33 @@ KIDULTIA v2 — 共通インタラクション
     });
   });
 })();
+
+/* 自分のAIへ通知させるボタン：プロンプトをクリップボードへコピー（2026-12-17） */
+(function () {
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-ai-prompt-copy]") : null;
+    if (!btn) return;
+    var box = btn.closest(".ai-notify");
+    if (!box) return;
+    var src = box.querySelector(".ai-prompt-text");
+    var text = src ? src.textContent.trim() : "";
+    if (!text) return;
+    function done() {
+      var d = box.querySelector(".ai-notify-done");
+      if (d) { d.hidden = false; }
+      btn.textContent = "コピーしました";
+      setTimeout(function () { btn.textContent = btn.getAttribute("data-label") || btn.textContent; }, 4000);
+    }
+    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+})();
