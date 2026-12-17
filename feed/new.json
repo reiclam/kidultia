@@ -1,9 +1,61 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p258",
+   "name": "【ハピクロ！】呪術廻戦 死滅回游 くるんぽっぷ アクリルスタンド（全8種）",
+   "date": null,
+   "dateText": "2026年12月16日12時〜予約受付中（お届け：2027年2月発送予定）",
+   "ip": "呪術廻戦",
+   "maker": "株式会社バンダイ",
+   "price": 990,
+   "url": "https://kidultia.com/goods/p258/",
+   "added": "2026-12-18",
+   "source": "株式会社バンダイ 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p259",
+   "name": "【ハピクロ！】呪術廻戦 死滅回游 くるんぽっぷ 缶バッジ（全8種）",
+   "date": null,
+   "dateText": "2026年12月16日12時〜予約受付中（お届け：2027年2月発送予定）",
+   "ip": "呪術廻戦",
+   "maker": "株式会社バンダイ",
+   "price": 550,
+   "url": "https://kidultia.com/goods/p259/",
+   "added": "2026-12-18",
+   "source": "株式会社バンダイ 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p260",
+   "name": "TVアニメ『あかね噺』 アクリルスタンド",
+   "date": "2026-12-02",
+   "dateText": "",
+   "ip": "あかね噺",
+   "maker": "株式会社イーディス",
+   "price": 1430,
+   "url": "https://kidultia.com/goods/p260/",
+   "added": "2026-12-18",
+   "source": "株式会社イーディス 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "fair",
+   "id": "animate-shotaoni-fair-2026",
+   "name": "『俺と悠兄！』アニメ放送&『ショタおに』8巻発売記念フェア",
+   "date": "2026-12-22",
+   "endDate": "2027-01-31",
+   "ip": "ショタおに／俺と悠兄！",
+   "maker": "",
+   "retailer": "アニメイト",
+   "url": "https://kidultia.com/retail/animate-shotaoni-fair-2026/",
+   "added": "2026-12-18",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
+  },
   {
    "type": "product",
    "id": "p255",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/goods/p212/",
    "added": "2026-12-06",
    "source": "株式会社アニメイト 公式サイト「ホロライブ “墨彩の宵”フェア オンリーショップ」ページ"
-  },
-  {
-   "type": "product",
-   "id": "p213",
-   "name": "ホロライブ アクリルお守り風キーホルダー／墨彩の宵",
-   "date": "2026-12-19",
-   "dateText": "",
-   "ip": "ホロライブ（ときのそら／赤井はあと／癒月ちょこ／雪花ラミィ／森カリオペ／カエラ・コヴァルスキア／轟はじめ／響咲リオナ／虎金妃笑虎、全9種）",
-   "maker": "株式会社アニメイト",
-   "price": 990,
-   "url": "https://kidultia.com/goods/p213/",
-   "added": "2026-12-06",
-   "source": "株式会社アニメイト 公式サイト「ホロライブ “墨彩の宵”フェア オンリーショップ」ページ"
-  },
-  {
-   "type": "fair",
-   "id": "animate-hololive-bokusai-fair-2026",
-   "name": "ホロライブ “墨彩の宵”フェア ～推すならば 願って魅せよう ホロライブ～",
-   "date": "2026-12-19",
-   "endDate": "2027-01-17",
-   "ip": "ホロライブプロダクション",
-   "maker": "",
-   "retailer": "アニメイト",
-   "url": "https://kidultia.com/retail/animate-hololive-bokusai-fair-2026/",
-   "added": "2026-12-06",
-   "source": "株式会社アニメイト 公式プレスリリース／公式サイト オンリーショップページ"
-  },
-  {
-   "type": "product",
-   "id": "p208",
-   "name": "にじさんじ「Happiness Gifts ～ウィンターデート2026～」アクリルスタンド",
-   "date": "2026-12-07",
-   "dateText": "",
-   "ip": "にじさんじ（全10種）",
-   "maker": "ANYCOLOR株式会社（にじさんじ）",
-   "price": 1900,
-   "url": "https://kidultia.com/goods/p208/",
-   "added": "2026-12-05",
-   "source": "ANYCOLOR株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p209",
-   "name": "にじさんじ「Happiness Gifts ～ウィンターデート2026～」缶バッジセット",
-   "date": "2026-12-07",
-   "dateText": "",
-   "ip": "にじさんじ（全10種・1種2個セット）",
-   "maker": "ANYCOLOR株式会社（にじさんじ）",
-   "price": 1500,
-   "url": "https://kidultia.com/goods/p209/",
-   "added": "2026-12-05",
-   "source": "ANYCOLOR株式会社 公式プレスリリース（PR TIMES）"
   }
  ]
 }
