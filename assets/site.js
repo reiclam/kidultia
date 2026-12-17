@@ -53,6 +53,8 @@ KIDULTIA v2 — 共通インタラクション
       : HELPED_ACTION_TYPES.indexOf(name) >= 0;
     if (counts) gtag("event", "helped_action", { site: "kidultia", action_type: name });
   }
+  /* 別IIFE（自分のAIへ通知させるボタンのコピー処理等）からも同じ計測ヘルパーを使えるよう公開する */
+  window.kdEvent = kdEvent;
   /* calendar_view：発売カレンダー（/calendar/ 配下）の閲覧時に発火 */
   if (location.pathname.indexOf("/calendar/") === 0) kdEvent("calendar_view");
   /* official_link_click：「公式情報を見る」「公式ショップで見る」（data-official-link 属性つき）のクリック時に発火 */
@@ -366,6 +368,28 @@ KIDULTIA v2 — 共通インタラクション
     var text = src ? src.textContent.trim() : "";
     if (!text) return;
     function done() {
+      /* GA4: コピー成功時に ai_prompt_copy を1回だけ発火する（2026-12-17）。
+         ページ種類・対象は .ai-notify の data-page-type / data-target から取り、
+         無い場合はURLパスから判定する。計測は既存ヘルパー kdEvent を使う。 */
+      if (!btn.getAttribute("data-ai-copy-tracked")) {
+        btn.setAttribute("data-ai-copy-tracked", "1");
+        var pageType = box.getAttribute("data-page-type") || "";
+        var target = box.getAttribute("data-target") || "";
+        if (!pageType) {
+          var path = location.pathname || "";
+          var mIp = path.match(/^\/calendar\/ip\/([^/]+)\//);
+          var mMaker = path.match(/^\/calendar\/maker\/([^/]+)\//);
+          if (mIp) { pageType = "calendar_ip"; target = target || mIp[1]; }
+          else if (mMaker) { pageType = "calendar_maker"; target = target || mMaker[1]; }
+          else if (path === "/calendar/" || path === "/calendar") { pageType = "calendar_top"; }
+          else if (path === "/" || path === "/index.html") { pageType = "top"; }
+          else { pageType = "other"; }
+        }
+        var params = { site: "kidultia", page_type: pageType, target: target, page_path: location.pathname };
+        if (typeof window.kdEvent === "function") { window.kdEvent("ai_prompt_copy", params); }
+        else if (typeof gtag === "function") { gtag("event", "ai_prompt_copy", params); }
+        setTimeout(function () { btn.removeAttribute("data-ai-copy-tracked"); }, 1000);
+      }
       var d = box.querySelector(".ai-notify-done");
       if (d) { d.hidden = false; }
       btn.textContent = "コピーしました";
