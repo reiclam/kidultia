@@ -94,17 +94,41 @@ gtag('config', 'G-3EMPT4ZP30');
 </header>
 <main>
 <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/calendar/">お買い物カレンダー</a></li><li aria-current="page">2027年2月</li></ol></nav>
-<div class="page-head"><div class="en latin">CALENDAR 2027.02</div><h1 class="jp" style="margin:8px 0 0">2027年2月のお買い物カレンダー</h1><div class="rule"></div></div>
+<div class="page-head cal-head"><div class="en latin">CALENDAR 2027.02</div><h1 class="jp" style="margin:8px 0 0">2027年2月のお買い物カレンダー</h1><div class="rule"></div></div>
+<style>
+.page-head.cal-head{padding:24px 24px 20px;margin-bottom:14px}
+.page-head.cal-head .en{font-size:clamp(24px,4.2vw,50px);letter-spacing:.03em;line-height:1.1;overflow-wrap:break-word}
+.page-head.cal-head .jp{font-size:clamp(15px,1.8vw,21px)}
+.page-head.cal-head .rule{margin-top:12px}
+.cal-lead{margin:0 auto 10px;font-size:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px;padding-bottom:10px}
+.cal-card{display:flex;flex-direction:column;min-width:0;background:var(--white);border:2px solid var(--ink);overflow:hidden;text-align:left}
+.cal-card .p-thumb{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--white);border-bottom:2px solid var(--ink)}
+.cal-card .p-thumb img,.cal-card .p-thumb svg{width:100%;height:100%;object-fit:contain}
+.cal-card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cal-card-date{font-size:25px;font-weight:var(--weight-heavy);line-height:1.15;color:var(--ink)}
+.cal-remain{display:inline-block;align-self:flex-start;background:var(--red);color:var(--white);border:2px solid var(--ink);padding:3px 9px;font-size:13.5px;font-weight:var(--weight-heavy)}
+.cal-remain.soft{background:var(--yellow);color:var(--ink)}
+.cal-card h4{margin:2px 0 0;font-size:16px;font-weight:var(--weight-heavy);line-height:1.45}
+.cal-card h4 a{color:inherit;text-decoration:none}
+.cal-card .cal-meta{font-size:12.5px;color:var(--muted);line-height:1.55}
+.cal-card .cal-note{font-size:12px;color:var(--pink-deep);margin:0}
+.cal-card .prod-links{margin-top:auto;padding-top:6px}
+.ics-guide.compact{padding:12px 16px;margin:20px auto}
+.ics-guide.compact p{font-size:13.5px;line-height:1.65}
+.ics-guide.compact details{margin-top:8px}
+.ics-guide.compact summary{cursor:pointer;font-weight:var(--weight-heavy);font-size:13.5px}
+.ics-guide.compact .ics-detail p{margin-top:8px;font-size:13px;line-height:1.7}
+@media (max-width:560px){
+.page-head.cal-head{padding:20px 16px 16px}
+.page-head.cal-head .en{font-size:clamp(21px,7vw,28px)}
+.cal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cal-card-date{font-size:19px}
+.cal-card h4{font-size:14px}
+.cal-card-body{padding:10px}
+.cal-card .btn{padding:6px 8px;font-size:12px}
+}</style>
 <div class="wrap">
-<div class="ics-guide">
-<h3>発売日は、自分のカレンダーに入れておく。</h3>
-<p>発売日が決まっている商品には「発売日をカレンダーに追加」ボタンがあります。押すとカレンダーファイル（.ics）がダウンロードでき、iPhoneのカレンダーやGoogleカレンダーに発売日をそのまま登録できます。お気に入り登録と合わせて、買い逃し防止にどうぞ。発売日が「12月頃」など未確定の商品は、日付が決まり次第ボタンが使えるようになります。</p>
-<h3>推しIPの予定は、「購読」が便利です。</h3>
-<p>推しIPごとの購読用URLを、iPhoneのカレンダーやGoogleカレンダーに一度登録すると、そのIPの発売日・フェア期間が自動で入り、予定が更新されれば自動で反映されます。</p>
-<p>ちいかわ：<a href="webcal://kidultia.com/ip/chiikawa.ics">webcal://kidultia.com/ip/chiikawa.ics</a>（通常URL：https://kidultia.com/ip/chiikawa.ics）</p><p>サンリオ：<a href="webcal://kidultia.com/ip/sanrio.ics">webcal://kidultia.com/ip/sanrio.ics</a>（通常URL：https://kidultia.com/ip/sanrio.ics）</p><p>リカちゃん：<a href="webcal://kidultia.com/ip/licca.ics">webcal://kidultia.com/ip/licca.ics</a>（通常URL：https://kidultia.com/ip/licca.ics）</p><p>クレヨンしんちゃん：<a href="webcal://kidultia.com/ip/shinchan.ics">webcal://kidultia.com/ip/shinchan.ics</a>（通常URL：https://kidultia.com/ip/shinchan.ics）</p><p>すみっコぐらし：<a href="webcal://kidultia.com/ip/sumikko.ics">webcal://kidultia.com/ip/sumikko.ics</a>（通常URL：https://kidultia.com/ip/sumikko.ics）</p>
-<p>iPhone：「設定」→「カレンダー」→「アカウント」→「アカウントを追加」→「その他」→「照会するカレンダーを追加」でURLを貼り付け。Googleカレンダー：左側の「他のカレンダー」横の「＋」→「URLで追加」でURLを貼り付け。</p>
-</div>
-<div class="month-nav"><a href="/calendar/2025-07/">2025年7月</a><a href="/calendar/2026-09/">2026年9月</a><a href="/calendar/2026-10/">2026年10月</a><a href="/calendar/2026-11/">2026年11月</a><a href="/calendar/2026-12/">2026年12月</a><a href="/calendar/2027-01/">2027年1月</a><a href="/calendar/2027-02/" style="border-color:var(--pink-deep);color:var(--pink-deep);font-weight:700">2027年2月</a><a href="/calendar/">カレンダートップ</a></div>
 <div class="cal-filters" role="group" aria-label="種別で絞り込む">
 <button type="button" class="chip on" data-cal-filter="all">すべて</button>
 <button type="button" class="chip" data-cal-filter="release">発売</button>
@@ -115,296 +139,221 @@ gtag('config', 'G-3EMPT4ZP30');
 <p class="cal-empty" data-cal-empty hidden>選択した種別の予定は、このページにはありません。</p>
 <section class="blk" style="padding-top:6px">
 <div class="cal-month-block cal-sec-ongoing" style="background:var(--pink-soft, #fdf3f5);border:1px solid var(--pink-deep);padding:14px 14px 4px;margin-bottom:26px"><h3 class="cal-group" style="font-size:26px;border-bottom:3px solid var(--pink-deep);padding-bottom:8px">開催中 <span class="en latin">NOW</span> <span style="font-size:13px;color:var(--muted)">17件</span></h3>
-<div class="cal-prod" data-kind="fair" data-ips="">
+<div class="cal-grid"><article class="cal-card" data-kind="fair" data-ips="">
 <a class="p-thumb" href="/retail/loft-takeoff-popup-sakae/"><img src="/assets/photos/bf-loft-takeoff-popup-sakae.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：ロフト</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.14</span><span class="kind-badge k-fair">コーナー展開</span><span class="phase-badge">開始</span><span>ロフト</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">2月28日まで</div>
+<span class="cal-remain">あと73日で終了</span>
 <h4><a href="/retail/loft-takeoff-popup-sakae/">ぬいぐるみのテイクオフ POP UP SHOP</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>ロフト</dd></div>
-<div><dt>種類</dt><dd>コーナー展開</dd></div>
-<div><dt>期間</dt><dd>2026年11月14日(土)～2027年2月28日(日)</dd></div>
-<div><dt>対象店舗</dt><dd>栄ロフト（6階 バラエティ雑貨売場）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">栄ロフトのバラエティ雑貨売場で開催中の、ぬいぐるみ専門のPOP UP SHOP。2027年2月末までの長期開催です。取扱商品の詳細は公式ページでご確認ください。同じ売場ではPalm PalsのPOP UP SHOPも並行…</p>
+<p class="cal-meta">ロフト／コーナー展開<br />2026年11月14日(土)～2027年2月28日(日)</p>
 
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/loft-takeoff-popup-sakae/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.loft.co.jp/shop_list/info.php?shop_id=525&amp;info_id=722427" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/loft-takeoff-popup-sakae/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.loft.co.jp/shop_list/info.php?shop_id=525&amp;info_id=722427" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="chiikawa">
+</div></article><article class="cal-card" data-kind="limited" data-ips="chiikawa">
 <a class="p-thumb" href="/retail/chiikawa-escape-home-2026/"><img src="/assets/photos/bf-chiikawa-escape-home-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：ESCAPE株式会社（販売：ローソンメトロス11店舗／ESCAPE.ID郵送販売） ©nagano</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.09</span><span class="kind-badge k-limited">その他</span><span class="phase-badge">開始</span><span>ESCAPE株式会社（販売：ローソンメトロス11店舗／ESCAPE.ID郵送販売）</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">2月28日まで</div>
+<span class="cal-remain">あと73日で終了</span>
 <h4><a href="/retail/chiikawa-escape-home-2026/">『映画ちいかわ』東京メトロ脱出ゲーム「おうちで遊べる版」</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>ESCAPE株式会社（販売：ローソンメトロス11店舗／ESCAPE.ID郵送販売）</dd></div>
-<div><dt>種類</dt><dd>その他</dd></div>
-<div><dt>期間</dt><dd>プレイ期間 2026年11月9日(月)〜2027年2月28日(日)（キットは2026年11月4日より郵送販売開始、ローソンメトロス11店舗では11月9日より店頭販売）</dd></div>
-<div><dt>対象店舗</dt><dd>ローソンメトロス11店舗／郵送販売</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">東京メトロ沿線で開催された周遊型謎解きゲームの自宅版。限定オリジナルポストカードと、開催時のクリア景品「ぷくぷくシール」が同梱される。</p>
+<p class="cal-meta">ESCAPE株式会社（販売：ローソンメトロス11店舗／ESCAPE.ID郵送販売）／その他<br />プレイ期間 2026年11月9日(月)〜2027年2月28日(日)（キットは2026年11月4日より郵送販売開始、ローソンメトロス11店舗では11月9日より店頭販売）</p>
 
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/chiikawa-escape-home-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://prtimes.jp/main/html/rd/p/000000192.000148619.html" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/chiikawa-escape-home-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://prtimes.jp/main/html/rd/p/000000192.000148619.html" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="fair" data-ips="">
+</div></article><article class="cal-card" data-kind="fair" data-ips="">
 <a class="p-thumb" href="/retail/kiddyland-pupupu-winter-2026/"><img src="/assets/photos/bf-kiddyland-pupupu-winter-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：キデイランド</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.12.04</span><span class="kind-badge k-fair">フェア</span><span class="phase-badge">開始</span><span>キデイランド</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">12月4日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/kiddyland-pupupu-winter-2026/">プププマーケットウィンターキャンペーン2026</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>キデイランド</dd></div>
-<div><dt>種類</dt><dd>フェア</dd></div>
-<div><dt>期間</dt><dd>2026年12月4日(金)～開催!</dd></div>
-<div><dt>対象店舗</dt><dd>KIRBY&#39;S PUPUPU MARKET 5店舗（原宿店／新宿店／名古屋パルコ店／大阪梅田店／心斎橋パルコ店）、キデイランド9店舗（池袋サンシャインシティ店／武蔵小杉店／ららぽーと湘南平塚店／京都四条河原町店／神戸店／三宮店／広島パルコ店／福岡パルコ店／アミュプラザくまもと店）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">カービィの専門コーナー「KIRBY&#39;S PUPUPU MARKET」とキデイランド各店で始まるウィンターキャンペーン。店舗の種類によって開催内容が異なると公式に明記されています。具体的な特典内容は公式ページの画像案内が中…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">キデイランド／フェア<br />2026年12月4日(金)～開催!</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/kiddyland-pupupu-winter-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.kiddyland.co.jp/event/kirby_pupupu202612/" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/kiddyland-pupupu-winter-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.kiddyland.co.jp/event/kirby_pupupu202612/" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="sanrio">
+</div></article><article class="cal-card" data-kind="limited" data-ips="sanrio">
 <a class="p-thumb" href="/retail/sanrio-xmas-novelty-2026/"><img src="/assets/photos/bf-sanrio-xmas-novelty-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：サンリオショップ</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.20</span><span class="kind-badge k-limited">ノベルティ・特典</span><span class="phase-badge">開始</span><span>サンリオショップ</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">11月20日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/sanrio-xmas-novelty-2026/">クリスマス限定ノベルティ「キラキラチャーム」プレゼント</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>サンリオショップ</dd></div>
-<div><dt>種類</dt><dd>ノベルティ・特典</dd></div>
-<div><dt>期間</dt><dd>配付開始：11月20日（金） ※サンリオオンラインショップは同日10:00～／※数量限定のため、なくなり次第終了です。</dd></div>
-<div><dt>対象店舗</dt><dd>全国のサンリオ直営店・百貨店のサンリオコーナー（一部実施していない店舗あり）／サンリオオンラインショップ 本店・楽天市場店・Yahoo!ショッピング店</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">5,500円（税込）以上のお買い上げで、クリスマス限定「キラキラチャーム」（全7種）をプレゼント。店舗では好きなキャラクターを選べるのが嬉しいところ。オンラインではランダム配付で、11,000円以上で2個まで。数量限定な…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">サンリオショップ／ノベルティ・特典<br />配付開始：11月20日（金） ※サンリオオンラインショップは同日10:00～／※数量限定のため、なくなり次第終了です。</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/sanrio-xmas-novelty-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.sanrio.co.jp/news/shop/mx-xmas-novelty-20261113/?id=i5" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/sanrio-xmas-novelty-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.sanrio.co.jp/news/shop/mx-xmas-novelty-20261113/?id=i5" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="fair" data-ips="">
+</div></article><article class="cal-card" data-kind="fair" data-ips="">
 <a class="p-thumb" href="/retail/hands-miku-patchwork/"><img src="/assets/photos/bf-hands-miku-patchwork.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：ハンズ</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.12.11</span><span class="kind-badge k-fair">コーナー展開</span><span class="phase-badge">開始</span><span>ハンズ</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">12月11日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/hands-miku-patchwork/">初音ミク Patchwork Parade ～パッチワークパレード～ POP UP SHOP in ハンズ</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>ハンズ</dd></div>
-<div><dt>種類</dt><dd>コーナー展開</dd></div>
-<div><dt>期間</dt><dd>2026年12月11日（金）発売・開催（終了日は公式特設サイトでご確認ください）</dd></div>
-<div><dt>対象店舗</dt><dd>ハンズのフェア展開店舗（対象店舗の詳細は公式特設サイトでご確認ください）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">12月11日スタート。「パッチワーク」をテーマに村上ゆいち氏が描き下ろしたイラストのグッズが並ぶPOP UP SHOP。ふわふわブランケットやぬいぐるみ20cmなど、冬の暮らしに寄せたアイテムが揃います。関連商品を1会計…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">ハンズ／コーナー展開<br />2026年12月11日（金）発売・開催（終了日は公式特設サイトでご確認ください）</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/hands-miku-patchwork/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://hatsunemiku-hands.com/" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/hands-miku-patchwork/">詳細を見る</a>
+<a class="btn pink sm" href="https://hatsunemiku-hands.com/" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="sanrio">
+</div></article><article class="cal-card" data-kind="limited" data-ips="sanrio">
 <a class="p-thumb" href="/retail/thankyo-pompompurin/"><img src="/assets/photos/bf-thankyo-pompompurin.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：サンキューマート</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.18</span><span class="kind-badge k-limited">その他</span><span class="phase-badge">開始</span><span>サンキューマート</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">11月18日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/thankyo-pompompurin/">デビュー30周年「ポムポムプリン」限定アイテム</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>サンキューマート</dd></div>
-<div><dt>種類</dt><dd>その他</dd></div>
-<div><dt>期間</dt><dd>WEB先行予約：2026年11月18日（水）12:00～（各商品上限数に達し次第、受付終了）／店頭販売：2026年12月中旬より、店舗毎・アイテム毎に入荷順次販売</dd></div>
-<div><dt>対象店舗</dt><dd>サンキューマート店舗（店頭販売）／公式オンラインショップ（WEB先行予約）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">デビュー30周年を迎えたポムポムプリンの限定アイテムがサンキューマートに登場。全22アイテム、各390円（税込429円）。洗濯ネット、折りたたみ傘ポーチ、ティッシュポーチ、ぬいぐるみヘアゴムなど、「チームプリン」デザイン…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">サンキューマート／その他<br />WEB先行予約：2026年11月18日（水）12:00～（各商品上限数に達し次第、受付終了）／店頭販売：2026年12月中旬より、店舗毎・アイテム毎に入荷順次販売</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/thankyo-pompompurin/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://thankyoumart.jp/blogs/news/pompompurin-sanrio" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/thankyo-pompompurin/">詳細を見る</a>
+<a class="btn pink sm" href="https://thankyoumart.jp/blogs/news/pompompurin-sanrio" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="">
+</div></article><article class="cal-card" data-kind="limited" data-ips="">
 <a class="p-thumb" href="/retail/thankyo-isiyowachan/"><img src="/assets/photos/bf-thankyo-isiyowachan.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：サンキューマート</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.20</span><span class="kind-badge k-limited">その他</span><span class="phase-badge">開始</span><span>サンキューマート</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">11月20日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/thankyo-isiyowachan/">「いしよわちゃん」限定アイテム</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>サンキューマート</dd></div>
-<div><dt>種類</dt><dd>その他</dd></div>
-<div><dt>期間</dt><dd>WEB先行予約：2026年11月20日（金）12:00～（各商品上限数に達し次第、受付終了）／店頭販売：2026年12月中旬より、店舗毎・アイテム毎に入荷順次販売</dd></div>
-<div><dt>対象店舗</dt><dd>サンキューマート店舗（店頭販売）／公式オンラインショップ（WEB先行予約）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">サンエックスの「いしよわちゃん」と仲間たちの限定アイテムがサンキューマートに登場。全21アイテム、各390円（税込429円、ステッカーはよりどり2点で390円）。エコバッグ、Tシャツ、リストレスト、マルチトレイなど、デス…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">サンキューマート／その他<br />WEB先行予約：2026年11月20日（金）12:00～（各商品上限数に達し次第、受付終了）／店頭販売：2026年12月中旬より、店舗毎・アイテム毎に入荷順次販売</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/thankyo-isiyowachan/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://thankyoumart.jp/blogs/news/isiyowatyann" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/thankyo-isiyowachan/">詳細を見る</a>
+<a class="btn pink sm" href="https://thankyoumart.jp/blogs/news/isiyowatyann" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="">
+</div></article><article class="cal-card" data-kind="limited" data-ips="">
 <a class="p-thumb" href="/retail/aeon-bt21-doublefocus/"><img src="/assets/photos/bf-aeon-bt21-doublefocus.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：イオン</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.27</span><span class="kind-badge k-limited">その他</span><span class="phase-badge">開始</span><span>イオン</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">11月27日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/aeon-bt21-doublefocus/">BT21 Doublefocus（ダブルフォーカス）ピックアップ</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>イオン</dd></div>
-<div><dt>種類</dt><dd>その他</dd></div>
-<div><dt>期間</dt><dd>11月27日(金)9:00より販売 ※オンライン予定数終了次第、販売終了となります</dd></div>
-<div><dt>対象店舗</dt><dd>イオンスタイルオンライン</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">イオン限定ブランド「Doublefocus」から、BT21のアパレル6アイテムが登場。クリームプリントや散りばめプリントのプルオーバー、スウェットパンツ、ZIPパーカで、いずれもユニセックス。本体2,980円〜3,980…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">イオン／その他<br />11月27日(金)9:00より販売 ※オンライン予定数終了次第、販売終了となります</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/aeon-bt21-doublefocus/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://aeonretail.com/Form/Product/ProductList.aspx?gspscol=400453031&amp;psc=5" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/aeon-bt21-doublefocus/">詳細を見る</a>
+<a class="btn pink sm" href="https://aeonretail.com/Form/Product/ProductList.aspx?gspscol=400453031&amp;psc=5" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="fair" data-ips="">
+</div></article><article class="cal-card" data-kind="fair" data-ips="">
 <a class="p-thumb" href="/retail/donki-villains-2026aw/"><img src="/assets/photos/bf-donki-villains-2026aw.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：ドン・キホーテ</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.10.01</span><span class="kind-badge k-fair">フェア</span><span class="phase-badge">開始</span><span>ドン・キホーテ</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">10月1日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/donki-villains-2026aw/">『ヴィランズ』秋冬シーズン限定グッズ</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>ドン・キホーテ</dd></div>
-<div><dt>種類</dt><dd>フェア</dd></div>
-<div><dt>期間</dt><dd>2026年10月1日(木)～順次発売、無くなり次第終了 ※商品ごとに発売日が異なります</dd></div>
-<div><dt>対象店舗</dt><dd>ドン・キホーテ取扱店舗（取り扱いのない店舗もございます。展開店舗は予告なく変更になる場合がございます）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">「ヴィランズ」をテーマにした、ドン・キホーテの秋冬限定グッズ。デザインケープ、耳付きヘアクリップ、カラーチェンジタンブラー、入浴剤、裏起毛スウェットやパーカー、ボア上下セットまで、身にまとう系が厚いラインナップです。商品…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">ドン・キホーテ／フェア<br />2026年10月1日(木)～順次発売、無くなり次第終了 ※商品ごとに発売日が異なります</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/donki-villains-2026aw/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.donki.com/products/villains_2026aw/index.php" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/donki-villains-2026aw/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.donki.com/products/villains_2026aw/index.php" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="">
+</div></article><article class="cal-card" data-kind="limited" data-ips="">
 <a class="p-thumb" href="/retail/donki-teenieping/"><img src="/assets/photos/bf-donki-teenieping.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：ドン・キホーテ</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.12.05</span><span class="kind-badge k-limited">ノベルティ・特典</span><span class="phase-badge">開始</span><span>ドン・キホーテ</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">12月5日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/donki-teenieping/">デザート キャッチ！ティニピン ♡ ドン・キホーテ限定オリジナルグッズ</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>ドン・キホーテ</dd></div>
-<div><dt>種類</dt><dd>ノベルティ・特典</dd></div>
-<div><dt>期間</dt><dd>店頭：2026年12月5日(土) AM10:00～なくなり次第終了／オンライン販売（エニマイSTORE予定）：2026年12月11日(金) PM12:00～なくなり次第終了</dd></div>
-<div><dt>対象店舗</dt><dd>ドン・キホーテ対象店舗（取り扱いのない店舗あり）。購入特典はキラキラドンキ横浜ワールドポーターズ店限定</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">「デザート キャッチ！ティニピン」のドン・キホーテ限定オリジナルグッズが12月5日に発売。「パティシエ姿」の描き下ろしイラストで、フォトキーホルダー、アイシングクッキー風アクリルキーホルダー、缶バッジ、もこもこパーカー、…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">ドン・キホーテ／ノベルティ・特典<br />店頭：2026年12月5日(土) AM10:00～なくなり次第終了／オンライン販売（エニマイSTORE予定）：2026年12月11日(金) PM12:00～なくなり次第終了</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/donki-teenieping/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.donki.com/products/catchteenieping/" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/donki-teenieping/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.donki.com/products/catchteenieping/" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="fair" data-ips="chiikawa">
+</div></article><article class="cal-card" data-kind="fair" data-ips="chiikawa">
 <a class="p-thumb" href="/retail/chiikawa-clinic-popup-2026/"><img src="/assets/photos/bf-chiikawa-clinic-popup-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：キデイランド（ちいかわらんど含む全国19か所） ©nagano</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.27</span><span class="kind-badge k-fair">コーナー展開</span><span class="phase-badge">開始</span><span>キデイランド（ちいかわらんど含む全国19か所）</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">11月27日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/chiikawa-clinic-popup-2026/">期間限定ショップ『ちいかわクリニック』</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>キデイランド（ちいかわらんど含む全国19か所）</dd></div>
-<div><dt>種類</dt><dd>コーナー展開</dd></div>
-<div><dt>期間</dt><dd>2026年11月27日(金)〜（終了日は会場により異なる。東京駅一番街〜12月24日、ギンザミライミュージアム〜12月27日、名古屋PARCO〜12月20日、キデイランド大阪梅田店POP UP〜12月9日、キデイランド広島パルコ店POP UP〜2027年1月6日、アピア（札幌）〜2027年1月5日、アミュプラザくまもと〜2027年1月11日。ちいかわらんど11店舗は終了日未定）</dd></div>
-<div><dt>対象店舗</dt><dd>キデイランド・ちいかわらんど等 全国19か所</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">ナース・ドクター姿のちいかわたちの期間限定ショップ。購入特典は3,300円以上でプラスチックカード（全8種・ランダム1枚）、5,500円以上でサラサクリップボールペン、8,800円以上でぬいぐるみおかおバッジ（全8種・ラ…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">キデイランド（ちいかわらんど含む全国19か所）／コーナー展開<br />2026年11月27日(金)〜（終了日は会場により異なる。東京駅一番街〜12月24日、ギンザミライミュージアム〜12月27日、名古屋PARCO〜12月20日、キデイランド大阪梅田店POP UP〜12月9日、キデイランド広島パルコ店POP UP〜2027年1月6日、アピア（札幌）〜2027年1月5日、アミュプラザくまもと〜2027年1月11日。ちいかわらんど11店舗は終了日未定）</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/chiikawa-clinic-popup-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://chiikawa-info.jp/p26/chiikawaclinic/" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/chiikawa-clinic-popup-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://chiikawa-info.jp/p26/chiikawaclinic/" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="fair" data-ips="chiikawa">
+</div></article><article class="cal-card" data-kind="fair" data-ips="chiikawa">
 <a class="p-thumb" href="/retail/seven-chiikawa-fair-2026/"><img src="/assets/photos/sej-chiikawa-kv.jpg" alt="" loading="lazy" /><span class="img-credit">©nagano</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.12.03</span><span class="kind-badge k-fair">フェア</span><span class="phase-badge">開始</span><span>セブン-イレブン</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">12月3日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/seven-chiikawa-fair-2026/">セブン-イレブン×ちいかわ『冬もちいかわとワクワクしよっ！』コラボフェア</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>セブン-イレブン</dd></div>
-<div><dt>種類</dt><dd>フェア</dd></div>
-<div><dt>期間</dt><dd>2026年12月3日(木)より順次開催（フェア全体の終了日は公式発表に明記なし）</dd></div>
-<div><dt>対象店舗</dt><dd>全国のセブン-イレブン</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">作中の食べ物を再現したコラボフード全12品や限定雑貨を展開。対象商品の同時購入でもらえる購入特典は全4弾（12月3日シャカプニチャーム／12月5日A5ノート／12月8日チャーム／12月10日A4クリアファイル、いずれも1…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">セブン-イレブン／フェア<br />2026年12月3日(木)より順次開催（フェア全体の終了日は公式発表に明記なし）</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/seven-chiikawa-fair-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.sej.co.jp/company/news_release/news/2026/20261124.html" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/seven-chiikawa-fair-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.sej.co.jp/company/news_release/news/2026/20261124.html" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="chiikawa">
+</div></article><article class="cal-card" data-kind="limited" data-ips="chiikawa">
 <a class="p-thumb" href="/retail/chiikawamarket-clinic-novelty-2026/"><img src="/assets/photos/bf-chiikawamarket-clinic-novelty-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：ちいかわマーケット（公式通販） ©nagano</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.27</span><span class="kind-badge k-limited">ノベルティ・特典</span><span class="phase-badge">開始</span><span>ちいかわマーケット（公式通販）</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">11月27日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/chiikawamarket-clinic-novelty-2026/">ちいかわマーケット『ちいかわクリニック』購入特典</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>ちいかわマーケット（公式通販）</dd></div>
-<div><dt>種類</dt><dd>ノベルティ・特典</dd></div>
-<div><dt>期間</dt><dd>2026年11月27日(金)11:00〜（いずれも数量に達し次第終了）</dd></div>
-<div><dt>対象店舗</dt><dd>ちいかわマーケット（公式通販）／ちいかわらんど／催事会場</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">公式通販の購入特典。商品を1,100円（税込）購入ごとに「ないぞういろいろホログラムステッカー（全9種）」をランダムで1枚、3,300円（税込）以上で「ちいかわクリニック」デザインのオリジナルBOXで配送、8,800円（…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">ちいかわマーケット（公式通販）／ノベルティ・特典<br />2026年11月27日(金)11:00〜（いずれも数量に達し次第終了）</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/chiikawamarket-clinic-novelty-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://chiikawa-info.jp/p26/chiikawaclinic/" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/chiikawamarket-clinic-novelty-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://chiikawa-info.jp/p26/chiikawaclinic/" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="fair" data-ips="sanrio">
+</div></article><article class="cal-card" data-kind="fair" data-ips="sanrio">
 <a class="p-thumb" href="/retail/kiddyland-littletwinstars-dreamy2/"><img src="/assets/photos/bf-kiddyland-littletwinstars-dreamy2.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：キデイランド</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.12.04</span><span class="kind-badge k-fair">フェア</span><span class="phase-badge">開始</span><span>キデイランド</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">12月4日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/kiddyland-littletwinstars-dreamy2/">Little Twin Stars～Dreamy journey2～</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>キデイランド</dd></div>
-<div><dt>種類</dt><dd>フェア</dd></div>
-<div><dt>期間</dt><dd>2026年12月4日(金)～開催</dd></div>
-<div><dt>対象店舗</dt><dd>キデイランド20店舗（原宿店／新宿店／吉祥寺店／二子玉川店／池袋サンシャインシティ店／武蔵小杉店／ららぽーと湘南平塚店／ららぽーと富士見店／浦和美園店／名古屋パルコ店／大阪梅田店／心斎橋パルコ店／堺鉄砲町店／京都四条河原町店／神戸店／広島パルコ店／福岡パルコ店／アミュプラザくまもと店／アミュプラザおおいた店／鹿児島店）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">リトルツインスターズのフェア「Dreamy journey2」が、12月4日からキデイランド20店舗で始まります。取扱商品の詳細は公式ページで画像中心に案内されているため、お目当てがある場合は来店前に公式ページで確認を。…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">キデイランド／フェア<br />2026年12月4日(金)～開催</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/kiddyland-littletwinstars-dreamy2/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.kiddyland.co.jp/event/202612littletwinstars/" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/kiddyland-littletwinstars-dreamy2/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.kiddyland.co.jp/event/202612littletwinstars/" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="fair" data-ips="shinchan">
+</div></article><article class="cal-card" data-kind="fair" data-ips="shinchan">
 <a class="p-thumb" href="/retail/cinemaparade-selection1999-2026/"><img src="/assets/photos/bf-cinemaparade-selection1999-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：双葉社（シネマパレード）</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.11.26</span><span class="kind-badge k-fair">フェア</span><span class="phase-badge">開始</span><span>双葉社（シネマパレード）</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">11月26日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/cinemaparade-selection1999-2026/">新シリーズ「シネマセレクション1999」発売（ケロリンコラボ同時発売）</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>双葉社（シネマパレード）</dd></div>
-<div><dt>種類</dt><dd>フェア</dd></div>
-<div><dt>期間</dt><dd>2026年11月26日(木)「いいふろの日」より発売（終了日は公式発表に明記なし）</dd></div>
-<div><dt>対象店舗</dt><dd>シネマパレード各店／シネマパレードオンラインストア／キデイランド一部店舗</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">1999年公開『映画クレヨンしんちゃん 爆発！温泉わくわく大決戦』をモチーフにした描き下ろしグッズシリーズの発売。銭湯の湯桶「ケロリン」とのコラボアイテム（湯桶・お風呂タオル・スパバッグ・コンパクトミラー等）も同時展開。…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">双葉社（シネマパレード）／フェア<br />2026年11月26日(木)「いいふろの日」より発売（終了日は公式発表に明記なし）</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/cinemaparade-selection1999-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://prtimes.jp/main/html/rd/p/000001156.000014531.html" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/cinemaparade-selection1999-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://prtimes.jp/main/html/rd/p/000001156.000014531.html" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="shinchan">
+</div></article><article class="cal-card" data-kind="limited" data-ips="shinchan">
 <a class="p-thumb" href="/retail/nijigennomori-shinchan-room-2026/"><img src="/assets/photos/bf-nijigennomori-shinchan-room-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：ニジゲンノモリ</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.10.13</span><span class="kind-badge k-limited">ノベルティ・特典</span><span class="phase-badge">開始</span><span>ニジゲンノモリ</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">10月13日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/nijigennomori-shinchan-room-2026/">GRAND CHARIOT 北斗七星135° クレヨンしんちゃんコラボルーム「選べる宿泊特典」</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>ニジゲンノモリ</dd></div>
-<div><dt>種類</dt><dd>ノベルティ・特典</dd></div>
-<div><dt>期間</dt><dd>2026年10月13日(火)～2027年春（予定）</dd></div>
-<div><dt>対象店舗</dt><dd>GRAND CHARIOT 北斗七星135°（ニジゲンノモリ公式宿泊施設）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">コラボルーム「オラのコクーン」「ヘンダーコクーン」の宿泊者を対象に、3種類の特典から1種類を選べる期間限定特典。①色付け体験 ②オリジナル「シロのマルチポシェット」＋ミニゲーム ③アトラクションチケット（ゴールドチケット…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">ニジゲンノモリ／ノベルティ・特典<br />2026年10月13日(火)～2027年春（予定）</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/nijigennomori-shinchan-room-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.nijigennomori.com/2026/10/08/nijigennomori-583/" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/nijigennomori-shinchan-room-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.nijigennomori.com/2026/10/08/nijigennomori-583/" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div><div class="cal-prod" data-kind="limited" data-ips="sanrio">
+</div></article><article class="cal-card" data-kind="limited" data-ips="sanrio">
 <a class="p-thumb" href="/retail/andst-sanrio-collab9-2026/"><img src="/assets/photos/bf-andst-sanrio-collab9-2026.jpg" alt="" loading="lazy" /><span class="img-credit">画像提供：and ST（アダストリア）</span></a>
-<div class="cal-prod-body">
-<div class="cal-prod-top"><span class="cal-date-badge">2026.12.11</span><span class="kind-badge k-limited">ノベルティ・特典</span><span class="phase-badge">開始</span><span>and ST（アダストリア）</span></div>
+<div class="cal-card-body">
+<div class="cal-card-date">12月11日〜開催中</div>
+<span class="cal-remain soft">開催中</span>
 <h4><a href="/retail/andst-sanrio-collab9-2026/">サンリオキャラクターズ×アダストリア9ブランド コラボ第9弾 ホリデーコレクション</a></h4>
-<dl class="cal-fields">
-<div><dt>小売店</dt><dd>and ST（アダストリア）</dd></div>
-<div><dt>種類</dt><dd>ノベルティ・特典</dd></div>
-<div><dt>期間</dt><dd>2026年12月11日（金）10:00～順次発売。店舗限定ショッピングバッグは先着・なくなり次第終了（終了日は公式発表に明記なし）</dd></div>
-<div><dt>対象店舗</dt><dd>GLOBAL WORK、LOWRYS FARM、repipi armario、10C REPIPI、Elura、ALAND、tiny tiny、PAGEBOY、Andemiu 各ブランド店舗、and STストア全店（アウトレット除く）、公式WEBストア and ST（商品販売のみ）</dd></div>
-</dl>
-<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">アダストリアの9ブランドと公式WEBストア「and ST」で、サンリオキャラクターズとのコラボ第9弾が2026年12月11日10:00から順次発売。対象ブランド店舗でコラボアイテムを税込2,000円以上買うと、先着で店舗…</p>
-<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
+<p class="cal-meta">and ST（アダストリア）／ノベルティ・特典<br />2026年12月11日（金）10:00～順次発売。店舗限定ショッピングバッグは先着・なくなり次第終了（終了日は公式発表に明記なし）</p>
+<p class="cal-note">※終了日は公式未公表です。期間は公式表記で確認してください。</p>
 <div class="prod-links">
-<a class="btn ghost sm" href="/retail/andst-sanrio-collab9-2026/">キャンペーン詳細を見る</a>
-<a class="btn pink sm" href="https://www.jiji.com/jc/article?g=prt&amp;k=000003380.000001304" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
+<a class="btn ghost sm" href="/retail/andst-sanrio-collab9-2026/">詳細を見る</a>
+<a class="btn pink sm" href="https://www.jiji.com/jc/article?g=prt&amp;k=000003380.000001304" target="_blank" rel="noopener" data-official-link="retail">公式発表</a>
 </div>
-</div></div></div>
+</div></article></div></div>
+<div class="ics-guide compact">
+<p>発売日は自分のカレンダーへ ─ 商品カードの「発売日をカレンダーに追加」ボタンで登録できます。推しIPの予定の自動更新（購読）は<a href="/ip/">推しIPハブ</a>から。</p>
+<details><summary>推しIPの購読用URLと登録手順を見る</summary>
+<div class="ics-detail">
+<p>ちいかわ：<a href="webcal://kidultia.com/ip/chiikawa.ics">webcal://kidultia.com/ip/chiikawa.ics</a>（通常URL：https://kidultia.com/ip/chiikawa.ics）</p><p>サンリオ：<a href="webcal://kidultia.com/ip/sanrio.ics">webcal://kidultia.com/ip/sanrio.ics</a>（通常URL：https://kidultia.com/ip/sanrio.ics）</p><p>リカちゃん：<a href="webcal://kidultia.com/ip/licca.ics">webcal://kidultia.com/ip/licca.ics</a>（通常URL：https://kidultia.com/ip/licca.ics）</p><p>クレヨンしんちゃん：<a href="webcal://kidultia.com/ip/shinchan.ics">webcal://kidultia.com/ip/shinchan.ics</a>（通常URL：https://kidultia.com/ip/shinchan.ics）</p><p>すみっコぐらし：<a href="webcal://kidultia.com/ip/sumikko.ics">webcal://kidultia.com/ip/sumikko.ics</a>（通常URL：https://kidultia.com/ip/sumikko.ics）</p>
+<p>iPhone：「設定」→「カレンダー」→「アカウント」→「アカウントを追加」→「その他」→「照会するカレンダーを追加」でURLを貼り付け。Googleカレンダー：左側の「他のカレンダー」横の「＋」→「URLで追加」でURLを貼り付け。</p>
+</div>
+</details>
+</div>
+<div class="month-nav"><a href="/calendar/2025-07/">2025年7月</a><a href="/calendar/2026-09/">2026年9月</a><a href="/calendar/2026-10/">2026年10月</a><a href="/calendar/2026-11/">2026年11月</a><a href="/calendar/2026-12/">2026年12月</a><a href="/calendar/2027-01/">2027年1月</a><a href="/calendar/2027-02/" style="border-color:var(--pink-deep);color:var(--pink-deep);font-weight:700">2027年2月</a><a href="/calendar/">カレンダートップ</a></div>
 
 
 
