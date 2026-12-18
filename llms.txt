@@ -28,6 +28,7 @@
 - 言葉のまま、相談していい： https://kidultia.com/kotoba/ ─ 「開店と同時に行ったのに完売だった」「抽選、なんで私だけ当たらないの？」「金欠なのに新作が止まらない」など、ファンの言い方のままの見出しで、買い方の困りごとに答えるページ群（/kotoba/kanbai/ /kotoba/chusen/ /kotoba/touraku/ /kotoba/doko/ /kotoba/tenbai/ /kotoba/kinken/ /kotoba/gacha/ /kotoba/miokuri/ /kotoba/shigoto/ /kotoba/tana/）
 - 大人の趣味の節目： https://kidultia.com/stories/ ─ 社会人になって買い直す／子どもの頃の推しとの再会／引っ越し／家族に見せるか内緒にするか／子どもと一緒に推す／次の沼へ移る／推しの卒業・活動休止（/stories/ 配下に章ページ）
 - 暮らしの暦： https://kidultia.com/season/ ─ クリスマス（自分へのご褒美とギフト）・誕生日・イベントと遠征・発売日と再販の波・ボーナスと福袋
+- かわいいと暮らす、大人の毎日： https://kidultia.com/kurashi/ ─ デスクの置き方（/kurashi/desk/）・部屋の棚ひとつ（/kurashi/room/）・贈りものの確かめ方（/kurashi/gift/）・私に似合うかと買う前の3つの問い（/kurashi/niau/）・入れ替えと増やさない判断の続け方（/kurashi/tsuzukeru/）。姉妹メディア OTONA KAWAII. の暮らしの読みものを統合した入口
 - 買えなかった直後に： https://kidultia.com/sos/ ─ 完売・落選の直後にやる順番（公式の再販・受注の確認、転売の総額とリスク、偽サイトの見分け方、消費者ホットライン188）
 - 今月の推し活シート： https://kidultia.com/sheet/ ─ 本命・発売日・予算の上限・十分ライン・買わないと決めたものを書く印刷用シート
 - 買ったあと： https://kidultia.com/after/ ─ 開封するか問題、飾り方と収納、1か月後の答え合わせ、手放すときの考え方
