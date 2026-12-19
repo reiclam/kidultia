@@ -1555,6 +1555,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kidultia.com/goods/p261/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/goods/p262/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/goods/p263/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kidultia.com/news/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -1729,12 +1747,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kidultia.com/retail/takaratomymall-licca-point10-2026/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kidultia.com/retail/kiddyland-littletwinstars-dreamy2/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -1748,12 +1760,6 @@
   </url>
   <url>
     <loc>https://kidultia.com/retail/nijigennomori-shinchan-room-2026/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kidultia.com/retail/travelmin-shinchan-cp2-2026/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1929,6 +1935,18 @@
   <url>
     <loc>https://kidultia.com/retail/hands-sidem-knickknacks2/</loc>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/takaratomymall-licca-point10-2026/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/travelmin-shinchan-cp2-2026/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2251,6 +2269,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kidultia.com/news/g36/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kidultia.com/video/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -2373,6 +2397,12 @@
   <url>
     <loc>https://kidultia.com/video/jujutsu-kurunpop-check/</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/video/hololive-bokusai-check/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2948,6 +2978,12 @@
   </url>
   <url>
     <loc>https://kidultia.com/kurashi/tsuzukeru/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/calc/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

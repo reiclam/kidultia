@@ -1,9 +1,48 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-18",
+ "updated": "2026-12-20",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p261",
+   "name": "ホロライブ “墨彩の宵” ビッグアクリルスタンド（全9種）",
+   "date": "2026-12-19",
+   "dateText": "",
+   "ip": "ホロライブプロダクション",
+   "maker": "株式会社アニメイト",
+   "price": 4400,
+   "url": "https://kidultia.com/goods/p261/",
+   "added": "2026-12-20",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p262",
+   "name": "ホロライブ “墨彩の宵” ミニ色紙コレクション（全9種）",
+   "date": "2026-12-19",
+   "dateText": "",
+   "ip": "ホロライブプロダクション",
+   "maker": "株式会社アニメイト",
+   "price": 550,
+   "url": "https://kidultia.com/goods/p262/",
+   "added": "2026-12-20",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p263",
+   "name": "ホロライブ “墨彩の宵” ラバーコースター（全9種）",
+   "date": "2026-12-19",
+   "dateText": "",
+   "ip": "ホロライブプロダクション",
+   "maker": "株式会社アニメイト",
+   "price": 880,
+   "url": "https://kidultia.com/goods/p263/",
+   "added": "2026-12-20",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
+  },
   {
    "type": "product",
    "id": "p258",
@@ -744,45 +783,6 @@
    "url": "https://kidultia.com/goods/p216/",
    "added": "2026-12-07",
    "source": "株式会社ムービック・プロモートサービス 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "fair",
-   "id": "shugochara-20th-exhibition-2026",
-   "name": "『しゅごキャラ！20周年記念原画展～The Unlocked Sparkle～』グッズ第3弾・全ラインナップ解禁",
-   "date": "2026-12-12",
-   "endDate": "2026-12-27",
-   "ip": "しゅごキャラ！",
-   "maker": "",
-   "retailer": "東京ソラマチ（しゅごキャラ！20周年記念原画展）",
-   "url": "https://kidultia.com/retail/shugochara-20th-exhibition-2026/",
-   "added": "2026-12-07",
-   "source": "株式会社ムービック・プロモートサービス 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p211",
-   "name": "ホロライブ アクリルスタンド／墨彩の宵",
-   "date": "2026-12-19",
-   "dateText": "",
-   "ip": "ホロライブ（ときのそら／赤井はあと／癒月ちょこ／雪花ラミィ／森カリオペ／カエラ・コヴァルスキア／轟はじめ／響咲リオナ／虎金妃笑虎、全9種）",
-   "maker": "株式会社アニメイト",
-   "price": 2035,
-   "url": "https://kidultia.com/goods/p211/",
-   "added": "2026-12-06",
-   "source": "株式会社アニメイト 公式サイト「ホロライブ “墨彩の宵”フェア オンリーショップ」ページ"
-  },
-  {
-   "type": "product",
-   "id": "p212",
-   "name": "ホロライブ ビッグアクリルスタンド／墨彩の宵",
-   "date": "2026-12-19",
-   "dateText": "",
-   "ip": "ホロライブ（ときのそら／赤井はあと／癒月ちょこ／雪花ラミィ／森カリオペ／カエラ・コヴァルスキア／轟はじめ／響咲リオナ／虎金妃笑虎、全9種）",
-   "maker": "株式会社アニメイト",
-   "price": 4400,
-   "url": "https://kidultia.com/goods/p212/",
-   "added": "2026-12-06",
-   "source": "株式会社アニメイト 公式サイト「ホロライブ “墨彩の宵”フェア オンリーショップ」ページ"
   }
  ]
 }
