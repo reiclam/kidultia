@@ -1004,6 +1004,21 @@ nav.main-nav button:hover {
   text-align: right;
 }
 
+/* トップの実写ヒーロー（2026-12-19 重要18サイト監視の命令）
+   実写を主役に大きく置き、商品写真は小さなステッカーとして重ねる */
+.hero-photo .hero-scene img {
+  aspect-ratio: 1600 / 1150;
+  object-fit: cover;
+}
+
+.hero-photo figure.hero-product-mini {
+  position: relative;
+  z-index: 2;
+  width: 54%;
+  margin: -52px 0 0 -6px;
+  transform: rotate(-2deg);
+}
+
 .hero-toybox.no-photo .hero-inner {
   grid-template-columns: minmax(0, 1fr);
 }
