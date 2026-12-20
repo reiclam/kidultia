@@ -1,9 +1,48 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p264",
+   "name": "『ジョジョの奇妙な冒険 オラオラオーバードライブ』グッズ第5弾 アクリルスタンド（全10種）",
+   "date": "2026-12-18",
+   "dateText": "",
+   "ip": "ジョジョの奇妙な冒険 オラオラオーバードライブ",
+   "maker": "株式会社gumi",
+   "price": 1650,
+   "url": "https://kidultia.com/goods/p264/",
+   "added": "2026-12-21",
+   "source": "株式会社gumi 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p265",
+   "name": "『ジョジョの奇妙な冒険 オラオラオーバードライブ』グッズ第5弾 マルチプレイマット",
+   "date": "2026-12-18",
+   "dateText": "",
+   "ip": "ジョジョの奇妙な冒険 オラオラオーバードライブ",
+   "maker": "株式会社gumi",
+   "price": 3300,
+   "url": "https://kidultia.com/goods/p265/",
+   "added": "2026-12-21",
+   "source": "株式会社gumi 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p266",
+   "name": "『ジョジョの奇妙な冒険 オラオラオーバードライブ』グッズ第5弾 アクリルアートパネル",
+   "date": "2026-12-18",
+   "dateText": "",
+   "ip": "ジョジョの奇妙な冒険 オラオラオーバードライブ",
+   "maker": "株式会社gumi",
+   "price": 2200,
+   "url": "https://kidultia.com/goods/p266/",
+   "added": "2026-12-21",
+   "source": "株式会社gumi 公式プレスリリース（PR TIMES）"
+  },
   {
    "type": "product",
    "id": "p261",
@@ -744,45 +783,6 @@
    "url": "https://kidultia.com/retail/gamers-nanoha-winter-fair-2026/",
    "added": "2026-12-08",
    "source": "株式会社カードラボ ゲーマーズ 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p214",
-   "name": "しゅごキャラ！ おすわりアクリルスタンド",
-   "date": "2026-12-12",
-   "dateText": "",
-   "ip": "しゅごキャラ！",
-   "maker": "株式会社ムービック・プロモートサービス",
-   "price": 1650,
-   "url": "https://kidultia.com/goods/p214/",
-   "added": "2026-12-07",
-   "source": "株式会社ムービック・プロモートサービス 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p215",
-   "name": "しゅごキャラ！ キャラなり！回転アクリルスタンド",
-   "date": "2026-12-12",
-   "dateText": "",
-   "ip": "しゅごキャラ！",
-   "maker": "株式会社ムービック・プロモートサービス",
-   "price": 1760,
-   "url": "https://kidultia.com/goods/p215/",
-   "added": "2026-12-07",
-   "source": "株式会社ムービック・プロモートサービス 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p216",
-   "name": "しゅごキャラ！ バネ付きポーチ",
-   "date": "2026-12-12",
-   "dateText": "",
-   "ip": "しゅごキャラ！",
-   "maker": "株式会社ムービック・プロモートサービス",
-   "price": 1485,
-   "url": "https://kidultia.com/goods/p216/",
-   "added": "2026-12-07",
-   "source": "株式会社ムービック・プロモートサービス 公式プレスリリース（PR TIMES）"
   }
  ]
 }
