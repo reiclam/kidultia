@@ -4,20 +4,6 @@ PRODID:-//KIDULTIA//IP//JA
 CALSCALE:GREGORIAN
 X-WR-CALNAME:KIDULTIA クレヨンしんちゃん
 BEGIN:VEVENT
-UID:3coins-shinchan-happybox-s@kidultia.com
-DTSTART;VALUE=DATE:20261118
-SUMMARY:クレヨンしんちゃん HAPPY BOX 2027｜PAL CLOSET限定
-DESCRIPTION:3COINS／予約販売期間 2026年11月18日（水）～12月21日（月）12:00まで／出典：https://www.palcloset.jp/display/article/detail/?acd=2611133co_001
-URL:https://kidultia.com/retail/3coins-shinchan-happybox/
-END:VEVENT
-BEGIN:VEVENT
-UID:3coins-shinchan-happybox-e@kidultia.com
-DTSTART;VALUE=DATE:20261221
-SUMMARY:クレヨンしんちゃん HAPPY BOX 2027｜PAL CLOSET限定
-DESCRIPTION:3COINS／予約販売期間 2026年11月18日（水）～12月21日（月）12:00まで／出典：https://www.palcloset.jp/display/article/detail/?acd=2611133co_001
-URL:https://kidultia.com/retail/3coins-shinchan-happybox/
-END:VEVENT
-BEGIN:VEVENT
 UID:cinemaparade-selection1999-2026-s@kidultia.com
 DTSTART;VALUE=DATE:20261126
 SUMMARY:新シリーズ「シネマセレクション1999」発売（ケロリンコラボ同時発売）
@@ -30,12 +16,5 @@ DTSTART;VALUE=DATE:20261013
 SUMMARY:GRAND CHARIOT 北斗七星135° クレヨンしんちゃんコラボルーム「選べる宿泊特典」
 DESCRIPTION:ニジゲンノモリ／2026年10月13日(火)～2027年春（予定）／出典：https://www.nijigennomori.com/2026/10/08/nijigennomori-583/
 URL:https://kidultia.com/retail/nijigennomori-shinchan-room-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:shinchan-fb-present-2026-e@kidultia.com
-DTSTART;VALUE=DATE:20261221
-SUMMARY:クレヨンしんちゃん公式Facebook プレゼントキャンペーン（ぶりぶりざえもん名言カレンダー2027）
-DESCRIPTION:クレヨンしんちゃん公式（双葉社）／応募締切 2026年12月21日(月)12:00（公式Facebook投稿 2026-11-23）／出典：https://www.facebook.com/shinchan.japan/posts/pfbid02M2n5H28MsRZ4NNVkvXH6DCcTtGoThA32wxARJNFxoq1nHaH2fiAg1Vimq4dKA4TFl
-URL:https://kidultia.com/retail/shinchan-fb-present-2026/
 END:VEVENT
 END:VCALENDAR
