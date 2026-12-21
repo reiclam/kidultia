@@ -1467,6 +1467,13 @@ function afterInfoBox(p) {
 <div><dt>情報確認日</dt><dd>${fmtDateJ(ai.checked || p.checked)}</dd></div>
 </div>`;
   }
+  if (p.released) {
+    return `${head}<div class="art-info" style="margin-left:0;margin-right:0">
+<div><dt>再販・事後情報</dt><dd>発売済み・再販発表なし（${fmtDateJ(p.checked)}時点）。この商品はすでに発売されていますが、再販・再入荷・二次抽選の発表は、メーカー公式の出典（${esc(p.source)}）では確認できていません。「発表なし」は「再販がない」という確定情報とは違います。新しい発表が出たら、この欄を実績表示に書き換えます。</dd></div>
+<div><dt>確認先</dt><dd><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(p.source)}（公式情報）</a>${shopName(p) ? `／<a href="${esc(shopUrl(p))}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(shopName(p))}で見る</a>` : ""}</dd></div>
+<div><dt>買えなかったら</dt><dd>完売・売り切れの直後にやる順番は<a href="/sos/" style="color:var(--pink-deep)">「買えなかった直後に、やってほしい順番」</a>にまとめています。再販を待つかどうかの判定は<a href="/miokuri/" style="color:var(--pink-deep)">見送り判断ページ</a>で、販売形態と再販の前例から商品ごとに示しています。</dd></div>
+</div>`;
+  }
   return `${head}<div class="art-info" style="margin-left:0;margin-right:0">
 <div><dt>再販・事後情報</dt><dd>この商品の再販・再入荷・二次抽選の情報は、メーカー公式の発表では確認できていません（${fmtDateJ(p.checked)}時点）。「確認できていない」ことは「再販がない」こととは違います。再販の有無は、メーカー公式ショップと公式ニュースで確認できます。</dd></div>
 <div><dt>確認先</dt><dd><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(p.source)}（公式情報）</a>${shopName(p) ? `／<a href="${esc(shopUrl(p))}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(shopName(p))}で見る</a>` : ""}</dd></div>
@@ -2772,8 +2779,9 @@ ${capsuleSection()}
 <div class="hero-stats"><span class="sticker pink">掲載商品${products.length}件、全部に価格と発売日つき</span></div>
 </div>
 <div class="hero-photo">
-<figure><a href="${productUrl(heroP)}"><img src="/${esc(heroP.photo)}" alt="${esc(heroP.name)}" /></a><span class="capsule hero-capsule"><span class="half">${esc(capsuleStateLabel(heroP))}</span><span class="rest">${esc(priceLabel(heroP))}</span></span></figure>
-<span class="hero-credit">${esc(heroP.name)}${heroP.photoCredit ? "／" + esc(heroP.photoCredit) : ""}</span>
+<figure class="hero-scene"><a href="/kurashi/desk/"><img src="/assets/photos/top-hero-scene.jpg" alt="木のデスクに並ぶアニメフィギュアのコレクション" /></a></figure>
+<figure class="hero-product-mini"><a href="${productUrl(heroP)}"><img src="/${esc(heroP.photo)}" alt="${esc(heroP.name)}" /></a><span class="capsule hero-capsule"><span class="half">${esc(capsuleStateLabel(heroP))}</span><span class="rest">${esc(priceLabel(heroP))}</span></span></figure>
+<span class="hero-credit">テーマ写真：Photo by Pew Nguyen on Pexels（フリー素材）<br>${esc(heroP.name)}${heroP.photoCredit ? "／" + esc(heroP.photoCredit) : ""}</span>
 </div>
 </div>
 <div class="total-strip">
@@ -2830,6 +2838,9 @@ ${secHead("どこからでも、入っていい。", "ENTRANCE ─ 入口は、�
 <div class="guide-grid">
 <a class="guide-card" href="/goods/"><span class="g-en latin">GOODS DATABASE</span><h3>商品データベース</h3><p>実在商品${products.length}件・メーカー${site.makers.length}社を横断検索。発売日・価格・販売先つき。</p></a>
 <a class="guide-card" href="/calendar/"><span class="g-en latin">SHOPPING CALENDAR</span><h3>お買い物カレンダー</h3><p>今月の散財予定表。発売日もフェアもセールも、月別の一覧で買い逃しを防ぐ。</p></a>
+<a class="guide-card" href="/calc/"><span class="g-en latin">CALC LIST</span><h3>横断計算一覧</h3><p>フェアの特典に届く最小金額と締切を、出典・確認日つきで1ページに集約。</p></a>
+<a class="guide-card" href="/miokuri/"><span class="g-en latin">PASS OR BUY</span><h3>見送り判断</h3><p>販売形態と再販の前例で、いま買うか・待てるかを商品ごとに判定。出典・確認日つき。</p></a>
+<a class="guide-card" href="/deadline/"><span class="g-en latin">DEADLINE</span><h3>締切一覧</h3><p>発売・フェア・応募の締切を近い順に。プライズカレンダーと訂正記録へもここから。</p></a>
 <a class="guide-card" href="#concierge"><span class="g-en latin">CONCIERGE</span><h3>おすすめコンシェルジュ</h3><p>予算・キャラ・シーンから、あなた向けの商品を提案。</p></a>
 <a class="guide-card" href="#quiz"><span class="g-en latin">TYPE QUIZ</span><h3>物欲タイプ診断</h3><p>5つの質問で、あなたの「好き」のタイプを診断します。</p></a>
 <a class="guide-card" href="/tools/sej-chiikawa-bonus/"><span class="g-en latin">BONUS CALCULATOR</span><h3>特典コンプ計算機</h3><p>セブン-イレブン×ちいかわの購入特典、全部集めるなら何個買えばいい？ 欲しい弾を選んで計算できます。</p></a>
