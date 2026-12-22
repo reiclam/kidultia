@@ -1,9 +1,61 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p270",
+   "name": "『てつりょー！meet with 鉄道むすめ』ファミマプリント ブロマイド（全10種） L判",
+   "date": "2026-12-21",
+   "dateText": "",
+   "ip": "てつりょー！meet with 鉄道むすめ",
+   "maker": "株式会社トミーテック",
+   "price": 300,
+   "url": "https://kidultia.com/goods/p270/",
+   "added": "2026-12-23",
+   "source": "株式会社トミーテック 公式プレスリリース（PR TIMES配信・財経新聞掲載）"
+  },
+  {
+   "type": "product",
+   "id": "p271",
+   "name": "『てつりょー！』アクリルスタンド（全4種）",
+   "date": "2026-12-24",
+   "dateText": "",
+   "ip": "てつりょー！meet with 鉄道むすめ",
+   "maker": "株式会社トミーテック",
+   "price": 1760,
+   "url": "https://kidultia.com/goods/p271/",
+   "added": "2026-12-23",
+   "source": "株式会社トミーテック 公式プレスリリース（PR TIMES配信・財経新聞掲載）"
+  },
+  {
+   "type": "product",
+   "id": "p272",
+   "name": "ジオコレ3Dものがたり003 『てつりょー！』",
+   "date": "2026-12-24",
+   "dateText": "",
+   "ip": "てつりょー！meet with 鉄道むすめ",
+   "maker": "株式会社トミーテック",
+   "price": 1980,
+   "url": "https://kidultia.com/goods/p272/",
+   "added": "2026-12-23",
+   "source": "株式会社トミーテック 公式プレスリリース（PR TIMES配信・財経新聞掲載）"
+  },
+  {
+   "type": "fair",
+   "id": "animate-gundamace25-fair2-2026",
+   "name": "ガンダムエース25周年記念フェア 第2弾",
+   "date": "2026-12-24",
+   "endDate": "2027-01-24",
+   "ip": "ガンダムエース／機動戦士ガンダム THE ORIGIN ほか",
+   "maker": "",
+   "retailer": "アニメイト",
+   "url": "https://kidultia.com/retail/animate-gundamace25-fair2-2026/",
+   "added": "2026-12-23",
+   "source": "株式会社KADOKAWA 公式発表（KADOKAWAグループポータル）"
+  },
   {
    "type": "product",
    "id": "p267",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/goods/p224/",
    "added": "2026-12-10",
    "source": "ANYCOLOR株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p225",
-   "name": "にじさんじ YANCHA BUDDIES アクリルブロック",
-   "date": "2026-12-10",
-   "dateText": "",
-   "ip": "にじさんじ（エクス・アルビオ／叢雲カゲツ）",
-   "maker": "ANYCOLOR株式会社（にじさんじ）",
-   "price": 1400,
-   "url": "https://kidultia.com/goods/p225/",
-   "added": "2026-12-10",
-   "source": "ANYCOLOR株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "fair",
-   "id": "animate-mairuma-fair-2026",
-   "name": "アニメ『魔入りました！入間くん』アニメイトフェア",
-   "date": "2026-12-05",
-   "endDate": "2026-12-20",
-   "ip": "魔入りました！入間くん",
-   "maker": "",
-   "retailer": "アニメイト",
-   "url": "https://kidultia.com/retail/animate-mairuma-fair-2026/",
-   "added": "2026-12-10",
-   "source": "株式会社アルマビアンカ 公式プレスリリース（PR TIMES配信）"
-  },
-  {
-   "type": "fair",
-   "id": "animate-haikyu-foryou-fair-2026",
-   "name": "アニメ「ハイキュー!!」FOR YOU！フェア2026",
-   "date": "2026-12-19",
-   "endDate": "2027-01-11",
-   "ip": "ハイキュー!!",
-   "maker": "",
-   "retailer": "アニメイト",
-   "url": "https://kidultia.com/retail/animate-haikyu-foryou-fair-2026/",
-   "added": "2026-12-09",
-   "source": "株式会社アニメイト 公式サイト オンリーショップページ"
-  },
-  {
-   "type": "product",
-   "id": "p217",
-   "name": "魔法少女リリカルなのは アクリルスタンド（ウィンターバケーションver.）",
-   "date": "2026-12-08",
-   "dateText": "",
-   "ip": "魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance",
-   "maker": "株式会社カードラボ（ゲーマーズ）",
-   "price": 1980,
-   "url": "https://kidultia.com/goods/p217/",
-   "added": "2026-12-08",
-   "source": "株式会社カードラボ ゲーマーズ 公式プレスリリース（PR TIMES）"
   }
  ]
 }
