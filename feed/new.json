@@ -1,9 +1,74 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p207",
+   "name": "Rilakkumaきらきらクローバー＆フルーツチャームBOOK",
+   "date": "2026-12-24",
+   "dateText": "",
+   "ip": "リラックマ（全10種）",
+   "maker": "サンエックス株式会社",
+   "price": 989,
+   "url": "https://kidultia.com/goods/p207/",
+   "added": "2026-12-24",
+   "source": "宝島社 公式ストア（宝島チャンネル）"
+  },
+  {
+   "type": "product",
+   "id": "p273",
+   "name": "名探偵コナン アクリルスタンドVol.36（全8種）",
+   "date": null,
+   "dateText": "2026年12月23日より予約受付中（お届け：2027年3月下旬頃予定）",
+   "ip": "名探偵コナン",
+   "maker": "ゼロジーアクト株式会社",
+   "price": 1980,
+   "url": "https://kidultia.com/goods/p273/",
+   "added": "2026-12-24",
+   "source": "ゼロジーアクト株式会社 公式プレスリリース（PR TIMES配信・MANTANWEB掲載）"
+  },
+  {
+   "type": "product",
+   "id": "p274",
+   "name": "名探偵コナン ショーウィンドウ風アクリルスタンドVol.9（全5種）",
+   "date": null,
+   "dateText": "2026年12月23日より予約受付中（お届け：2027年3月下旬頃予定）",
+   "ip": "名探偵コナン",
+   "maker": "ゼロジーアクト株式会社",
+   "price": 2178,
+   "url": "https://kidultia.com/goods/p274/",
+   "added": "2026-12-24",
+   "source": "ゼロジーアクト株式会社 公式プレスリリース（PR TIMES配信・MANTANWEB掲載）"
+  },
+  {
+   "type": "product",
+   "id": "p275",
+   "name": "名探偵コナン ブック型アクリル＆ウッドスタンドVol.3（全5種）",
+   "date": null,
+   "dateText": "2026年12月23日より予約受付中（お届け：2027年3月下旬頃予定）",
+   "ip": "名探偵コナン",
+   "maker": "ゼロジーアクト株式会社",
+   "price": 2178,
+   "url": "https://kidultia.com/goods/p275/",
+   "added": "2026-12-24",
+   "source": "ゼロジーアクト株式会社 公式プレスリリース（PR TIMES配信・MANTANWEB掲載）"
+  },
+  {
+   "type": "fair",
+   "id": "animate-gundamace25-fair2-2026",
+   "name": "ガンダムエース25周年記念フェア 第2弾",
+   "date": "2026-12-24",
+   "endDate": "2027-01-24",
+   "ip": "ガンダムエース／機動戦士ガンダム THE ORIGIN ほか",
+   "maker": "",
+   "retailer": "アニメイト",
+   "url": "https://kidultia.com/retail/animate-gundamace25-fair2-2026/",
+   "added": "2026-12-24",
+   "source": "株式会社KADOKAWA 公式発表（KADOKAWAグループポータル）"
+  },
   {
    "type": "product",
    "id": "p270",
@@ -42,19 +107,6 @@
    "url": "https://kidultia.com/goods/p272/",
    "added": "2026-12-23",
    "source": "株式会社トミーテック 公式プレスリリース（PR TIMES配信・財経新聞掲載）"
-  },
-  {
-   "type": "fair",
-   "id": "animate-gundamace25-fair2-2026",
-   "name": "ガンダムエース25周年記念フェア 第2弾",
-   "date": "2026-12-24",
-   "endDate": "2027-01-24",
-   "ip": "ガンダムエース／機動戦士ガンダム THE ORIGIN ほか",
-   "maker": "",
-   "retailer": "アニメイト",
-   "url": "https://kidultia.com/retail/animate-gundamace25-fair2-2026/",
-   "added": "2026-12-23",
-   "source": "株式会社KADOKAWA 公式発表（KADOKAWAグループポータル）"
   },
   {
    "type": "product",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/goods/p220/",
    "added": "2026-12-10",
    "source": "株式会社Creative Plus 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p221",
-   "name": "幽☆遊☆白書 トレーディングホログラム缶バッジ",
-   "date": null,
-   "dateText": "",
-   "ip": "幽☆遊☆白書",
-   "maker": "株式会社Creative Plus",
-   "price": 660,
-   "url": "https://kidultia.com/goods/p221/",
-   "added": "2026-12-10",
-   "source": "株式会社Creative Plus 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p222",
-   "name": "幽☆遊☆白書 クリアアクリルプレート",
-   "date": null,
-   "dateText": "",
-   "ip": "幽☆遊☆白書",
-   "maker": "株式会社Creative Plus",
-   "price": 5500,
-   "url": "https://kidultia.com/goods/p222/",
-   "added": "2026-12-10",
-   "source": "株式会社Creative Plus 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p223",
-   "name": "にじさんじ YANCHA BUDDIES 箔押しアクリルスタンド",
-   "date": "2026-12-10",
-   "dateText": "",
-   "ip": "にじさんじ（エクス・アルビオ／叢雲カゲツ）",
-   "maker": "ANYCOLOR株式会社（にじさんじ）",
-   "price": 2000,
-   "url": "https://kidultia.com/goods/p223/",
-   "added": "2026-12-10",
-   "source": "ANYCOLOR株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p224",
-   "name": "にじさんじ YANCHA BUDDIES ランダム缶バッジ",
-   "date": "2026-12-10",
-   "dateText": "",
-   "ip": "にじさんじ（エクス・アルビオ／叢雲カゲツ）",
-   "maker": "ANYCOLOR株式会社（にじさんじ）",
-   "price": 650,
-   "url": "https://kidultia.com/goods/p224/",
-   "added": "2026-12-10",
-   "source": "ANYCOLOR株式会社 公式プレスリリース（PR TIMES）"
   }
  ]
 }
