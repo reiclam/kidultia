@@ -39,6 +39,20 @@ DESCRIPTION:株式会社マリモクラフト／2\,640円（税込）／販売�
 URL:https://kidultia.com/goods/p83/
 END:VEVENT
 BEGIN:VEVENT
+UID:p134@kidultia.com
+DTSTART;VALUE=DATE:20261226
+SUMMARY:リカちゃん サンリオキャラクターズ スカジャン ハローキティ
+DESCRIPTION:タカラトミー／1\,650円（税込）／販売先：タカラトミーモール／全国の玩具売り場等／出典：https://takaratomymall.jp/shop/g/g4904810052913/
+URL:https://kidultia.com/goods/p134/
+END:VEVENT
+BEGIN:VEVENT
+UID:p136@kidultia.com
+DTSTART;VALUE=DATE:20261226
+SUMMARY:リカちゃん サンリオキャラクターズ スカジャン マイメロディ
+DESCRIPTION:タカラトミー／1\,650円（税込）／販売先：タカラトミーモール／全国の玩具売り場等／出典：https://takaratomymall.jp/shop/g/g4904810052937/
+URL:https://kidultia.com/goods/p136/
+END:VEVENT
+BEGIN:VEVENT
 UID:p158@kidultia.com
 DTSTART;VALUE=DATE:20261130
 SUMMARY:LITTLE TWIN STARS ほしぞらトゥインクルストーリー
