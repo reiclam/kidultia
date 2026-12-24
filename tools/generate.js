@@ -1452,6 +1452,26 @@ ${helpedCheck("guide", "prize")}
 ` + footer();
 }
 
+/* ---------- 商品ページの買い方比較欄（2026-12-25 新設・CMD-20261224-GROWTH-01差分） ----------
+   「安く買いたい」目的への答えを冒頭に置く欄。products.json の任意項目 buyGuide
+   （intro／jan／rows[]／judge／sources[]／checked／checkedAt）がある商品だけ出す。
+   価格・送料・総額・在庫は確認できたものだけ書き、確認不能は「未確認」と明記する。
+   「最安」の保証はしない。限定品・通常品・転売品を混同しない。 */
+function buyGuideBox(p) {
+  const bg = p.buyGuide;
+  if (!bg || !bg.intro) return "";
+  const rows = (bg.rows || []).map(r => `<div><dt>${esc(r.shop)}</dt><dd>価格 ${esc(r.price)}／送料 ${esc(r.shipping)}／<strong>送料込み総額 ${esc(r.total)}</strong>／在庫 ${esc(r.stock)}${r.note ? `<br>${esc(r.note)}` : ""}${r.url ? `<br><a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(r.linkLabel || "販売先を見る")}</a>` : ""}</dd></div>`).join("\n");
+  const srcs = (bg.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(s.name)}</a>`).join("／");
+  return `<h2 class="rel-head">安く買いたい方へ（送料込みで比べる）</h2><div class="art-info" style="margin-left:0;margin-right:0">
+<div><dt>先に答え</dt><dd>${esc(bg.intro)}</dd></div>
+${bg.jan ? `<div><dt>JAN（同じ商品の目印）</dt><dd>${esc(bg.jan)}</dd></div>` : ""}
+${rows}
+${bg.judge ? `<div><dt>正規品・限定品・転売品の見分け方</dt><dd>${esc(bg.judge)}</dd></div>` : ""}
+${srcs ? `<div><dt>根拠</dt><dd>${srcs}</dd></div>` : ""}
+<div><dt>確認日時</dt><dd>${esc(bg.checkedAt || fmtDateJ(bg.checked || p.checked))}。価格・在庫は変わるため、注文画面の総額が最終です。「最安」の保証はしません。</dd></div>
+</div>`;
+}
+
 /* ---------- 商品ページの事後情報欄（2026-12-12 新設・AIO診断 #8） ----------
    「売り切れた後・再販」の欄。products.json の任意項目 afterInfo
    （text／sourceName／sourceUrl／checked）に公式確認できた記録がある商品は
@@ -1548,6 +1568,7 @@ ${crumbs(crumbsArr)}
 <h1>${h1w(p.name)}</h1>
 <p style="color:var(--muted);margin:0">${esc(p.character)} ─ <a href="/maker/${slug}/" style="color:var(--pink-deep)">${esc(p.maker)}</a></p>
 ${topTotalBox}
+${buyGuideBox(p)}
 <table class="spec-table">
 <tr><th>発売日</th><td>${p.dateText ? p.dateText + "発売予定（日にちは公式未公表）" : p.date ? fmtDateJ(p.date) + (p.released ? "（発売中）" : "（予定）") : p.released ? "発売中（個別の発売日は公式未公表）" : "予約・受注受付中（個別の発売日は公式未公表）"}</td></tr>
 <tr><th>価格</th><td><span class="price">${priceLabel(p)}</span>（税込）</td></tr>
