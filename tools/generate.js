@@ -93,6 +93,15 @@ function calDateBlock(p) {
   return `<span class="cal-date"><span class="d">${Number(p.date.split("-")[2])}</span><br /><span class="m">${Number(p.date.split("-")[1])}月</span></span>`;
 }
 function monthLabel(ym) { const p = ym.split("-"); return p[0] + "年" + Number(p[1]) + "月"; }
+/* RUN-025（2026-12-24）：公式ページで予約受付の表示を観測した商品だけに出す予約表示。
+   reservation = { date: 発売予定日, checked: 公式を確認した日 }。送料・注文成立・発売日到着は保証しない文面で固定。 */
+function reservationBox(p) {
+  if (!p.reservation) return "";
+  const r = p.reservation;
+  const cd = String(r.checked).split("-");
+  const checkedMD = Number(cd[1]) + "月" + Number(cd[2]) + "日";
+  return `<p class="official-reservation">発売予定：<time datetime="${esc(r.date)}">${fmtDateJ(r.date)}</time>。税込${yen(p.price)}。${checkedMD}の公式ページには予約受付の表示がありました。<a href="${esc(p.sourceUrl)}">公式の商品ページで最新の予約状況を確認</a>。送料・注文成立・発売日到着は未確認です。</p>`;
+}
 function makerSlug(name) {
   const m = site.makers.find(m => m.name === name);
   return m ? m.slug : "other";
@@ -1505,9 +1514,20 @@ function afterInfoBox(p) {
 function resaleRecordBlock() {
   const list = products.filter(p => p.afterInfo && p.afterInfo.text);
   if (!list.length) return "";
+  const releasedCount = products.filter(p => p.released).length;
+  const datasetLd = {
+    "@context": "https://schema.org", "@type": "Dataset",
+    "name": "KIDULTIA 再販・再入荷の記録（公式確認済み）",
+    "description": `KIDULTIA掲載の発売済み商品${releasedCount}件を対象に、メーカー公式・販売元公式の再販売・再入荷・二次抽選の発表と突き合わせ、公式確認できた記録だけを集めた一覧です。2026年12月25日時点で確認できた記録は${list.length}件です。公式発表が無い商品は記録に入れていません。`,
+    "creator": { "@type": "Organization", "name": "KIDULTIA編集部" },
+    "temporalCoverage": "2026-12",
+    "variableMeasured": "再販売・再入荷・二次抽選の公式発表の有無と開始日"
+  };
   return `<h2>再販・再入荷の記録（公式確認済み）</h2>` +
+    `<p>対象は、KIDULTIAに掲載している発売済み商品 ${releasedCount}件（全${products.length}件中）です。そのうち、メーカー公式・販売元公式の発表で再販・再入荷・二次抽選が確認できた記録は ${list.length}件です（2026年12月25日時点）。数字の出し方：掲載商品と公式の再販売告知を1件ずつ突き合わせ、公式発表で確認できた分だけを記録に入れます。二次情報だけのものは入れません。限界：公式発表が無いことは「再販がない」こととは違うため、発表が無い商品はこの記録には載せず、各商品ページで「再販発表なし（確認日時点）」と表示しています。</p>` +
     list.map(p => `<p><a href="${productUrl(p)}">${esc(p.name)}</a> ─ ${esc(p.afterInfo.text)}（出典：<a href="${esc(p.afterInfo.sourceUrl || p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.afterInfo.sourceName || p.source)}</a>／${fmtDateJ(p.afterInfo.checked || p.checked)}確認）</p>`).join("") +
-    `<p>この記録は、各商品ページの「売り切れた後・再販について」の欄にも載せています。公式発表で新しい再販・再入荷が確認できたら、記録に足していきます。</p>`;
+    `<p>この記録は、各商品ページの「売り切れた後・再販について」の欄にも載せています。公式発表で新しい再販・再入荷が確認できたら、記録に足していきます。再販を待つかどうかの判定は<a href="/miokuri/" style="color:var(--pink-deep)">見送り判断ページ</a>で、販売形態と再販の前例から商品ごとに示しています。</p>` +
+    `<script type="application/ld+json">${JSON.stringify(datasetLd)}</script>`;
 }
 
 /* ---------- 商品個別ページ ---------- */
@@ -1543,8 +1563,27 @@ function productPage(p) {
      全種合計は、商品名に「全N種」があり価格表記が「各」（1点あたり）と
      データで確定している場合だけ計算する。それ以外は合計を作らない。 */
   const zenMatch = String(p.name).match(/全(\d+)種/);
-  const zenTotal = (zenMatch && String(p.priceNote || "").indexOf("各") >= 0)
+  let zenTotal = (zenMatch && String(p.priceNote || "").indexOf("各") >= 0)
     ? { n: Number(zenMatch[1]), total: Number(p.price) * Number(zenMatch[1]) } : null;
+  /* CN-06b（2026-12-25）：商品名に「全N種」が無い商品でも、本文（note／point）に
+     「全N種…各X円」の形で種類数と1点価格が明記され、その金額が price と一致する
+     場合だけ合計を出す。金額が一致しない・種類数だけの商品には合計を作らない。 */
+  if (!zenTotal) {
+    const txt = `${p.note || ""} ${p.point || ""}`;
+    const pats = [
+      /全(\d+)種[^。]{0,40}?各\s*([\d,]+)\s*円/,
+      /各\s*([\d,]+)\s*円[^。]{0,30}?全(\d+)種/,
+      /全(\d+)種[^。]{0,30}?単品\s*([\d,]+)\s*円/,
+      /全(\d+)種[^。]{0,40}?1回\s*([\d,]+)\s*円/
+    ];
+    for (const re of pats) {
+      const m = txt.match(re);
+      if (!m) continue;
+      const n = Number(re === pats[1] ? m[2] : m[1]);
+      const unit = Number(String(re === pats[1] ? m[1] : m[2]).replace(/,/g, ""));
+      if (n >= 2 && unit === Number(p.price)) { zenTotal = { n, total: unit * n }; break; }
+    }
+  }
   const ipKey = p.character ? String(p.character).split(/[×（(]/)[0] : "";
   const titleName = (p.character && ipKey && String(p.name).indexOf(ipKey) < 0)
     ? `${p.character}｜${p.name}` : p.name;
@@ -1580,7 +1619,7 @@ ${extra.scenes && extra.scenes.length ? `<tr><th>利用シーン</th><td>${esc(e
 ${extra.taste ? `<tr><th>テイスト</th><td>${esc(extra.taste)}</td></tr>` : ""}
 </table>
 ${p.note ? `<p style="font-size:13px;color:var(--muted)">※ ${esc(p.note)}</p>` : ""}
-<div class="prod-links">
+${p.reservation ? reservationBox(p) + "\n" : ""}<div class="prod-links">
 <a class="btn ghost" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener" data-official-link="info">公式情報を見る</a>
 ${shopName(p) ? `<a class="btn pink" href="${esc(shopUrl(p))}" target="_blank" rel="noopener" data-official-link="shop" aria-label="${esc(shopName(p))}で見る">公式ショップで見る</a>` : ""}
 </div>
@@ -2468,7 +2507,10 @@ ${pageHead(m.slug.replace(/-/g, " ").toUpperCase(), m.name)}
 <div class="wrap">
 <section class="blk" style="padding-top:30px">
 <div class="grid">${list.map(productCard).join("")}</div>
-<h2 class="rel-head">他のメーカー</h2>
+${(() => { const resList = list.filter(p => p.reservation); if (!resList.length) return ""; const checkedJ = fmtDateJ(resList[0].reservation.checked); return `<h2 class="rel-head">公式の予約ページ ─ ${checkedJ}確認</h2>
+<p style="font-size:13.5px;color:var(--muted);max-width:760px">次の商品は、発売日と予約受付の表示を${checkedJ}にメーカー公式で再確認しました。各商品の「情報確認日」は、その商品の情報を公式で確認した日です。このページ冒頭の情報確認日はページ全体の確認日で、今回再確認した商品の日付は各商品ページに記載しています。</p>
+<ul style="font-size:14px;line-height:2;max-width:760px">${resList.map(p => `<li><a href="${productUrl(p)}" style="color:var(--pink-deep)">${esc(p.name)}</a>（${fmtDateJ(p.date)}発売予定・税込${yen(p.price)}）─ <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">公式の商品ページで最新の予約状況を確認</a></li>`).join("")}</ul>
+`; })()}<h2 class="rel-head">他のメーカー</h2>
 <div class="month-nav">${site.makers.filter(x => x.slug !== m.slug).map(x => `<a href="/maker/${x.slug}/">${esc(x.name)}</a>`).join("")}</div>
 </section>
 </div>
@@ -3322,6 +3364,24 @@ function writePage(rel, html, sitemap) {
   if (sitemap) urls.push(sitemap);
 }
 function main() {
+  /* KID-DATA-1（2026-12-25）：生成前の冒頭点検。data/products.json の最大IDが
+     既存の生成済み goods ページの最大IDより小さい場合は、データ欠落として
+     生成を止める（欠落したまま再生成すると一覧・カレンダーから消える）。 */
+  {
+    const goodsDir = path.join(ROOT, "goods");
+    let genMax = 0;
+    if (fs.existsSync(goodsDir)) {
+      for (const d of fs.readdirSync(goodsDir)) {
+        const m = /^p(\d+)$/.exec(d);
+        if (m) genMax = Math.max(genMax, Number(m[1]));
+      }
+    }
+    const dataMax = Math.max(...products.map(p => Number(String(p.id).replace(/^p/, "")) || 0));
+    console.log(`[KID-DATA-1 check] products maxID=p${dataMax} / generated goods maxID=p${genMax}`);
+    if (dataMax < genMax) {
+      throw new Error(`KID-DATA-1: products.json maxID p${dataMax} < generated p${genMax}. Data missing; aborting generation.`);
+    }
+  }
   // クライアント用データ
   const compact = products.map(p => ({
     id: p.id, name: p.name, maker: p.maker, character: p.character, date: p.date, dateText: p.dateText || "",
@@ -3390,7 +3450,13 @@ function main() {
     "\n</urlset>\n";
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sm, "utf8");
   fs.writeFileSync(path.join(ROOT, "robots.txt"),
-    "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\n", "utf8");
+    "User-agent: *\nAllow: /\n\n" +
+    "User-agent: OAI-SearchBot\nAllow: /\n\n" +
+    "User-agent: PerplexityBot\nAllow: /\n\n" +
+    "User-agent: Claude-SearchBot\nAllow: /\n\n" +
+    "User-agent: ChatGPT-User\nAllow: /\n\n" +
+    "User-agent: Claude-User\nAllow: /\n\n" +
+    "Sitemap: " + BASE + "/sitemap.xml\n", "utf8");
   fs.writeFileSync(path.join(ROOT, "llms.txt"), llmsTxt(), "utf8");
   fs.mkdirSync(path.join(ROOT, "feed"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "feed", "new.json"), newFeedJson(), "utf8");
