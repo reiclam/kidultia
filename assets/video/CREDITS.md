@@ -35,3 +35,4 @@
 - poster-tetsuryo-check.jpg / tetsuryo-check.mp4 (v024・型R2・買う前の確認（検証軸）): 公式発表画像（株式会社トミーテック『てつりょー！』アクリルスタンド発表画像、PR TIMES配信 https://www.zaikei.co.jp/releases/3776408/ ）、クレジット「画像提供：株式会社トミーテック」をポスター下部に焼き込み。ポスターはおもちゃ箱様式（make_v28.py内蔵）。実写の手は本回は未収録（使えるフリー動画素材の手配なし）。
 - poster-conan-check.jpg / conan-check.mp4 (v025・型R2・買う前の確認（検証軸）): 公式発表画像（ゼロジーアクト株式会社「名探偵コナン アクリルスタンドVol.36」発表画像、PR TIMES配信 https://mantan-web.jp/prtimes/article/20261223prt00m200000345a.html ）、クレジット「画像提供：ゼロジーアクト株式会社」をポスター下部に焼き込み。ポスターはおもちゃ箱様式（make_v29.py内蔵）。実写の手は本回は未収録（使えるフリー動画素材の手配なし）。
 - poster-kon-check.jpg / kon-check.mp4 (v026・型R2・買う前の確認（検証軸）): 公式発表画像（株式会社arma bianca「けいおん！ Ani-Art aqua label 第3弾 BIGアクリルスタンド」発表画像、PR TIMES配信 https://mainichikirei.jp/prtimes/article/20261224prt00m100000368a.html ）、クレジット「画像提供：株式会社arma bianca」をポスター下部に焼き込み。ポスターはおもちゃ箱様式（make_v30.py内蔵）。実写の手は本回は未収録（使えるフリー動画素材の手配なし）。
+- 2026-12-26 v027 銀魂チェック：写真＝株式会社アニメイト公式発表画像（PR TIMES配信画像、クレジット「画像提供：株式会社アニメイト」焼き込み／ポスター帯にも使用）。実写の手の素材は本日使用なし。

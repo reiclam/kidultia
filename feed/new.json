@@ -1,9 +1,61 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p279",
+   "name": "TVアニメ『銀魂』 アクリルスタンド（全7種）",
+   "date": null,
+   "dateText": "2026年12月26日発売",
+   "ip": "銀魂",
+   "maker": "株式会社アニメイト",
+   "price": 1980,
+   "url": "https://kidultia.com/goods/p279/",
+   "added": "2026-12-26",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES配信・ウレぴあ総研掲載）"
+  },
+  {
+   "type": "product",
+   "id": "p280",
+   "name": "TVアニメ『銀魂』 アイマスク（全7種）",
+   "date": null,
+   "dateText": "2026年12月26日発売",
+   "ip": "銀魂",
+   "maker": "株式会社アニメイト",
+   "price": 2420,
+   "url": "https://kidultia.com/goods/p280/",
+   "added": "2026-12-26",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES配信・ウレぴあ総研掲載）"
+  },
+  {
+   "type": "product",
+   "id": "p281",
+   "name": "TVアニメ『銀魂』 クリアファイル（全2種）",
+   "date": null,
+   "dateText": "2026年12月26日発売",
+   "ip": "銀魂",
+   "maker": "株式会社アニメイト",
+   "price": 550,
+   "url": "https://kidultia.com/goods/p281/",
+   "added": "2026-12-26",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES配信・ウレぴあ総研掲載）"
+  },
+  {
+   "type": "fair",
+   "id": "animate-gintama-gin-2026",
+   "name": "TVアニメ銀魂『ギンッ！』フェア",
+   "date": "2026-12-26",
+   "endDate": "2027-01-17",
+   "ip": "銀魂",
+   "maker": "",
+   "retailer": "アニメイト",
+   "url": "https://kidultia.com/retail/animate-gintama-gin-2026/",
+   "added": "2026-12-26",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES配信・ウレぴあ総研掲載）"
+  },
   {
    "type": "product",
    "id": "p276",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/goods/p239/",
    "added": "2026-12-12",
    "source": "サンエックス株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p240",
-   "name": "新テニスの王子様 アクリルフィギュアスタンド JF2027代表スーツver.",
-   "date": "2026-12-19",
-   "dateText": "2026年12月19日(土)〜12月20日(日) ジャンプフェスタ2027で先行販売／Chugaionlineで2026年12月16日(水)12:00〜12月20日(日)17:00に予約販売",
-   "ip": "新テニスの王子様",
-   "maker": "中外鉱業株式会社",
-   "price": 2200,
-   "url": "https://kidultia.com/goods/p240/",
-   "added": "2026-12-12",
-   "source": "中外鉱業株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p241",
-   "name": "新テニスの王子様 トレーディングメタル缶バッジ JF2027代表スーツver.",
-   "date": "2026-12-19",
-   "dateText": "2026年12月19日(土)〜12月20日(日) ジャンプフェスタ2027で先行販売／Chugaionlineで2026年12月16日(水)12:00〜12月20日(日)17:00に予約販売",
-   "ip": "新テニスの王子様",
-   "maker": "中外鉱業株式会社",
-   "price": 660,
-   "url": "https://kidultia.com/goods/p241/",
-   "added": "2026-12-12",
-   "source": "中外鉱業株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p242",
-   "name": "新テニスの王子様 ポラショットコレクション JF2027代表スーツver.",
-   "date": "2026-12-19",
-   "dateText": "2026年12月19日(土)〜12月20日(日) ジャンプフェスタ2027で先行販売／Chugaionlineで2026年12月16日(水)12:00〜12月20日(日)17:00に予約販売",
-   "ip": "新テニスの王子様",
-   "maker": "中外鉱業株式会社",
-   "price": 550,
-   "url": "https://kidultia.com/goods/p242/",
-   "added": "2026-12-12",
-   "source": "中外鉱業株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "fair",
-   "id": "animate-usagi-katatsumuri-fair-2026",
-   "name": "『ウサギのつもりのカタツムリ』フェア",
-   "date": "2026-12-18",
-   "endDate": "2027-01-24",
-   "ip": "ウサギのつもりのカタツムリ",
-   "maker": "",
-   "retailer": "アニメイト",
-   "url": "https://kidultia.com/retail/animate-usagi-katatsumuri-fair-2026/",
-   "added": "2026-12-12",
-   "source": "株式会社アニメイトホールディングス 公式プレスリリース（PR TIMES）／発売元：株式会社ムービック"
   }
  ]
 }
