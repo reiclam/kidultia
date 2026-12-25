@@ -170,5 +170,227 @@
   "stores": "ハンズ15店舗（札幌店・仙台店・大宮店・新宿店・北千住店・横浜店・千葉店・静岡店・名古屋店・心斎橋店・あべのキューズモール店・京都店・イオンモール広島府中店・岡山店・博多店）",
   "title": "アイドルマスター SideM knick-knacks Vol.2",
   "type": "フェア"
+ },
+ {
+  "characters": "リカちゃん",
+  "checked": "2026-11-27",
+  "description": "リカちゃんカテゴリの対象商品がポイント10倍。12月26日発売の予約商品も対象に含まれる",
+  "id": "takaratomymall-licca-point10-2026",
+  "kComment": "12/26発売組を予約するなら、この期間内にモールで押さえるのがいちばん得な動き。",
+  "periodEnd": "2026-12-18",
+  "periodText": "12/18 23:59まで（開始日は公式ページに明記なし）",
+  "rating": {
+   "axes": [
+    {
+     "label": "お得度",
+     "score": 4
+    },
+    {
+     "label": "対象店舗の広さ",
+     "score": 2
+    },
+    {
+     "label": "期間の余裕",
+     "score": 3
+    }
+   ],
+   "overall": 3,
+   "reason": "公式通販のリカちゃん対象商品がポイント10倍。12/26発売の予約商品も対象。"
+  },
+  "retailer": "タカラトミーモール",
+  "sourceName": "タカラトミーモール（タカラトミー公式通販）",
+  "sourceUrl": "https://takaratomymall.jp/shop/goods/search.aspx?all=0&category=Licca&max_price=10000&optionalcategory=collect&min_price=1000&ps=40&sort=rd&ismodesmartphone=off&search=true",
+  "stores": "タカラトミーモール（公式通販）",
+  "title": "タカラトミーモール リカちゃん対象商品 ポイント10倍キャンペーン",
+  "type": "その他"
+ },
+ {
+  "characters": "クレヨンしんちゃん",
+  "checked": "2026-11-28",
+  "description": "エーザイの乗り物酔い薬「トラベルミン」シリーズとのコラボキャンペーン第2弾。詳細・応募条件は公式ポータルのニュース記事およびキャンペーン特設ページで案内されています。",
+  "id": "travelmin-shinchan-cp2-2026",
+  "kComment": "締切は12月18日17時。応募系は「あとで」が一番の敵。条件を確認したら、その場で応募まで終わらせるのが正解。",
+  "periodEnd": "2026-12-18",
+  "periodStart": "2026-10-01",
+  "periodText": "キャンペーン第2弾の応募は2026年12月18日(金)17時まで",
+  "rating": {
+   "overall": 3,
+   "axes": [
+    {
+     "label": "限定・特典の魅力",
+     "score": 3
+    },
+    {
+     "label": "対象店舗の広さ",
+     "score": 4
+    },
+    {
+     "label": "期間の余裕",
+     "score": 2
+    }
+   ],
+   "reason": "医薬品メーカーとの異色コラボ。応募締切が近いので、気づいた時点で動けるかどうかが分かれ目。"
+  },
+  "retailer": "エーザイ（トラベルミン）",
+  "sourceName": "クレヨンしんちゃん公式ポータル",
+  "sourceUrl": "https://www.shinchan-app.jp/?utm_source=website&utm_medium=banner&utm_campaign=tvasahi_shinchan",
+  "stores": "全国（キャンペーン特設ページ）",
+  "title": "「トラベルミンシリーズをもってお出かけだゾ！！」キャンペーン第2弾",
+  "type": "その他",
+  "photo": "assets/photos/bf-travelmin-shinchan-cp2-2026.jpg",
+  "photoCredit": "画像提供：エーザイ（トラベルミン）",
+  "photoCreditUrl": "https://www.eisai.jp/promotion/travelmin/2604-travelmin"
+ },
+ {
+  "characters": "可哀想に！（おぱんちゅうさぎ、んぽちゃむ、きみまろ等）",
+  "checked": "2026-11-27",
+  "description": "ヴィレッジヴァンガードの期間限定POP UP SHOPが全国を巡回。約4mのシンボルバルーンとフォトスポット、展示「サーカス練習大失敗」、会場限定グッズの販売に、ゲーム3種とワークショップ、無料の館内巡回ラリー（達成でオリジナルステッカー）まで。現在発表されているのは埼玉・大阪・広島の3会場で、今後も全国各地で順次開催予定と公式に案内されています。",
+  "id": "vv-kawaaisou-circus",
+  "kComment": "これは「コーナー」というより小さなテーマパーク。近くの会場に来たら、グッズより先にバルーンと写真を押さえるのが正解。",
+  "periodEnd": "2026-12-20",
+  "periodStart": "2026-11-26",
+  "periodText": "埼玉：2026年11月26日（木）～11月30日（月）／大阪：2026年12月3日（木）～12月8日（火）／広島：2026年12月12日（土）～12月20日（日）。各会場とも営業時間10:00～18:00。今後、全国各地にて順次開催予定",
+  "rating": {
+   "axes": [
+    {
+     "label": "コーナーの充実度",
+     "score": 5
+    },
+    {
+     "label": "対象店舗の広さ",
+     "score": 3
+    },
+    {
+     "label": "期間の余裕",
+     "score": 3
+    }
+   ],
+   "overall": 4,
+   "reason": "バルーン、展示、ゲーム、ワークショップまで揃う体験型。各会場5〜9日と短いので日程確認を。"
+  },
+  "retailer": "ヴィレッジヴァンガード",
+  "sourceName": "ヴィレッジヴァンガード公式サイト ポップアップイベント",
+  "sourceUrl": "https://www.village-v.co.jp/popup/031572/",
+  "stores": "イオンレイクタウン mori 1F 木の広場（埼玉）／ららぽーと EXPOCITY 1F 光の広場（大阪）／イオンモール広島府中 1F スターギャラリー（広島）",
+  "title": "可哀想に！ギラギラサーカス団 in VILLAGE VANGUARD",
+  "type": "コーナー展開",
+  "photo": "assets/photos/bf-vv-kawaaisou-circus.jpg",
+  "photoCredit": "画像提供：ヴィレッジヴァンガード",
+  "photoCreditUrl": "https://www.village-v.co.jp/popup/031572/"
+ },
+ {
+  "characters": "魔入りました！入間くん",
+  "checked": "2026-12-10",
+  "description": "アニメ「魔入りました！入間くん」のアニメイトフェアが、2026年12月5日(土)から12月20日(日)までアニメイト対象店舗（池袋本店・仙台店・札幌店・名古屋店・秋葉原店・ラシック福岡天神店・大阪日本橋店・横浜ビブレ店・梅田店）とアニメイト通販で開催中です。「ショッピング」がコンセプトの新規描き下ろしイラストを使った新商品の先行販売と、アニメイト限定販売グッズがあります。期間中、対象店舗で関連キャラクターグッズを1,100円(税込)購入ごとに、フェア購入特典「フィルム風イラストカード(全8種)」が1枚もらえます。",
+  "id": "animate-mairuma-fair-2026",
+  "kComment": "特典は1,100円ごとに1枚と始めやすい条件です。フェアは12月20日まで。先行販売グッズが目的の人は、週末を待たずに予定に入れてください。",
+  "periodEnd": "2026-12-20",
+  "periodStart": "2026-12-05",
+  "periodText": "2026年12月5日(土) ～ 2026年12月20日(日)",
+  "rating": {
+   "axes": [
+    {
+     "label": "特典の始めやすさ",
+     "score": 5
+    },
+    {
+     "label": "対象店舗の広さ",
+     "score": 3
+    },
+    {
+     "label": "先行販売の魅力",
+     "score": 4
+    }
+   ],
+   "overall": 4,
+   "reason": "特典条件は1,100円ごとと低めで、先行販売とアニメイト限定グッズがある一方、対象店舗は主要9店舗と通販に限られます。"
+  },
+  "retailer": "アニメイト",
+  "sourceName": "株式会社アルマビアンカ 公式プレスリリース（PR TIMES配信）",
+  "sourceUrl": "https://www.mapion.co.jp/news/release/000009564.000016064-all/",
+  "stores": "アニメイト対象店舗（池袋本店・仙台店・札幌店・名古屋店・秋葉原店・ラシック福岡天神店・大阪日本橋店・横浜ビブレ店・梅田店）・アニメイト通販",
+  "title": "アニメ『魔入りました！入間くん』アニメイトフェア",
+  "type": "フェア・先行販売",
+  "bonusCalc": {
+   "mode": "perYen",
+   "perYen": 1100,
+   "kinds": 8,
+   "bonusName": "フィルム風イラストカード",
+   "selectable": null
+  }
+ },
+ {
+  "characters": "映画クレヨンしんちゃん",
+  "checked": "2026-11-27",
+  "description": "1993年公開の映画第1作『アクション仮面 VS ハイグレ魔王』のアートを使った、3COINSの福袋的セット「HAPPY BOX 2027」。缶・エコバッグ・ポーチ・キーホルダー・ハンカチ・ふせん・ステッカーの全7点セットで、SILVER／GOLDの2種類、各3,850円（税込）。PAL CLOSET限定の予約販売で、お届けは2027年1月上旬から順次です。",
+  "id": "3coins-shinchan-happybox",
+  "kComment": "第1作の映画アート、という選定が往年のファンの心臓を掴みに来ている。7点3,850円は、しんちゃん好きへの年始の贈り物にも。",
+  "periodEnd": "2026-12-21",
+  "periodStart": "2026-11-18",
+  "periodText": "予約販売期間 2026年11月18日（水）～12月21日（月）12:00まで",
+  "rating": {
+   "axes": [
+    {
+     "label": "お得度",
+     "score": 4
+    },
+    {
+     "label": "限定・特典の魅力",
+     "score": 4
+    },
+    {
+     "label": "期間の余裕",
+     "score": 4
+    }
+   ],
+   "overall": 4,
+   "reason": "7点セット3,850円の満足度と、映画第1作アートという限定性。予約は12月21日まで。"
+  },
+  "retailer": "3COINS",
+  "sourceName": "PAL CLOSET（パルグループ公式通販サイト）3COINS ニュース",
+  "sourceUrl": "https://www.palcloset.jp/display/article/detail/?acd=2611133co_001",
+  "stores": "公式通販サイト「PAL CLOSET」限定（実店舗での販売・受け取りはなし）",
+  "title": "クレヨンしんちゃん HAPPY BOX 2027｜PAL CLOSET限定",
+  "type": "その他",
+  "photo": "assets/photos/bf-3coins-shinchan-happybox.jpg",
+  "photoCredit": "画像提供：3COINS",
+  "photoCreditUrl": "https://www.palcloset.jp/display/article/detail/?acd=2611133co_001"
+ },
+ {
+  "characters": "クレヨンしんちゃん",
+  "checked": "2026-11-28",
+  "description": "公式Facebookの投稿キャンペーン。「ぶりぶりざえもんの名言カレンダー2027」を抽選で10名にプレゼント。応募方法は公式Facebookの投稿で案内されています。",
+  "id": "shinchan-fb-present-2026",
+  "kComment": "10名枠の抽選。当たればラッキー枠だが、応募自体は数分で終わる。締切は12月21日12:00。",
+  "periodEnd": "2026-12-21",
+  "periodStart": "",
+  "periodText": "応募締切 2026年12月21日(月)12:00（公式Facebook投稿 2026-11-23）",
+  "rating": {
+   "overall": 2,
+   "axes": [
+    {
+     "label": "限定・特典の魅力",
+     "score": 3
+    },
+    {
+     "label": "対象店舗の広さ",
+     "score": 5
+    },
+    {
+     "label": "期間の余裕",
+     "score": 3
+    }
+   ],
+   "reason": "誰でも応募できる手軽さが魅力。当選枠は10名と狭いので、過度な期待は禁物。"
+  },
+  "retailer": "クレヨンしんちゃん公式（双葉社）",
+  "sourceName": "クレヨンしんちゃん公式Facebook",
+  "sourceUrl": "https://www.facebook.com/shinchan.japan/posts/pfbid02M2n5H28MsRZ4NNVkvXH6DCcTtGoThA32wxARJNFxoq1nHaH2fiAg1Vimq4dKA4TFl",
+  "stores": "クレヨンしんちゃん公式Facebook",
+  "title": "クレヨンしんちゃん公式Facebook プレゼントキャンペーン（ぶりぶりざえもん名言カレンダー2027）",
+  "type": "その他",
+  "photo": "assets/photos/bf-shinchan-fb-present-2026.jpg",
+  "photoCredit": "画像提供：クレヨンしんちゃん公式（双葉社）",
+  "photoCreditUrl": "https://manga-shinchan.com/special/present/202612"
  }
 ]

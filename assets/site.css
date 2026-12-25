@@ -4127,6 +4127,64 @@ button.list-row:hover {
   font-size: 12px;
 }
 
+/* 判断ブロック（KID-PDCA-12）：キャンペーンページの参加判断 */
+.decision-box {
+  max-width: var(--reading-width);
+  margin: 28px auto 8px;
+  padding: 24px;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.decision-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: var(--weight-heavy);
+}
+
+.decision-facts {
+  max-width: none;
+}
+
+.decision-sub {
+  margin: 20px 0 10px;
+  font-size: 15px;
+  font-weight: var(--weight-heavy);
+}
+
+.decision-steps {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.9;
+  font-size: 14.5px;
+}
+
+.decision-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.decision-btns .btn[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.decision-verdict {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--ink);
+}
+
+.decision-ok {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: var(--weight-heavy);
+  line-height: 1.8;
+}
+
 
 /* ============================================================
    32. PRINTABLE SHOPPING SHEET

@@ -1593,8 +1593,8 @@ function productPage(p) {
     : `1点 ${priceLabel(p)}（税込）。発売・受付の状態は「${esc(dateLabel(p))}」です。全種合計は、種類数と1点価格が公式情報で確定した商品だけに表示します。`}</dd></div></div>`;
   return head({
     path: productUrl(p),
-    title: `${titleName}｜発売日・価格・販売先${titleTotal} ─ KIDULTIA`,
-    description: desc,
+    title: p.seoTitle || `${titleName}｜発売日・価格・販売先${titleTotal} ─ KIDULTIA`,
+    description: p.seoDesc || desc,
     ogType: "article",
     ogImage: p.photo || "",
     jsonld: [ld]
@@ -1786,6 +1786,41 @@ ${main}
 </div>
 <ul class="caution-list">${notes.map(n => `<li>※ ${n}</li>`).join("")}</ul>`;
 }
+/* 判断ブロック（KID-PDCA-12、2026-12-25）：検索から来た人が「自分は対象か／
+   いつまでか／どこでできるか／どう参加するか」をその場で判断できるようにする。
+   事実はキャンペーンデータ（公式発表で確認した項目）だけから組み立てる。
+   自己チェック（joinChecks がある場合）は site.js が処理し、全て押すと
+   decision_check を送る（helped_action には算入しない）。ブロック末尾の
+   公式リンクは data-official-link つきで、クリックが official_link_click
+   → helped_action になる（＝「判断が進んだ」導線の終点）。 */
+function decisionBox(c) {
+  const rows = [];
+  rows.push(`<div><dt>いつまで？</dt><dd>${esc(periodLabel(c))}</dd></div>`);
+  if (c.stores) rows.push(`<div><dt>どこで？</dt><dd>${esc(c.stores)}</dd></div>`);
+  if (c.joinTarget) rows.push(`<div><dt>だれが対象？</dt><dd>${esc(c.joinTarget)}</dd></div>`);
+  else if (c.characters) rows.push(`<div><dt>対象キャラクター・ブランド</dt><dd>${esc(c.characters)}</dd></div>`);
+  if (c.joinRewards) rows.push(`<div><dt>なにがもらえる？</dt><dd>${esc(c.joinRewards)}</dd></div>`);
+  const steps = (c.joinSteps && c.joinSteps.length)
+    ? `<p class="decision-sub">参加の手順</p><ol class="decision-steps">${c.joinSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : "";
+  const checks = (c.joinChecks && c.joinChecks.length)
+    ? `<div data-decision-check data-content-type="campaign" data-content-id="${esc(c.id)}">
+<p class="decision-sub">自分は対象か、チェック</p>
+<div class="decision-btns">
+${c.joinChecks.map(t => `<button type="button" class="btn ghost sm" data-check aria-pressed="false">${esc(t)}</button>`).join("\n")}
+</div>
+<div class="decision-verdict" data-decision-verdict hidden>
+<p class="decision-ok">条件はそろっています。あとは公式発表で最新の条件を確認して、お店へどうぞ。</p>
+<a class="btn pink" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" data-official-link="retail">公式発表で最終確認する</a>
+</div>
+</div>`
+    : `<p style="margin:16px 0 0"><a class="btn pink" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" data-official-link="retail">公式発表で条件を最終確認する</a></p>`;
+  return `<div class="decision-box">
+<p class="decision-title">参加する前に、ここだけ確認</p>
+<div class="art-info decision-facts" style="margin:0">${rows.join("\n")}</div>
+${steps}
+${checks}
+</div>`;
+}
 function campaignPage(c) {
   const crumbsArr = [
     { name: "トップ", path: "/" },
@@ -1813,8 +1848,8 @@ function campaignPage(c) {
   const siblings = campaigns.filter(x => x.retailer === c.retailer && x.id !== c.id).slice(0, 3);
   return head({
     path: campaignUrl(c),
-    title: `${c.title}｜${c.retailer}のキャンペーン ─ KIDULTIA`,
-    description: desc,
+    title: c.seoTitle || `${c.title}｜${c.retailer}のキャンペーン ─ KIDULTIA`,
+    description: c.seoDesc || desc,
     ogType: "article",
     jsonld: [ld]
   }) + header() + `
@@ -1834,6 +1869,7 @@ ${c.characters ? `<tr><th>対象キャラクター・ブランド</th><td>${esc(
 </table>
 <p style="line-height:1.9;margin:20px 0 0">${esc(c.description)}</p>
 ${c.kComment ? kBox(c.kComment) : ""}
+${decisionBox(c)}
 ${managerCommentBox(c)}
 ${ratingBox(c)}
 ${xBuzzBox(c)}

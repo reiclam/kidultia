@@ -319,6 +319,37 @@ KIDULTIA v2 — 共通インタラクション
       });
     });
   });
+
+  /* ---------- 判断ブロックの自己チェック（decision_check） ----------
+     キャンペーンページの「自分は対象か、チェック」。全ての項目を押すと
+     判定文と公式リンク（data-official-link → official_link_click →
+     helped_action）を表示する。decision_check 自体は helped_action に
+     算入しない（判断の途中経過として GA4 で別集計する）。 */
+  document.querySelectorAll("[data-decision-check]").forEach(function (box) {
+    var ctype = box.getAttribute("data-content-type") || "",
+        cid = box.getAttribute("data-content-id") || "";
+    var btns = box.querySelectorAll("[data-check]");
+    var verdict = box.querySelector("[data-decision-verdict]");
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var on = btn.getAttribute("aria-pressed") === "true";
+        btn.setAttribute("aria-pressed", on ? "false" : "true");
+        btn.classList.toggle("pink", !on);
+        btn.classList.toggle("ghost", on);
+        var done = 0;
+        btns.forEach(function (b) { if (b.getAttribute("aria-pressed") === "true") done++; });
+        if (done === btns.length && verdict && !box.getAttribute("data-decided")) {
+          box.setAttribute("data-decided", "1");
+          verdict.hidden = false;
+          kdEvent("decision_check", {
+            content_type: ctype,
+            content_id: cid,
+            checked_count: done
+          }, false);
+        }
+      });
+    });
+  });
 })();
 
 /* オープニングサウンド（ガチャを回す音）。ブラウザの仕様で開いた瞬間には鳴らせないため、最初のタップ／クリックで1回だけ鳴らす。1回の訪問（セッション）につき1回まで。フッターのボタンでオフにできる。 */
