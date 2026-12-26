@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KIDULTIA//IP//JA
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KIDULTIA 超かぐや姫！
+BEGIN:VEVENT
+UID:animate-kaguyahime-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261227
+SUMMARY:映画『超かぐや姫！』ツクヨミ感謝祭開催記念フェア＆1周年記念アニメイトフェア
+DESCRIPTION:アニメイト／2026年12月27日 ～ 2027年2月14日（前半：2026年12月27日～2027年1月22日／後半：2027年1月23日～2月14日）／出典：https://prtimes.jp/main/html/rd/p/000009435.000016756.html
+URL:https://kidultia.com/retail/animate-kaguyahime-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:animate-kaguyahime-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20270214
+SUMMARY:映画『超かぐや姫！』ツクヨミ感謝祭開催記念フェア＆1周年記念アニメイトフェア
+DESCRIPTION:アニメイト／2026年12月27日 ～ 2027年2月14日（前半：2026年12月27日～2027年1月22日／後半：2027年1月23日～2月14日）／出典：https://prtimes.jp/main/html/rd/p/000009435.000016756.html
+URL:https://kidultia.com/retail/animate-kaguyahime-2026/
+END:VEVENT
+END:VCALENDAR

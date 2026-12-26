@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KIDULTIA//IP//JA
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KIDULTIA 銀魂
+BEGIN:VEVENT
+UID:animate-gintama-gin-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261226
+SUMMARY:TVアニメ銀魂『ギンッ！』フェア
+DESCRIPTION:アニメイト／2026年12月26日(土) ～ 2027年1月17日(日)／出典：https://ure.pia.co.jp/articles/-/3628698
+URL:https://kidultia.com/retail/animate-gintama-gin-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:animate-gintama-gin-2026-e@kidultia.com
+DTSTART;VALUE=DATE:20270117
+SUMMARY:TVアニメ銀魂『ギンッ！』フェア
+DESCRIPTION:アニメイト／2026年12月26日(土) ～ 2027年1月17日(日)／出典：https://ure.pia.co.jp/articles/-/3628698
+URL:https://kidultia.com/retail/animate-gintama-gin-2026/
+END:VEVENT
+END:VCALENDAR
