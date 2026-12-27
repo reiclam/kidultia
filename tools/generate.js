@@ -805,7 +805,7 @@ function productCapsule(p) { return capsuleHtml(capsuleStateLabel(p), priceLabel
 function articleCapsule(a) { return capsuleHtml("公開日", fmtDate(a.published)); }
 function campaignCapsule(c) { return capsuleHtml(c.periodStart ? dateShortJ(c.periodStart) + "〜" : c.type, c.retailer); }
 function productCard(p) {
-  return `<a class="card" href="${productUrl(p)}" data-search="${esc(p.name + " " + p.maker + " " + p.character + " " + p.cat)}">
+  return `<a class="card" href="${productUrl(p)}" data-search="${esc(p.name + " " + p.maker + " " + p.character + " " + p.cat)}" data-aliases="${esc((p.aliases || []).join(" "))}">
 <span class="thumb">${productVisual(p, true)}</span>
 <span class="meta"><span class="cal-date-badge">${esc(dateLabel(p))}</span><span class="cat">${esc(p.cat)}</span></span>
 <h3>${esc(p.name)}</h3>
@@ -3461,7 +3461,7 @@ function main() {
   const compact = products.map(p => ({
     id: p.id, name: p.name, maker: p.maker, character: p.character, date: p.date, dateText: p.dateText || "",
     price: p.price, priceNote: p.priceNote, cat: p.cat, thumb: p.thumb, photo: p.photo || "", photoCredit: p.photoCredit || "", photoCreditUrl: p.photoCreditUrl || "",
-    released: p.released, point: p.point,
+    released: p.released, point: p.point, aliases: p.aliases || [],
     scenes: (site.productExtra[p.id] || {}).scenes || [],
     taste: (site.productExtra[p.id] || {}).taste || ""
   }));

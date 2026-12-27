@@ -103,7 +103,7 @@ KIDULTIA v2 — 共通インタラクション
       var list = PRODUCTS.filter(function (p) {
         if (!kw) return true;
         var hay = (p.name + " " + p.maker + " " + p.character + " " + p.cat).toLowerCase();
-        return kw.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+        return kw.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0 || (p.aliases || []).some(function (a) { return a.toLowerCase() === w; }); });
       });
       if (sCount) sCount.textContent = "商品データベース " + list.length + "件" + (kw ? "（「" + kw + "」で検索）" : "（全件）");
       sRes.innerHTML = list.length ? list.map(prodRow).join("") : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>';
@@ -119,9 +119,11 @@ KIDULTIA v2 — 共通インタラクション
       gCount = document.getElementById("goodsCount");
   if (gIn && gGrid) {
     gIn.addEventListener("input", function () {
-      var kw = gIn.value.trim().toLowerCase(), n = 0;
+      var words = gIn.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
       gGrid.querySelectorAll("[data-search]").forEach(function (el) {
-        var hit = !kw || el.getAttribute("data-search").toLowerCase().indexOf(kw) >= 0;
+        var hay = el.getAttribute("data-search").toLowerCase();
+        var aliases = (el.getAttribute("data-aliases") || "").toLowerCase().split(/\s+/).filter(Boolean);
+        var hit = words.every(function (w) { return hay.indexOf(w) >= 0 || aliases.indexOf(w) >= 0; });
         el.style.display = hit ? "" : "none";
         if (hit) n++;
       });
