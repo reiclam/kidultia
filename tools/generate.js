@@ -809,7 +809,7 @@ function productCard(p) {
 <span class="thumb">${productVisual(p, true)}</span>
 <span class="meta"><span class="cal-date-badge">${esc(dateLabel(p))}</span><span class="cat">${esc(p.cat)}</span></span>
 <h3>${esc(p.name)}</h3>
-<p>${esc(p.maker)}／${yen(p.price)}（税込）</p></a>`;
+<p>${esc(p.maker)}／${yen(p.price)}（税込）</p><p class="card-note" hidden></p></a>`;
 }
 function articleCard(a) {
   return `<a class="card" href="${articleUrl(a)}">
@@ -1970,6 +1970,7 @@ ${site.makers.map(m => `<a href="/maker/${m.slug}/" style="color:var(--pink-deep
 </section>
 </div>
 </main>
+<script src="/assets/data.js"></script>
 ` + footer();
 }
 
@@ -3461,7 +3462,7 @@ function main() {
   const compact = products.map(p => ({
     id: p.id, name: p.name, maker: p.maker, character: p.character, date: p.date, dateText: p.dateText || "",
     price: p.price, priceNote: p.priceNote, cat: p.cat, thumb: p.thumb, photo: p.photo || "", photoCredit: p.photoCredit || "", photoCreditUrl: p.photoCreditUrl || "",
-    released: p.released, point: p.point, aliases: p.aliases || [],
+    released: p.released, point: p.point, aliases: p.aliases || [], aliasNotes: p.aliasNotes || null,
     scenes: (site.productExtra[p.id] || {}).scenes || [],
     taste: (site.productExtra[p.id] || {}).taste || ""
   }));

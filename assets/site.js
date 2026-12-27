@@ -25,14 +25,22 @@ KIDULTIA v2 — 共通インタラクション
     if (typeof thumbSVG === "function") return thumbSVG(p.thumb, label || p.name, p.id);
     return "";
   }
-  function prodRow(p) {
+  function prodRow(p, note) {
     return '<div class="prod-row"><a class="p-thumb" href="' + prodUrl(p) + '">' + thumb(p) +
       '</a><div>' +
       '<div class="p-meta">' + esc(dateLabel(p)) + "｜" + esc(p.cat) + "</div>" +
       '<h4><a href="' + prodUrl(p) + '">' + esc(p.name) + "</a></h4>" +
       '<div class="p-meta">' + esc(p.maker) + "／" + esc(p.character) + "<br>" +
       '<span class="p-price">' + yen(p.price) + (p.priceNote ? "（" + esc(p.priceNote) + "）" : "") + "</span>（税込）</div>" +
+      (note ? '<div class="p-reason unit-note">' + esc(note) + "</div>" : "") +
       '<div class="p-reason">' + esc(p.point) + "</div></div></div>";
+  }
+  function aliasNoteFor(p, words) {
+    if (!p.aliasNotes) return "";
+    for (var i = 0; i < words.length; i++) {
+      for (var k in p.aliasNotes) { if (k.toLowerCase() === words[i]) return p.aliasNotes[k]; }
+    }
+    return "";
   }
 
   /* ---------- 「助かった数」イベント（GA4） ----------
@@ -106,7 +114,8 @@ KIDULTIA v2 — 共通インタラクション
         return kw.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0 || (p.aliases || []).some(function (a) { return a.toLowerCase() === w; }); });
       });
       if (sCount) sCount.textContent = "商品データベース " + list.length + "件" + (kw ? "（「" + kw + "」で検索）" : "（全件）");
-      sRes.innerHTML = list.length ? list.map(prodRow).join("") : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>';
+      var words = kw.toLowerCase().split(/\s+/).filter(Boolean);
+      sRes.innerHTML = list.length ? list.map(function (p) { return prodRow(p, aliasNoteFor(p, words)); }).join("") : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>';
     }
     if (sBtn) sBtn.addEventListener("click", runSearch);
     sIn.addEventListener("input", runSearch);
@@ -117,6 +126,8 @@ KIDULTIA v2 — 共通インタラクション
   var gIn = document.getElementById("goodsFilter"),
       gGrid = document.getElementById("goodsGrid"),
       gCount = document.getElementById("goodsCount");
+  var byId = {};
+  if (PRODUCTS) PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   if (gIn && gGrid) {
     gIn.addEventListener("input", function () {
       var words = gIn.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
@@ -125,6 +136,13 @@ KIDULTIA v2 — 共通インタラクション
         var aliases = (el.getAttribute("data-aliases") || "").toLowerCase().split(/\s+/).filter(Boolean);
         var hit = words.every(function (w) { return hay.indexOf(w) >= 0 || aliases.indexOf(w) >= 0; });
         el.style.display = hit ? "" : "none";
+        var noteEl = el.querySelector(".card-note");
+        if (noteEl) {
+          var m = (el.getAttribute("href") || "").match(/\/(p\d+)\//);
+          var note = (hit && m && byId[m[1]]) ? aliasNoteFor(byId[m[1]], words) : "";
+          noteEl.textContent = note;
+          noteEl.hidden = !note;
+        }
         if (hit) n++;
       });
       if (gCount) gCount.textContent = n + "件";
