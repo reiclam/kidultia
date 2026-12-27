@@ -4436,7 +4436,7 @@
   "store": "全国のガシャポン設置店舗（カプセルトイ自販機）",
   "source": "株式会社バンダイ ガシャポンオフィシャルサイト",
   "sourceUrl": "https://www.gashapon.jp/products/detail.php?jan_code=4582770027105000",
-  "checked": "2026-12-02",
+  "checked": "2026-12-27",
   "pr": "編集部選定（PRではありません）",
   "point": "『NANA』のアイテムが傘やペットボトルの目印になるチャームに。ナナとハチ、イチゴのグラス、707号室の鍵など、全7種。1回300円で、平成の名作を大人の持ち物に忍ばせられます。",
   "note": "価格はカプセルトイ1回あたりの税込価格です。発売時期は地域や店舗によって異なる場合があります（公式注記）。",
@@ -4444,7 +4444,10 @@
   "released": false,
   "photo": "assets/photos/bf-p199.jpg",
   "photoCredit": "画像提供：株式会社バンダイ（ガシャポン）",
-  "photoCreditUrl": "https://www.gashapon.jp/products/detail.php?jan_code=4582770027105000"
+  "photoCreditUrl": "https://www.gashapon.jp/products/detail.php?jan_code=4582770027105000",
+  "noOffer": true,
+  "compareUrl": "/kimeru/#set-199",
+  "compareLabel": "全7種セットの予約条件を見る（広告）"
  },
  {
   "id": "p200",

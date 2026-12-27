@@ -3236,7 +3236,7 @@ function kimeruPage() {
 <p><a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
 </div>
 </article>` : `
-<article class="afil-card"${it.anchorId ? ` id="${it.anchorId}" style="flex-wrap:wrap;scroll-margin-top:88px"` : ""}>
+<article class="afil-card"${it.anchorId ? ` id="${it.anchorId}" style="flex-wrap:wrap;scroll-margin-top:${it.scrollMargin || 88}px"` : ""}>
 ${it.plainUrl ? `<h3 style="flex:0 0 100%">${esc(it.name)}</h3>
 <p class="afil-plain" style="flex:0 0 100%"><a class="btn" href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a><br><span>${esc(it.plainCaption)}</span></p>
 ` : ""}<a href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
