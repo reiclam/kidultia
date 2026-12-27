@@ -1490,12 +1490,13 @@ ${helpedCheck("guide", "prize")}
 function buyGuideBox(p) {
   const bg = p.buyGuide;
   if (!bg || !bg.intro) return "";
-  const rows = (bg.rows || []).map(r => `<div><dt>${esc(r.shop)}</dt><dd>価格 ${esc(r.price)}／送料 ${esc(r.shipping)}／<strong>送料込み総額 ${esc(r.total)}</strong>／在庫 ${esc(r.stock)}${r.note ? `<br>${esc(r.note)}` : ""}${r.url ? `<br><a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(r.linkLabel || "販売先を見る")}</a>` : ""}</dd></div>`).join("\n");
+  const rows = (bg.rows || []).map(r => `<div><dt>${esc(r.shop)}</dt><dd>価格 ${esc(r.price)}／送料 ${esc(r.shipping)}／<strong>送料込み総額 ${esc(r.total)}</strong>／在庫 ${esc(r.stock)}${r.note ? `<br>${esc(r.note)}` : ""}${r.links ? `<br>${r.links.map(l => `<a id="${esc(l.id)}" href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(l.label)}</a>`).join("／")}` : r.url ? `<br><a${r.linkId ? ` id="${esc(r.linkId)}"` : ""} href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(r.linkLabel || "販売先を見る")}</a>` : ""}</dd></div>`).join("\n");
   const srcs = (bg.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">${esc(s.name)}</a>`).join("／");
   return `<h2 class="rel-head">安く買いたい方へ（送料込みで比べる）</h2><div class="art-info" style="margin-left:0;margin-right:0">
 <div><dt>先に答え</dt><dd>${esc(bg.intro)}</dd></div>
 ${bg.jan ? `<div><dt>JAN（同じ商品の目印）</dt><dd>${esc(bg.jan)}</dd></div>` : ""}
 ${rows}
+${bg.notice ? `<div><dt>年末年始の出荷</dt><dd>${esc(bg.notice)}</dd></div>` : ""}
 ${bg.judge ? `<div><dt>正規品・限定品・転売品の見分け方</dt><dd>${esc(bg.judge)}</dd></div>` : ""}
 ${srcs ? `<div><dt>根拠</dt><dd>${srcs}</dd></div>` : ""}
 <div><dt>確認日時</dt><dd>${esc(bg.checkedAt || fmtDateJ(bg.checked || p.checked))}。価格・在庫は変わるため、注文画面の総額が最終です。「最安」の保証はしません。</dd></div>
