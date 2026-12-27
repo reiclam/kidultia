@@ -3036,7 +3036,7 @@ ${secHead("迷ったら、コンシェルジュに聞く。", "RECOMMEND CONCIER
 </div>
 <button type="button" class="btn pink" id="cgBtn">この条件でおすすめを見る</button>
 <div id="cgResults" style="margin-top:8px"></div>
-<p class="ai-note">※コンシェルジュは、条件に合う商品をルールベースで選ぶ簡易レコメンドです（AIによる生成ではありません）。価格・発売日はメーカー公式情報で確認した内容です。</p>
+<p class="ai-note">※コンシェルジュは、条件に合う商品をルールベースで選ぶ簡易レコメンドです（AIによる生成ではありません）。価格・発売日はメーカー公式情報で確認した内容です。予算は商品1点の価格（税込単価）で判定します。</p>
 </div>
 </section>
 

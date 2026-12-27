@@ -138,15 +138,18 @@ KIDULTIA v2 — 共通インタラクション
           ch = document.getElementById("cgChar").value,
           sc = document.getElementById("cgScene").value,
           ta = document.getElementById("cgTaste").value;
-      var scored = PRODUCTS.map(function (p) {
+      var range = (b && BUDGETS[b]) ? BUDGETS[b] : null;
+      var filtered = PRODUCTS.filter(function (p) {
+        if (range && !(p.price >= range[0] && p.price <= range[1])) return false;
+        if (ch && p.character !== ch) return false;
+        return true;
+      });
+      var scored = (!b && !ch && !sc && !ta) ? [] : filtered.map(function (p) {
         var s = 0;
-        if (b && BUDGETS[b] && p.price >= BUDGETS[b][0] && p.price <= BUDGETS[b][1]) s += 2;
-        if (ch && p.character === ch) s += 3;
         if (sc && (p.scenes || []).indexOf(sc) >= 0) s += 2;
         if (ta && p.taste === ta) s += 2;
         return { p: p, s: s };
-      }).filter(function (x) { return x.s > 0; })
-        .sort(function (x, y) { return y.s - x.s; }).slice(0, 5);
+      }).sort(function (x, y) { return y.s - x.s; }).slice(0, 5);
       cgRes.innerHTML = scored.length
         ? '<p class="search-count">おすすめ ' + scored.length + "件</p>" + scored.map(function (x) { return prodRow(x.p); }).join("")
         : '<p class="cal-empty">条件に合う商品が見つかりませんでした。条件をゆるめてお試しください。</p>';
