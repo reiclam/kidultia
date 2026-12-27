@@ -3074,6 +3074,7 @@ ${site.makers.map(m => { const n = products.filter(p => p.maker === m.name).leng
 ${installSection()}
 </div>
 </main>
+<script src="/assets/data.js"></script>
 ` + footer();
 }
 
