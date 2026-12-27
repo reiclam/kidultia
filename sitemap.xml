@@ -1363,6 +1363,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kidultia.com/goods/p285/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/goods/p286/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/goods/p287/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kidultia.com/news/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -1373,12 +1391,6 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://kidultia.com/retail/animate-conan-autumn-2026/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kidultia.com/retail/kiddyland-pupupu-winter-2026/</loc>
@@ -1513,12 +1525,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kidultia.com/retail/licca-stella-cookies-2026/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kidultia.com/retail/licca-kenvue-selfcare-2026/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -1567,18 +1573,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kidultia.com/retail/hands-keroro-fuwamero-2026/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kidultia.com/retail/animate-divercity-open-2026/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kidultia.com/retail/andst-sanrio-collab9-2026/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -1605,12 +1599,6 @@
   <url>
     <loc>https://kidultia.com/retail/animate-hololive-bokusai-fair-2026/</loc>
     <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kidultia.com/retail/shugochara-20th-exhibition-2026/</loc>
-    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1683,6 +1671,12 @@
   <url>
     <loc>https://kidultia.com/retail/animate-kaguyahime-2026/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/donki-shirotan-sanrio-2027/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1761,6 +1755,36 @@
   <url>
     <loc>https://kidultia.com/retail/animate-gridman-darkdecora-fair-2026/</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/animate-conan-autumn-2026/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/licca-stella-cookies-2026/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/hands-keroro-fuwamero-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/animate-divercity-open-2026/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/shugochara-20th-exhibition-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2131,6 +2155,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kidultia.com/news/g44/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/news/g45/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kidultia.com/video/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -2301,6 +2337,12 @@
   <url>
     <loc>https://kidultia.com/video/kaguyahime-check/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/video/conan-reserve-check/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2935,6 +2977,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kidultia.com/erabu/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/tenbai-hikaku/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/soukaku/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kidultia.com/kimeru/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -3308,7 +3368,7 @@
   </url>
   <url>
     <loc>https://kidultia.com/ip/sanrio/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -3338,7 +3398,7 @@
   </url>
   <url>
     <loc>https://kidultia.com/ip/kaguyahime/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

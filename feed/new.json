@@ -1,9 +1,61 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p285",
+   "name": "名探偵コナン ミニ色紙Vol.3（全4種）",
+   "date": null,
+   "dateText": "2027年3月下旬頃お届け予定（予約受付は2027年1月11日まで）",
+   "ip": "名探偵コナン",
+   "maker": "ゼロジーアクト株式会社",
+   "price": 660,
+   "url": "https://kidultia.com/goods/p285/",
+   "added": "2026-12-28",
+   "source": "ゼロジーアクト株式会社 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p286",
+   "name": "名探偵コナン トレーディングチェキ風カードVol.4（全10種）",
+   "date": null,
+   "dateText": "2027年3月下旬頃お届け予定（予約受付は2027年1月11日まで）",
+   "ip": "名探偵コナン",
+   "maker": "ゼロジーアクト株式会社",
+   "price": 4950,
+   "url": "https://kidultia.com/goods/p286/",
+   "added": "2026-12-28",
+   "source": "ゼロジーアクト株式会社 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p287",
+   "name": "映画『超かぐや姫！』 フルグラフィックTシャツ（全3種）",
+   "date": null,
+   "dateText": "2027年1月23日発売",
+   "ip": "超かぐや姫！",
+   "maker": "株式会社アニメイト",
+   "price": 7150,
+   "url": "https://kidultia.com/goods/p287/",
+   "added": "2026-12-28",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "fair",
+   "id": "donki-shirotan-sanrio-2027",
+   "name": "「しろたん」×「サンリオキャラクターズ」ハッピーバッグ（全2種）",
+   "date": "2027-01-01",
+   "endDate": null,
+   "ip": "サンリオキャラクターズ×しろたん",
+   "maker": "",
+   "retailer": "ドン・キホーテ",
+   "url": "https://kidultia.com/retail/donki-shirotan-sanrio-2027/",
+   "added": "2026-12-28",
+   "source": "株式会社サンリオ 公式発表（プレスリリース配信）"
+  },
   {
    "type": "product",
    "id": "p282",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/retail/animate-gratte-mirumo-crepe-2026/",
    "added": "2026-12-13",
    "source": "株式会社アニメイト 公式サイト（グラッテ）"
-  },
-  {
-   "type": "product",
-   "id": "p231",
-   "name": "Maison de FLEUR×すみっコぐらし チャーム",
-   "date": "2026-12-12",
-   "dateText": "",
-   "ip": "すみっコぐらし",
-   "maker": "サンエックス株式会社",
-   "price": 880,
-   "url": "https://kidultia.com/goods/p231/",
-   "added": "2026-12-12",
-   "source": "サンエックス株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p232",
-   "name": "Maison de FLEUR×すみっコぐらし トートバッグ",
-   "date": "2026-12-12",
-   "dateText": "",
-   "ip": "すみっコぐらし",
-   "maker": "サンエックス株式会社",
-   "price": 7700,
-   "url": "https://kidultia.com/goods/p232/",
-   "added": "2026-12-12",
-   "source": "サンエックス株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p233",
-   "name": "Maison de FLEUR×すみっコぐらし クリアポーチ",
-   "date": "2026-12-12",
-   "dateText": "",
-   "ip": "すみっコぐらし",
-   "maker": "サンエックス株式会社",
-   "price": 5500,
-   "url": "https://kidultia.com/goods/p233/",
-   "added": "2026-12-12",
-   "source": "サンエックス株式会社 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p234",
-   "name": "Maison de FLEUR×すみっコぐらし ロングポーチ",
-   "date": "2026-12-12",
-   "dateText": "",
-   "ip": "すみっコぐらし",
-   "maker": "サンエックス株式会社",
-   "price": 4700,
-   "url": "https://kidultia.com/goods/p234/",
-   "added": "2026-12-12",
-   "source": "サンエックス株式会社 公式プレスリリース（PR TIMES）"
   }
  ]
 }

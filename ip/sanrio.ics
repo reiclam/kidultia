@@ -115,4 +115,11 @@ SUMMARY:サンリオキャラクターズ×アダストリア9ブランド コ�
 DESCRIPTION:and ST（アダストリア）／2026年12月11日（金）10:00～順次発売。店舗限定ショッピングバッグは先着・なくなり次第終了（終了日は公式発表に明記なし）／出典：https://www.jiji.com/jc/article?g=prt&k=000003380.000001304
 URL:https://kidultia.com/retail/andst-sanrio-collab9-2026/
 END:VEVENT
+BEGIN:VEVENT
+UID:donki-shirotan-sanrio-2027-s@kidultia.com
+DTSTART;VALUE=DATE:20270101
+SUMMARY:「しろたん」×「サンリオキャラクターズ」ハッピーバッグ（全2種）
+DESCRIPTION:ドン・キホーテ／2027年1月1日（金・祝）正午より発売、なくなり次第終了／出典：https://news.jp/i/1508653890906718240
+URL:https://kidultia.com/retail/donki-shirotan-sanrio-2027/
+END:VEVENT
 END:VCALENDAR
