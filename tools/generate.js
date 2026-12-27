@@ -22,7 +22,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://kidultia.com";
 const GA_ID = "G-3EMPT4ZP30"; // Google Analytics 4 測定ID（全ページの <head> に gtag.js を出力）
-const GEN_DATE = "2026-12-15"; // 生成基準日（最終更新として sitemap 等に使用）
+const GEN_DATE = "2026-12-27"; // 生成基準日（最終更新として sitemap 等に使用）
 
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8"));
 const articles = JSON.parse(fs.readFileSync(path.join(ROOT, "data/articles.json"), "utf8"));
@@ -118,6 +118,7 @@ function shopName(p) {
   if (s.indexOf("KENELE STORE") >= 0) return "KENELE STORE（公式オンラインショップ）";
   if (s.indexOf("公式オンラインショップ") >= 0) return "シルバニアファミリー公式オンラインショップ";
   if (s.indexOf("ビー・エヌ公式") >= 0) return "ビー・エヌ公式通販";
+  if (s.indexOf("ココアニ") >= 0) return "ココアニ";
   return "";
 }
 function shopUrl(p) { return p.shopUrl || p.sourceUrl || ""; }
@@ -235,6 +236,23 @@ const chip = ev.phase === "release"? "発売": ev.phase === "start"? "開始": "
 return `<a class="cal-item" href="${ev.url}" data-ips="${(ev.ips || []).join(",")}"><span class="cal-date"><span class="d">${Number(ev.date.split("-")[2])}</span><br /><span class="m">${Number(ev.date.split("-")[1])}月</span></span><span><span class="today-chip">${md} ${chip}</span><h4>${esc(ev.title)}</h4><p>${esc(ev.sub)}</p></span></a>`;
 }).join("");
 }
+
+/* AIO-GAP-06（2026-12-27・KID-PDCA-14）：IPハブ判定欄。基準は先に固定し全ハブ同じ順で適用する */
+function ipJudgeBlock(ip, prods, camps, checked) {
+  const selectable = prods.filter(x => !/トレーディング|ランダム|種類は選べ|選べません/.test((x.point||"")+" "+(x.note||""))).length;
+  const selPct = prods.length ? Math.round(selectable / prods.length * 100) : 0;
+  const bestFor = prods.length >= 10 ? "新商品を発売日順に追いたい人に合います。" : prods.length >= 3 ? "推しの新作を絞って確かめたい人に合います。" : "これから掲載が増えるIPです。フェア情報から確かめたい人に合います。";
+  const rows = [
+    ["掲載商品数", prods.length + "件"],
+    ["開催中・予定のフェア数", camps.length + "件"],
+    ["種類を選んで買える商品の割合", selPct + "%（" + selectable + "/" + prods.length + "件）"],
+    ["判定", "掲載商品 " + prods.length + "件・フェア " + camps.length + "件（" + fmtDateJ(checked) + "確認）"]
+  ];
+  return `<div class="art-info" style="margin:18px auto 0;text-align:left;max-width:640px"><div><dt>このIPは誰に合うか</dt><dd>${esc(ip.name)}：${esc(bestFor)}</dd></div></div>`
+    + `<h2 class="rel-head">${esc(ip.name)}の判定（基準は全IP共通・同じ順）</h2>`
+    + `<table class="spec-table">` + rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("") + `</table>`
+    + `<p style="font-size:13px;color:var(--muted)">判定の方法：KIDULTIA掲載商品・フェアを、メーカー／小売の公式発表と突き合わせて数えました（${fmtDateJ(checked)}確認）。選べる割合は、商品説明にトレーディング・ランダムの明記があるものを「選べない」として数えています。</p>`;
+}
 function ipHubPage(ip) {
 const prods = ipProducts(ip).slice().sort((a, b) => {
 const ka = a.date &&!a.released? "0" + a.date: a.released? "1": "2" + (a.date || "");
@@ -288,6 +306,7 @@ ${feat ? `<div class="ip-hero-photo">
 <p>購読用URL：<a href="webcal://kidultia.com/ip/${ip.slug}.ics">webcal://kidultia.com/ip/${ip.slug}.ics</a><br />通常URL：https://kidultia.com/ip/${ip.slug}.ics</p>
 <p>iPhone：「設定」→「カレンダー」→「アカウント」→「アカウントを追加」→「その他」→「照会するカレンダーを追加」でURLを貼り付け。Googleカレンダー：左側の「他のカレンダー」横の「＋」→「URLで追加」でURLを貼り付け。</p>
 </div>
+${ipJudgeBlock(ip, prods, camps, checked)}
 <p class="pr-note">※「マイ推し」は会員登録なしで使えます（このブラウザにだけ保存されます）。KIDULTIAは非公式の情報メディアです。商品情報は各公式発表に基づきます。</p>
 </div>
 <div class="wrap">
@@ -461,7 +480,7 @@ function campEventsInMonth(ym) {
 function calCampRow(c, ev) {
   const kind = campKind(c);
   const dateBadge = ev ? `<span class="cal-date-badge">${fmtDate(ev.date)}</span>` : `<span class="cal-date-badge">日付未定</span>`;
-  const phase = ev ? `<span class="phase-badge">${ev.phase === "start" ? "開始" : "終了・最終日"}</span>` : `<span class="phase-badge">公式表記のみ</span>`;
+  const phase = ev ? `<span class="phase-badge">${ev.label ? esc(ev.label) : (ev.phase === "start" ? "開始" : "終了・最終日")}</span>` : `<span class="phase-badge">公式表記のみ</span>`;
   return `<div class="cal-prod" data-kind="${kind}" data-ips="${ipOf(c).join(",")}">
 <a class="p-thumb" href="${campaignUrl(c)}">${thumbRetail(c, true)}</a>
 <div class="cal-prod-body">
@@ -474,7 +493,7 @@ function calCampRow(c, ev) {
 <div><dt>対象店舗</dt><dd>${esc(c.stores || "")}</dd></div>
 </dl>
 <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">${esc(truncate(c.description, 110))}</p>
-${!c.periodEnd ? `<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>` : ""}
+${!c.periodEnd && !(ev && ev.label) ? `<p style="margin:6px 0 0;font-size:12.5px;color:var(--pink-deep)">※終了日は公式未公表です。期間は公式表記で確認してください。</p>` : ""}
 <div class="prod-links">
 <a class="btn ghost sm" href="${campaignUrl(c)}">キャンペーン詳細を見る</a>
 <a class="btn pink sm" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" data-official-link="retail">公式発表を見る</a>
@@ -602,6 +621,7 @@ gtag('js', new Date());
 gtag('config', '${GA_ID}');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+${o.noindex ? '<meta name="robots" content="noindex, follow" />' : ""}
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="/icon.webp" type="image/webp" />
 <link rel="canonical" href="${url}" />
@@ -1203,7 +1223,7 @@ function fukubukuroPage() {
       : thumbType({ maker: f.maker || "", cat: "その他", character: f.brand || "", name: f.name });
     const verdict = f.valueTotal != null
       ? `<div class="enough-box"><h3>編集部の判定：中身の定価合計は ${yen(f.valueTotal)}</h3><p>${esc(f.valueNote || "")}</p><p>福袋の価格 ${yen(f.price)} との差は <strong>${yen(f.valueTotal - f.price)}</strong> です。${esc(f.verdict || "")}</p></div>`
-      : `<div class="enough-box"><h3>編集部の判定：まだ計算できません</h3><p>中身の定価合計は公式未公表のため、「元が取れるか」は計算できません。分からないものは、分からないと書きます。${esc(f.verdict || "")}</p></div>`;
+      : `<div class="enough-box"><h3>編集部の判定：まだ計算できません</h3><p>中身の定価合計は公式未公表のため、「元が取れるか」は計算できません。分からないものは、分からないと書きます。${esc(f.verdict || "")}</p>${f.valueVerdict ? `<p>${esc(f.valueVerdict)}</p>` : ""}</div>`;
     return `<article class="cal-prod" id="${esc(f.id)}">
 <div class="p-thumb">${visual}</div>
 <div class="cal-prod-body">
@@ -1593,8 +1613,9 @@ function productPage(p) {
     : `1点 ${priceLabel(p)}（税込）。発売・受付の状態は「${esc(dateLabel(p))}」です。全種合計は、種類数と1点価格が公式情報で確定した商品だけに表示します。`}</dd></div></div>`;
   return head({
     path: productUrl(p),
-    title: p.seoTitle || `${titleName}｜発売日・価格・販売先${titleTotal} ─ KIDULTIA`,
-    description: p.seoDesc || desc,
+    noindex: p.indexDecision === "noindex",
+    title: `${titleName}｜発売日・価格・販売先${titleTotal} ─ KIDULTIA`,
+    description: desc,
     ogType: "article",
     ogImage: p.photo || "",
     jsonld: [ld]
@@ -1611,6 +1632,7 @@ ${buyGuideBox(p)}
 <table class="spec-table">
 <tr><th>発売日</th><td>${p.dateText ? p.dateText + "発売予定（日にちは公式未公表）" : p.date ? fmtDateJ(p.date) + (p.released ? "（発売中）" : "（予定）") : p.released ? "発売中（個別の発売日は公式未公表）" : "予約・受注受付中（個別の発売日は公式未公表）"}</td></tr>
 <tr><th>価格</th><td><span class="price">${priceLabel(p)}</span>（税込）</td></tr>
+<tr><th>購入制限</th><td>${esc(p.purchaseLimit || "公式発表に購入制限の明記なし")}</td></tr>
 <tr><th>メーカー</th><td><a href="/maker/${slug}/" style="color:var(--pink-deep)">${esc(p.maker)}</a></td></tr>
 <tr><th>キャラクター</th><td>${esc(p.character)}</td></tr>
 <tr><th>カテゴリ</th><td>${esc(p.cat)}</td></tr>
@@ -1786,40 +1808,23 @@ ${main}
 </div>
 <ul class="caution-list">${notes.map(n => `<li>※ ${n}</li>`).join("")}</ul>`;
 }
-/* 判断ブロック（KID-PDCA-12、2026-12-25）：検索から来た人が「自分は対象か／
-   いつまでか／どこでできるか／どう参加するか」をその場で判断できるようにする。
-   事実はキャンペーンデータ（公式発表で確認した項目）だけから組み立てる。
-   自己チェック（joinChecks がある場合）は site.js が処理し、全て押すと
-   decision_check を送る（helped_action には算入しない）。ブロック末尾の
-   公式リンクは data-official-link つきで、クリックが official_link_click
-   → helped_action になる（＝「判断が進んだ」導線の終点）。 */
-function decisionBox(c) {
+/* シリアル応募型キャンペーンの締切ボックス（2026-12-27 追加）
+   購入期間・応募締切・当選者手続・フォトフレーム撮影期限は別項目で保持し、
+   フェア全体の期間（periodStart/periodEnd）とは混ぜない。
+   購入期間が終了済みの場合は新規購入を促さず、既取得者向けの案内に徹する。 */
+function applicationDeadlinesBox(c) {
+  if (!c.applicationDeadline) return "";
   const rows = [];
-  rows.push(`<div><dt>いつまで？</dt><dd>${esc(periodLabel(c))}</dd></div>`);
-  if (c.stores) rows.push(`<div><dt>どこで？</dt><dd>${esc(c.stores)}</dd></div>`);
-  if (c.joinTarget) rows.push(`<div><dt>だれが対象？</dt><dd>${esc(c.joinTarget)}</dd></div>`);
-  else if (c.characters) rows.push(`<div><dt>対象キャラクター・ブランド</dt><dd>${esc(c.characters)}</dd></div>`);
-  if (c.joinRewards) rows.push(`<div><dt>なにがもらえる？</dt><dd>${esc(c.joinRewards)}</dd></div>`);
-  const steps = (c.joinSteps && c.joinSteps.length)
-    ? `<p class="decision-sub">参加の手順</p><ol class="decision-steps">${c.joinSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : "";
-  const checks = (c.joinChecks && c.joinChecks.length)
-    ? `<div data-decision-check data-content-type="campaign" data-content-id="${esc(c.id)}">
-<p class="decision-sub">自分は対象か、チェック</p>
-<div class="decision-btns">
-${c.joinChecks.map(t => `<button type="button" class="btn ghost sm" data-check aria-pressed="false">${esc(t)}</button>`).join("\n")}
-</div>
-<div class="decision-verdict" data-decision-verdict hidden>
-<p class="decision-ok">条件はそろっています。あとは公式発表で最新の条件を確認して、お店へどうぞ。</p>
-<a class="btn pink" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" data-official-link="retail">公式発表で最終確認する</a>
-</div>
-</div>`
-    : `<p style="margin:16px 0 0"><a class="btn pink" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener" data-official-link="retail">公式発表で条件を最終確認する</a></p>`;
-  return `<div class="decision-box">
-<p class="decision-title">参加する前に、ここだけ確認</p>
-<div class="art-info decision-facts" style="margin:0">${rows.join("\n")}</div>
-${steps}
-${checks}
-</div>`;
+  if (c.serialPurchaseEnd) rows.push(`<tr><th>対象商品の購入期間</th><td>${fmtDateJ(c.serialPurchaseEnd)}で終了済み（新規の購入ではシリアルは取得できません）</td></tr>`);
+  rows.push(`<tr><th>シリアル応募締切</th><td>${fmtDateJ(c.applicationDeadline)}${c.applicationTime ? " " + esc(c.applicationTime) : ""}まで</td></tr>`);
+  if (c.winnerInfoDeadline) rows.push(`<tr><th>当選者の情報入力</th><td>${fmtDateJ(c.winnerInfoDeadline)}${c.winnerInfoTime ? " " + esc(c.winnerInfoTime) : ""}まで</td></tr>`);
+  if (c.photoFrameDeadline) rows.push(`<tr><th>獲得済みフォトフレームの撮影</th><td>${fmtDateJ(c.photoFrameDeadline)}${c.photoFrameTime ? " " + esc(c.photoFrameTime) : ""}まで</td></tr>`);
+  return `<h2 class="rel-head">応募と当選後の締切 ─ 既にシリアルをお持ちの方へ</h2>
+<table class="spec-table">
+${rows.join("\n")}
+</table>
+${c.applicationNote ? `<p style="line-height:1.9;margin:14px 0 0">${esc(c.applicationNote)}</p>` : ""}
+${c.applicationUrl ? `<div class="prod-links" style="margin-top:14px"><a class="btn pink" href="${esc(c.applicationUrl)}" target="_blank" rel="noopener" data-official-link="retail">公式の応募案内を見る</a></div>` : ""}`;
 }
 function campaignPage(c) {
   const crumbsArr = [
@@ -1848,8 +1853,8 @@ function campaignPage(c) {
   const siblings = campaigns.filter(x => x.retailer === c.retailer && x.id !== c.id).slice(0, 3);
   return head({
     path: campaignUrl(c),
-    title: c.seoTitle || `${c.title}｜${c.retailer}のキャンペーン ─ KIDULTIA`,
-    description: c.seoDesc || desc,
+    title: `${c.title}｜${c.retailer}のキャンペーン ─ KIDULTIA`,
+    description: desc,
     ogType: "article",
     jsonld: [ld]
   }) + header() + `
@@ -1865,11 +1870,12 @@ ${crumbs(crumbsArr)}
 <tr><th>種類</th><td>${esc(c.type)}</td></tr>
 <tr><th>期間</th><td>${esc(periodLabel(c))}</td></tr>
 <tr><th>対象店舗</th><td>${esc(c.stores || "")}</td></tr>
+<tr><th>購入制限</th><td>${esc(c.purchaseLimit || "公式発表に購入制限の明記なし")}</td></tr>
 ${c.characters ? `<tr><th>対象キャラクター・ブランド</th><td>${esc(c.characters)}</td></tr>` : ""}
 </table>
 <p style="line-height:1.9;margin:20px 0 0">${esc(c.description)}</p>
+${applicationDeadlinesBox(c)}
 ${c.kComment ? kBox(c.kComment) : ""}
-${decisionBox(c)}
 ${managerCommentBox(c)}
 ${ratingBox(c)}
 ${xBuzzBox(c)}
@@ -2446,6 +2452,19 @@ function deadlinePage() {
   campaigns.forEach(c => {
     if (c.periodEnd && c.periodEnd >= today && c.periodEnd <= limit && c.periodEnd !== c.periodStart)
       evs.push({ date: c.periodEnd, html: calCampRow(c, { c: c, date: c.periodEnd, phase: "end" }) });
+    /* 応募締切・当選後手続の締切は、フェア終了日とは別項目として並べる（2026-12-27追加） */
+    if (c.applicationDeadline && c.applicationDeadline >= today && c.applicationDeadline <= limit)
+      evs.push({ date: c.applicationDeadline, html: calCampRow(c, { c: c, date: c.applicationDeadline, phase: "end", label: "応募締切" + (c.applicationTime ? " " + c.applicationTime : "") }) });
+    const w = c.winnerInfoDeadline, f = c.photoFrameDeadline;
+    if (w && f && w === f) {
+      if (w >= today && w <= limit)
+        evs.push({ date: w, html: calCampRow(c, { c: c, date: w, phase: "end", label: "当選者情報入力・フォトフレーム撮影 締切" + (c.winnerInfoTime ? " " + c.winnerInfoTime : "") }) });
+    } else {
+      if (w && w >= today && w <= limit)
+        evs.push({ date: w, html: calCampRow(c, { c: c, date: w, phase: "end", label: "当選者情報入力 締切" + (c.winnerInfoTime ? " " + c.winnerInfoTime : "") }) });
+      if (f && f >= today && f <= limit)
+        evs.push({ date: f, html: calCampRow(c, { c: c, date: f, phase: "end", label: "フォトフレーム撮影 締切" + (c.photoFrameTime ? " " + c.photoFrameTime : "") }) });
+    }
   });
   products.forEach(p => {
     if (p.date && !p.dateText && !p.released && p.date >= today && p.date <= limit)
@@ -2598,22 +2617,22 @@ function capsuleSection() {
   return `
 <section class="kcap">
 <style>
-.kcap{background:#FFFDF5;border-bottom:4px solid #111;padding:26px 16px 30px;text-align:center}
+.kcap{background:#FFFDF5;border-bottom:4px solid #111;padding:16px 16px 18px;text-align:center}
 .kcap .kcap-catch{font-size:clamp(20px,5.4vw,30px);font-weight:900;line-height:1.3}
 .kcap .kcap-sub{font-size:12px;color:#494949;margin-top:6px}
 .kcap-moods{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
 .kcap-chip{border:3px solid #111;background:#fff;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;border-radius:0}
 .kcap-chip[aria-pressed="true"]{background:#111;color:#FFCF00}
 .kcap-moodlab{font-size:11px;color:#494949}
-.kcap-machine{position:relative;width:230px;margin:12px auto 0}
-.kcap-dome{position:relative;height:150px;border:4px solid #111;border-radius:115px 115px 12px 12px;background:#fff;overflow:hidden}
+.kcap-machine{position:relative;width:196px;margin:6px auto 0}
+.kcap-dome{position:relative;height:92px;border:4px solid #111;border-radius:115px 115px 12px 12px;background:#fff;overflow:hidden}
 .kcap-mini{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #111}
-.kcap-knobwrap{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px}
-.kcap-knob{width:64px;height:64px;border-radius:50%;border:4px solid #111;background:#E60012;position:relative;flex:none;cursor:pointer;animation:kcapPulse 1.8s ease-in-out infinite}
+.kcap-knobwrap{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px}
+.kcap-knob{width:52px;height:52px;border-radius:50%;border:4px solid #111;background:#E60012;position:relative;flex:none;cursor:pointer;animation:kcapPulse 1.8s ease-in-out infinite}
 @keyframes kcapPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,0,18,.45)}50%{box-shadow:0 0 0 12px rgba(230,0,18,0)}}
 .kcap-knob:before{content:"";position:absolute;left:50%;top:6px;width:8px;height:24px;margin-left:-4px;background:#fff;border:3px solid #111;border-radius:4px}
 .kcap-knoblb{font-size:12px;font-weight:800;color:#494949;text-align:left}
-.kcap-tray{margin:12px auto 0;width:210px;min-height:64px;border:4px solid #111;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;padding:8px;gap:8px}
+.kcap-tray{margin:8px auto 0;width:196px;min-height:44px;border:4px solid #111;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;padding:8px;gap:8px}
 .kcap-dropcap{display:none;width:54px;height:54px;border-radius:50%;border:4px solid #111;position:relative;flex:none;background:#fff}
 .kcap-dropcap .t{position:absolute;left:0;right:0;top:0;height:50%;background:var(--dc,#E60012);border-radius:27px 27px 0 0}
 .kcap-dropcap .b{position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff;border-radius:0 0 27px 27px}
@@ -2624,7 +2643,7 @@ function capsuleSection() {
 @keyframes kcapShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
 @keyframes kcapDrop{0%{transform:translateY(-26px);opacity:0}60%{transform:translateY(2px);opacity:1}100%{transform:translateY(0)}}
 @keyframes kcapPop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-.kcap-spin{display:block;margin:14px auto 0;width:210px;height:60px;background:#FFCF00;border:4px solid #111;border-radius:0;box-shadow:5px 5px 0 #111;font-size:21px;font-weight:900;color:#111;cursor:pointer}
+.kcap-spin{display:block;margin:10px auto 0;width:196px;height:48px;background:#FFCF00;border:4px solid #111;border-radius:0;box-shadow:5px 5px 0 #111;font-size:21px;font-weight:900;color:#111;cursor:pointer}
 .kcap-spin:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #111}
 .kcap-spin:disabled{opacity:.55}
 .kcap-note{font-size:11px;color:#494949;margin-top:10px}
@@ -2652,14 +2671,14 @@ function capsuleSection() {
 .kcap-rcard .kcap-main{display:block;text-align:center;background:#111;color:#FFCF00;font-weight:900;font-size:14px;padding:11px;text-decoration:none;margin-top:11px}
 .kcap-rcard .kcap-again{display:block;width:100%;margin-top:8px;background:#fff;border:3px solid #111;font-weight:900;font-size:13px;padding:9px;cursor:pointer;border-radius:0}
 @media (max-width:640px){
-.kcap{padding:16px 12px 20px}
+.kcap{padding:12px 12px 14px}
 .kcap .kcap-catch{font-size:20px}
 .kcap .kcap-sub{font-size:11px;margin-top:4px}
 .kcap-moods{margin:10px 0 2px}
 .kcap-chip{padding:5px 8px;font-size:11px}
 .kcap-moodlab{font-size:10px}
 .kcap-machine{margin-top:8px}
-.kcap-dome{height:104px}
+.kcap-dome{height:84px}
 .kcap-mini{width:26px;height:26px}
 .kcap-knobwrap{margin-top:6px}
 .kcap-knob{width:54px;height:54px}
@@ -3153,6 +3172,7 @@ function guidePage(g) {
     let h = `<h2>${esc(s.h)}</h2>`;
     if (s.paras) h += s.paras.map(p => `<p>${esc(p)}</p>`).join("");
     if (s.list) h += "<ul>" + s.list.map(li => `<li>${esc(li)}</li>`).join("") + "</ul>";
+    if (s.table && s.table.rows) h += "<table><thead><tr>" + s.table.headers.map(th => `<th>${esc(th)}</th>`).join("") + "</tr></thead><tbody>" + s.table.rows.map(r => "<tr>" + r.map(td => `<td>${esc(td)}</td>`).join("") + "</tr>").join("") + "</tbody></table>";
     return h;
   }).join("\n");
   const faqHtml = (g.faq && g.faq.length) ? `<h2>よくある聞き方</h2>` + g.faq.map(f => `<p><strong>Q. ${esc(f.q)}</strong></p><p>A. ${esc(f.a)}</p>`).join("") : "";
@@ -3215,13 +3235,15 @@ function kimeruPage() {
 </div>
 </article>` : `
 <article class="afil-card">
-<a href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>
+${it.plainUrl ? `<p class="afil-plain"><a class="btn" href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a><br><span>${esc(it.plainCaption)}</span></p>` : ""}
+<a href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
+<p class="afil-ad">${esc(it.adCaption)}</p>` : ""}
 <div class="afil-body">
 <h3>${esc(it.name)}</h3>
 <p class="afil-price">${yen(it.price)}<span>（${esc(it.priceNote)}）</span></p>
 <p class="afil-shop">${esc(it.shop)}／価格確認：${fmtDateJ(it.checked || kimeru.checked)}${esc(it.checkedNote || "")}</p>
 <p>${esc(it.note)}</p>
-<p><a class="btn" href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener">楽天市場で実物を見る</a> <a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
+<p><a class="btn" href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener">${esc(it.adButtonLabel || "楽天市場で実物を見る")}</a> <a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
 </div>
 </article>`).join("");
   return head({
@@ -3239,7 +3261,7 @@ ${crumbs(crumbsArr)}
 <p class="lead">${esc(kimeru.intro)}</p>
 </div>
 <div class="art-body">
-<p class="pr-box"><strong>広告・PR</strong>：下の画像とリンクは、レイクラムの楽天アフィリエイトリンクです。リンク先で買うと、レイクラムに紹介料が入ります。価格や条件は、リンク先の商品ページが正本です。</p>
+<p class="pr-box"><strong>広告・PR</strong>：下の画像とリンクの多くは、レイクラムの楽天アフィリエイトリンク（広告）です。広告のリンク先で買うと、レイクラムに紹介料が入ります。シルバニアファミリー キャラクター百科の楽天ブックスへのリンクは通常リンクで、広告ではありません。価格や条件は、リンク先の商品ページが正本です。</p>
 </div>
 <div class="wrap">
 ${cards}
@@ -3450,7 +3472,7 @@ function main() {
   writePage("", topPage(), { loc: "/", lastmod: GEN_DATE, priority: "1.0", changefreq: "daily" });
   writePage("goods", goodsIndexPage(), { loc: "/goods/", lastmod: GEN_DATE, priority: "0.9", changefreq: "weekly" });
   products.forEach(p => writePage(path.join("goods", p.id), productPage(p),
-    { loc: productUrl(p), lastmod: p.checked || GEN_DATE, priority: "0.8", changefreq: "monthly" }));
+    p.indexDecision === "noindex" ? null : { loc: productUrl(p), lastmod: p.checked || GEN_DATE, priority: "0.8", changefreq: "monthly" }));
   writePage("news", newsIndexPage(), { loc: "/news/", lastmod: GEN_DATE, priority: "0.9", changefreq: "weekly" });
   writePage("retail", retailIndexPage(), { loc: "/retail/", lastmod: GEN_DATE, priority: "0.9", changefreq: "weekly" });
   campaigns.forEach(c => writePage(path.join("retail", c.id), campaignPage(c),

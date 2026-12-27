@@ -23,7 +23,12 @@
    "priceNote": "総額は楽天ブックス3,850円（送料込）／HMVは送料495円別",
    "shop": "HMV（楽天市場）",
    "siteUrl": "/goods/p194/",
-   "checked": "2026-12-27"
+   "checked": "2026-12-27",
+   "plainUrl": "https://books.rakuten.co.jp/rb/18887614/",
+   "plainLabel": "楽天ブックスで見る（送料込3,850円）",
+   "plainCaption": "通常リンク（広告ではありません）",
+   "adCaption": "広告：HMV（楽天市場）／総額4,345円（本体3,850円＋送料495円）",
+   "adButtonLabel": "楽天市場で実物を見る【広告・HMV】"
   },
   {
    "img": "https://tshop.r10s.jp/chummys/cabinet/12560976/s__10264600.jpg",
