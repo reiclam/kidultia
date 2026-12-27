@@ -1612,7 +1612,7 @@ function productPage(p) {
   const titleTotal = zenTotal ? `・全${zenTotal.n}種合計${yen(zenTotal.total)}` : "";
   const topTotalBox = `<div class="art-info" style="margin:16px 0 0"><div><dt>先に結論（金額）</dt><dd>${zenTotal
     ? `全${zenTotal.n}種を1点ずつ買うと合計 <strong>${yen(zenTotal.total)}</strong>（税込）。1点は${priceLabel(p)}（税込）。種類を選べない商品は、買った分で全種が揃うとは限りません。`
-    : `1点 ${priceLabel(p)}（税込）。発売・受付の状態は「${esc(dateLabel(p))}」です。全種合計は、種類数と1点価格が公式情報で確定した商品だけに表示します。`}</dd></div></div>`;
+    : `1点 ${priceLabel(p)}（税込）。発売・受付の状態は「${esc(dateLabel(p))}」です。${p.totalNote ? esc(p.totalNote) : "全種合計は、種類数と1点価格が公式情報で確定した商品だけに表示します。"}`}</dd></div></div>`;
   return head({
     path: productUrl(p),
     noindex: p.indexDecision === "noindex",
