@@ -1644,6 +1644,7 @@ ${buyGuideBox(p)}
 <tr><th>キャラクター</th><td>${esc(p.character)}</td></tr>
 <tr><th>カテゴリ</th><td>${esc(p.cat)}</td></tr>
 <tr><th>販売先</th><td>${esc(p.store)}</td></tr>
+${p.isbn ? `<tr><th>ISBN</th><td>${esc(p.isbn)}（出版社の公式書誌の表記）</td></tr>` : ""}
 ${extra.scenes && extra.scenes.length ? `<tr><th>利用シーン</th><td>${esc(extra.scenes.join("／"))}</td></tr>` : ""}
 ${extra.taste ? `<tr><th>テイスト</th><td>${esc(extra.taste)}</td></tr>` : ""}
 </table>
@@ -3471,6 +3472,7 @@ function main() {
     price: p.price, priceNote: p.priceNote, cat: p.cat, thumb: p.thumb, photo: p.photo || "", photoCredit: p.photoCredit || "", photoCreditUrl: p.photoCreditUrl || "",
     released: p.released, point: p.point, aliases: p.aliases || [], aliasNotes: p.aliasNotes || null,
     variants: (p.variantFold && p.variantFold.items) || [], variantNote: (p.variantFold && p.variantFold.note) || "",
+    isbn: p.isbn || "",
     scenes: (site.productExtra[p.id] || {}).scenes || [],
     taste: (site.productExtra[p.id] || {}).taste || ""
   }));

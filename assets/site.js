@@ -133,6 +133,30 @@ KIDULTIA v2 — 共通インタラクション
     }
     return hit;
   }
+  /* ---------- ISBN貼り付け検索（出版社の表記のまま） ----------
+     受け付けるのは、登録済みの13桁そのもの・出版社の区切り（ハイフン）・
+     同じ区切りの空白版だけで、先頭の「ISBN＋空白／コロン」も許容する。
+     違う区切り・違う数字・複数の番号・他の語が混ざる場合は一致させない。 */
+  function isbnProductFor(raw) {
+    if (!PRODUCTS) return null;
+    var q = (raw || "").normalize("NFKC").trim().toLowerCase();
+    if (q.indexOf("isbn") === 0) {
+      var rest = q.slice(4);
+      if (!/^[\s:]/.test(rest)) return null;
+      q = rest.replace(/^[\s:]+/, "");
+    }
+    if (!q) return null;
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var p = PRODUCTS[i];
+      if (!p.isbn) continue;
+      var hyph = p.isbn.toLowerCase();
+      if (q === hyph.replace(/-/g, "") || q === hyph || q === hyph.replace(/-/g, " ")) return p;
+    }
+    /* 数字と区切りだけでできた入力はISBNの貼り付けとみなし、
+       受け付ける形に一致しないもの（違う数字・複数の番号など）は一致なしにする */
+    if (/^[0-9\-\s]+$/.test(q) && q.replace(/[^0-9]/g, "").length >= 10) return false;
+    return null;
+  }
   function variantHtml(v) {
     return '<div class="cal-empty">' +
       '<p style="font-weight:var(--weight-heavy);margin:0 0 8px">別柄の公式販売先（登録商品ではありません）</p>' +
@@ -148,7 +172,8 @@ KIDULTIA v2 — 共通インタラクション
   if (PRODUCTS && sIn && sRes) {
     function runSearch() {
       var kw = sIn.value.trim();
-      var list = PRODUCTS.filter(function (p) {
+      var ip = isbnProductFor(sIn.value);
+      var list = ip === false ? [] : ip ? [ip] : PRODUCTS.filter(function (p) {
         if (!kw) return true;
         var hay = (p.name + " " + p.maker + " " + p.character + " " + p.cat).toLowerCase();
         return kw.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0 || (p.aliases || []).some(function (a) { return a.toLowerCase() === w; }); });
@@ -175,10 +200,12 @@ KIDULTIA v2 — 共通インタラクション
   if (gIn && gGrid) {
     gIn.addEventListener("input", function () {
       var words = gIn.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      var ip = isbnProductFor(gIn.value);
       gGrid.querySelectorAll("[data-search]").forEach(function (el) {
         var hay = el.getAttribute("data-search").toLowerCase();
         var aliases = (el.getAttribute("data-aliases") || "").toLowerCase().split(/\s+/).filter(Boolean);
-        var hit = words.every(function (w) { return hay.indexOf(w) >= 0 || aliases.indexOf(w) >= 0; });
+        var mm = (el.getAttribute("href") || "").match(/\/(p\d+)\//);
+        var hit = ip === false ? false : ip ? (mm && byId[mm[1]] === ip) : words.every(function (w) { return hay.indexOf(w) >= 0 || aliases.indexOf(w) >= 0; });
         el.style.display = hit ? "" : "none";
         var noteEl = el.querySelector(".card-note");
         if (noteEl) {
