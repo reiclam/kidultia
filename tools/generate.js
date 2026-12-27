@@ -839,6 +839,7 @@ function calProdRow(p) {
 <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">${esc(p.point)}</p>
 <div class="prod-links">
 <a class="btn ghost sm" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener" data-official-link="info">公式情報を見る</a>
+${p.compareUrl ? `<a class="btn ghost sm" href="${esc(p.compareUrl)}">${esc(p.compareLabel)}</a>` : ""}
 ${shopName(p) ? `<a class="btn pink sm" href="${esc(shopUrl(p))}" target="_blank" rel="noopener" data-official-link="shop">公式ショップで見る</a>` : ""}
 </div>
 <button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false"><span class="heart">♡</span> お気に入りに追加</button>
@@ -1643,6 +1644,7 @@ ${extra.taste ? `<tr><th>テイスト</th><td>${esc(extra.taste)}</td></tr>` : "
 ${p.note ? `<p style="font-size:13px;color:var(--muted)">※ ${esc(p.note)}</p>` : ""}
 ${p.reservation ? reservationBox(p) + "\n" : ""}<div class="prod-links">
 <a class="btn ghost" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener" data-official-link="info">公式情報を見る</a>
+${p.compareUrl ? `<a class="btn ghost" href="${esc(p.compareUrl)}">${esc(p.compareLabel)}</a>` : ""}
 ${shopName(p) ? `<a class="btn pink" href="${esc(shopUrl(p))}" target="_blank" rel="noopener" data-official-link="shop" aria-label="${esc(shopName(p))}で見る">公式ショップで見る</a>` : ""}
 </div>
 <button type="button" class="fav-btn" data-fav="${p.id}" aria-pressed="false"><span class="heart">♡</span> お気に入りに追加</button>
@@ -3227,16 +3229,17 @@ function kimeruPage() {
 <article class="afil-card">
 <img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" />
 <div class="afil-body">
-<h3>${esc(it.name)}</h3>
+${it.plainUrl ? "" : `<h3>${esc(it.name)}</h3>`}
 <p class="afil-price">${esc(it.priceNote)}</p>
 <p class="afil-shop">${esc(it.shop)}／受付状況の確認：${fmtDateJ(it.checked || kimeru.checked)}${esc(it.checkedNote || "")}</p>
 <p>${esc(it.note)}</p>
 <p><a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
 </div>
 </article>` : `
-<article class="afil-card">
-${it.plainUrl ? `<p class="afil-plain"><a class="btn" href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a><br><span>${esc(it.plainCaption)}</span></p>` : ""}
-<a href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
+<article class="afil-card"${it.anchorId ? ` id="${it.anchorId}" style="flex-wrap:wrap;scroll-margin-top:88px"` : ""}>
+${it.plainUrl ? `<h3 style="flex:0 0 100%">${esc(it.name)}</h3>
+<p class="afil-plain" style="flex:0 0 100%"><a class="btn" href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a><br><span>${esc(it.plainCaption)}</span></p>
+` : ""}<a href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
 <p class="afil-ad">${esc(it.adCaption)}</p>` : ""}
 <div class="afil-body">
 <h3>${esc(it.name)}</h3>
