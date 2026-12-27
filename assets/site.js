@@ -133,7 +133,9 @@ KIDULTIA v2 — 共通インタラクション
   var cgBtn = document.getElementById("cgBtn"), cgRes = document.getElementById("cgResults");
   if (PRODUCTS && cgBtn && cgRes) {
     var BUDGETS = { b1: [0, 2000], b2: [2001, 3500], b3: [3501, 5000], b4: [5001, Infinity] };
-    cgBtn.addEventListener("click", function () {
+    var BAND_ORDER = ["b1", "b2", "b3", "b4"];
+    var BAND_LABEL = { b1: "〜2,000円", b2: "2,001〜3,500円", b3: "3,501〜5,000円", b4: "5,001円〜" };
+    function runCg() {
       var b = document.getElementById("cgBudget").value,
           ch = document.getElementById("cgChar").value,
           sc = document.getElementById("cgScene").value,
@@ -150,9 +152,36 @@ KIDULTIA v2 — 共通インタラクション
         if (ta && p.taste === ta) s += 2;
         return { p: p, s: s };
       }).sort(function (x, y) { return y.s - x.s; }).slice(0, 5);
-      cgRes.innerHTML = scored.length
-        ? '<p class="search-count">おすすめ ' + scored.length + "件</p>" + scored.map(function (x) { return prodRow(x.p); }).join("")
-        : '<p class="cal-empty">条件に合う商品が見つかりませんでした。条件をゆるめてお試しください。</p>';
+      if (scored.length) {
+        cgRes.innerHTML = '<p class="search-count">おすすめ ' + scored.length + "件</p>" + scored.map(function (x) { return prodRow(x.p); }).join("");
+        return;
+      }
+      var html = '<p class="cal-empty">条件に合う商品が見つかりませんでした。条件をゆるめてお試しください。</p>';
+      if (b && ch) {
+        var alts = [];
+        for (var i = BAND_ORDER.indexOf(b) - 1; i >= 0; i--) {
+          var lb = BAND_ORDER[i], lr = BUDGETS[lb];
+          var n = PRODUCTS.filter(function (p) { return p.character === ch && p.price >= lr[0] && p.price <= lr[1]; }).length;
+          if (n > 0) alts.push({ band: lb, n: n });
+        }
+        if (alts.length) {
+          html += '<p class="cal-empty">同じキャラクターの商品は、低い価格帯にあります。予算を切り替えると、その価格帯のおすすめを表示します。</p><p class="cg-alts">' + alts.map(function (a) {
+            return '<button type="button" class="btn ghost cg-alt-btn" data-band="' + a.band + '">' + BAND_LABEL[a.band] + "に変更（該当" + a.n + "件）</button>";
+          }).join(" ") + "</p>";
+        }
+      }
+      cgRes.innerHTML = html;
+      cgRes.querySelectorAll(".cg-alt-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById("cgBudget").value = btn.getAttribute("data-band");
+          runCg();
+        });
+      });
+    }
+    cgBtn.addEventListener("click", runCg);
+    ["cgBudget", "cgChar", "cgScene", "cgTaste"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("change", function () { cgRes.innerHTML = ""; });
     });
   }
 
