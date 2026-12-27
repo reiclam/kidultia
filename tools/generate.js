@@ -1637,7 +1637,7 @@ ${crumbs(crumbsArr)}
 ${topTotalBox}
 ${buyGuideBox(p)}
 <table class="spec-table">
-<tr><th>発売日</th><td>${p.dateText ? p.dateText + "発売予定（日にちは公式未公表）" : p.date ? fmtDateJ(p.date) + (p.released ? "（発売中）" : "（予定）") : p.released ? "発売中（個別の発売日は公式未公表）" : "予約・受注受付中（個別の発売日は公式未公表）"}</td></tr>
+<tr><th>発売日</th><td>${p.monthOnly && p.dateText ? p.dateText : p.dateText ? p.dateText + "発売予定（日にちは公式未公表）" : p.date ? fmtDateJ(p.date) + (p.released ? "（発売中）" : "（予定）") : p.released ? "発売中（個別の発売日は公式未公表）" : "予約・受注受付中（個別の発売日は公式未公表）"}</td></tr>
 <tr><th>価格</th><td><span class="price">${priceLabel(p)}</span>（税込）</td></tr>
 <tr><th>購入制限</th><td>${esc(p.purchaseLimit || "公式発表に購入制限の明記なし")}</td></tr>
 <tr><th>メーカー</th><td><a href="/maker/${slug}/" style="color:var(--pink-deep)">${esc(p.maker)}</a></td></tr>
@@ -3249,7 +3249,8 @@ function kimeruPage() {
 </article>` : `
 <article class="afil-card"${it.anchorId ? ` id="${it.anchorId}" style="flex-wrap:wrap;scroll-margin-top:${it.scrollMargin || 88}px"` : ""}>
 ${it.plainUrl ? `<h3 style="flex:0 0 100%">${esc(it.name)}</h3>
-<p class="afil-plain" style="flex:0 0 100%"><a class="btn"${it.plainId ? ` id="${it.plainId}"` : ""} href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a><br><span>${esc(it.plainCaption)}</span></p>
+${it.leadNote ? `<p style="flex:0 0 100%">${esc(it.leadNote)}</p>
+` : ""}<p class="afil-plain" style="flex:0 0 100%"><a class="btn"${it.plainId ? ` id="${it.plainId}"` : ""} href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a><br><span>${esc(it.plainCaption)}</span></p>
 ` : ""}<a${it.buyId ? ` id="${it.buyId}-img"` : ""} href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
 <p class="afil-ad">${esc(it.adCaption)}</p>` : ""}
 <div class="afil-body">
