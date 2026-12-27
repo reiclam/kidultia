@@ -3232,6 +3232,16 @@ function kimeruPage() {
       "@type": "ListItem", "position": i + 1,
       "item": it.noPurchase
         ? { "@type": "Product", "name": it.name, "image": it.img, "url": it.siteUrl }
+        : it.ldOffers
+        ? { "@type": "Product", "name": it.name, "image": it.img, "url": BASE + it.siteUrl,
+        "offers": it.ldOffers.map(o => ({ "@type": "Offer", "price": it.price, "priceCurrency": "JPY",
+          "url": o.href === "plain" ? it.plainUrl : aflUrl(it.itemUrl),
+          "seller": { "@type": "Organization", "name": o.seller },
+          "itemCondition": "https://schema.org/NewCondition",
+          ...(o.availability ? { "availability": o.availability } : {}),
+          "shippingDetails": { "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": o.shippingRate, "currency": "JPY" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "JP" } } })) }
         : { "@type": "Product", "name": it.name, "image": it.img, "url": it.itemUrl,
         "offers": { "@type": "Offer", "price": it.price, "priceCurrency": "JPY", "url": aflUrl(it.itemUrl), ...(it.availability ? { "availability": it.availability } : {}) } }
     }))
