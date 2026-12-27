@@ -37,9 +37,14 @@ KIDULTIA v2 — 共通インタラクション
   }
   function aliasNoteFor(p, words) {
     if (!p.aliasNotes) return "";
+    var matched = [], seen = {};
     for (var i = 0; i < words.length; i++) {
-      for (var k in p.aliasNotes) { if (k.toLowerCase() === words[i]) return p.aliasNotes[k]; }
+      for (var k in p.aliasNotes) {
+        if (k.toLowerCase() === words[i] && !seen[k]) { seen[k] = 1; matched.push(k); }
+      }
     }
+    if (matched.length >= 2) return "柄別の在庫・送料は詳細へ";
+    if (matched.length === 1) return p.aliasNotes[matched[0]];
     return "";
   }
 
