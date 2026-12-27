@@ -1972,6 +1972,7 @@ ${pageHeadH1("GOODS DATABASE", "商品データベース ─ 実在商品" + pro
 <p class="search-count"><span id="goodsCount">${products.length}件</span> ─ メーカー別：
 ${site.makers.map(m => `<a href="/maker/${m.slug}/" style="color:var(--pink-deep)">${esc(m.name)}</a>`).join(" ／ ")}</p>
 </div>
+<div id="variantBox" hidden style="margin-top:26px"></div>
 <div class="grid" id="goodsGrid" style="margin-top:26px">${sorted.map(productCard).join("")}</div>
 </section>
 </div>
@@ -3469,6 +3470,7 @@ function main() {
     id: p.id, name: p.name, maker: p.maker, character: p.character, date: p.date, dateText: p.dateText || "",
     price: p.price, priceNote: p.priceNote, cat: p.cat, thumb: p.thumb, photo: p.photo || "", photoCredit: p.photoCredit || "", photoCreditUrl: p.photoCreditUrl || "",
     released: p.released, point: p.point, aliases: p.aliases || [], aliasNotes: p.aliasNotes || null,
+    variants: (p.variantFold && p.variantFold.items) || [], variantNote: (p.variantFold && p.variantFold.note) || "",
     scenes: (site.productExtra[p.id] || {}).scenes || [],
     taste: (site.productExtra[p.id] || {}).taste || ""
   }));

@@ -105,6 +105,41 @@ KIDULTIA v2 — 共通インタラクション
 
   var PRODUCTS = (typeof KD_PRODUCTS !== "undefined") ? KD_PRODUCTS : null;
 
+  /* ---------- 別柄の公式販売先（登録商品0件のときだけ） ----------
+     登録商品に無い柄名が指定された場合に、公式販売先を登録商品と区別して出す。
+     許容する語は、完全一致の柄名（1点だけ）と、シリーズ名・メーカー名のみ。
+     それ以外の語（在庫あり等の未確認条件を含む）があれば出さない。 */
+  var VARIANTS = [];
+  if (PRODUCTS) PRODUCTS.forEach(function (p) {
+    (p.variants || []).forEach(function (v) { VARIANTS.push({ name: v.name, text: v.text, url: v.url, note: p.variantNote || "" }); });
+  });
+  function normWords(v) {
+    return (v || "").normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function variantFor(words) {
+    if (!words.length || !VARIANTS.length) return null;
+    var hit = null;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], found = null;
+      for (var j = 0; j < VARIANTS.length; j++) {
+        if (VARIANTS[j].name.normalize("NFKC").toLowerCase() === w) { found = VARIANTS[j]; break; }
+      }
+      if (found) {
+        if (hit && hit.url !== found.url) return null;
+        hit = found;
+      } else if (w !== "ボンボンドロップシール" && w !== "クーリア") {
+        return null;
+      }
+    }
+    return hit;
+  }
+  function variantHtml(v) {
+    return '<div class="cal-empty">' +
+      '<p style="font-weight:var(--weight-heavy);margin:0 0 8px">別柄の公式販売先（登録商品ではありません）</p>' +
+      '<p style="font-size:17px;margin:0 0 8px"><a href="' + v.url + '">' + esc(v.name) + "（クーリア公式ストア）</a></p>" +
+      '<p style="font-size:13.5px;line-height:1.65;margin:0">ボンボンドロップシール ころじいちゃんとは別の柄の商品です。' + esc(v.text) + "。" + esc(v.note) + "</p></div>";
+  }
+
   /* ---------- 商品キーワード検索（トップ） ---------- */
   var sIn = document.getElementById("searchInput"),
       sBtn = document.getElementById("searchBtn"),
@@ -118,9 +153,12 @@ KIDULTIA v2 — 共通インタラクション
         var hay = (p.name + " " + p.maker + " " + p.character + " " + p.cat).toLowerCase();
         return kw.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0 || (p.aliases || []).some(function (a) { return a.toLowerCase() === w; }); });
       });
-      if (sCount) sCount.textContent = "商品データベース " + list.length + "件" + (kw ? "（「" + kw + "」で検索）" : "（全件）");
+      var vHit = list.length === 0 ? variantFor(normWords(sIn.value)) : null;
+      if (sCount) sCount.textContent = vHit
+        ? "登録商品 0件／別柄の公式販売先 1件（「" + kw + "」で検索）"
+        : "商品データベース " + list.length + "件" + (kw ? "（「" + kw + "」で検索）" : "（全件）");
       var words = kw.toLowerCase().split(/\s+/).filter(Boolean);
-      sRes.innerHTML = list.length ? list.map(function (p) { return prodRow(p, aliasNoteFor(p, words)); }).join("") : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>';
+      sRes.innerHTML = list.length ? list.map(function (p) { return prodRow(p, aliasNoteFor(p, words)); }).join("") : (vHit ? variantHtml(vHit) : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>');
     }
     if (sBtn) sBtn.addEventListener("click", runSearch);
     sIn.addEventListener("input", runSearch);
@@ -130,7 +168,8 @@ KIDULTIA v2 — 共通インタラクション
   /* ---------- 商品一覧フィルタ ---------- */
   var gIn = document.getElementById("goodsFilter"),
       gGrid = document.getElementById("goodsGrid"),
-      gCount = document.getElementById("goodsCount");
+      gCount = document.getElementById("goodsCount"),
+      gVariant = document.getElementById("variantBox");
   var byId = {};
   if (PRODUCTS) PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   if (gIn && gGrid) {
@@ -150,7 +189,12 @@ KIDULTIA v2 — 共通インタラクション
         }
         if (hit) n++;
       });
-      if (gCount) gCount.textContent = n + "件";
+      var gv = n === 0 ? variantFor(normWords(gIn.value)) : null;
+      if (gVariant) {
+        gVariant.innerHTML = gv ? variantHtml(gv) : "";
+        gVariant.hidden = !gv;
+      }
+      if (gCount) gCount.textContent = gv ? "登録商品 0件／別柄の公式販売先 1件" : n + "件";
     });
   }
 
