@@ -11,15 +11,18 @@
   "store": "玩具・雑貨店、キャラクターショップ等",
   "source": "株式会社リーメント 公式商品ページ",
   "sourceUrl": "https://www.re-ment.co.jp/product/r70174",
-  "checked": "2026-11-26",
+  "checked": "2026-12-27",
   "pr": "編集部選定（PRではありません）",
   "point": "ポチャッコのミニチュアコレクション。1,000円台で始められるコレクションとして、デスクや棚の小さなスペースにも飾りやすいシリーズです。",
   "note": "価格はブラインドボックス1個あたりの税込価格です。",
   "priceNote": "",
-  "released": false,
+  "released": true,
   "photo": "assets/photos/bf-p1.jpg",
   "photoCredit": "画像提供：株式会社リーメント",
-  "photoCreditUrl": "https://www.re-ment.co.jp/product/r70174"
+  "photoCreditUrl": "https://www.re-ment.co.jp/product/r70174",
+  "noOffer": true,
+  "compareUrl": "/kimeru/#box-1",
+  "compareLabel": "全8種BOXの総額と発送目安を見る（広告）"
  },
  {
   "id": "p2",
