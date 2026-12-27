@@ -3229,7 +3229,7 @@ function kimeruPage() {
 <article class="afil-card">
 <img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" />
 <div class="afil-body">
-${it.plainUrl ? "" : `<h3>${esc(it.name)}</h3>`}
+<h3>${esc(it.name)}</h3>
 <p class="afil-price">${esc(it.priceNote)}</p>
 <p class="afil-shop">${esc(it.shop)}／受付状況の確認：${fmtDateJ(it.checked || kimeru.checked)}${esc(it.checkedNote || "")}</p>
 <p>${esc(it.note)}</p>
@@ -3242,7 +3242,7 @@ ${it.plainUrl ? `<h3 style="flex:0 0 100%">${esc(it.name)}</h3>
 ` : ""}<a href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
 <p class="afil-ad">${esc(it.adCaption)}</p>` : ""}
 <div class="afil-body">
-<h3>${esc(it.name)}</h3>
+${it.plainUrl ? "" : `<h3>${esc(it.name)}</h3>`}
 <p class="afil-price">${yen(it.price)}<span>（${esc(it.priceNote)}）</span></p>
 <p class="afil-shop">${esc(it.shop)}／価格確認：${fmtDateJ(it.checked || kimeru.checked)}${esc(it.checkedNote || "")}</p>
 <p>${esc(it.note)}</p>
