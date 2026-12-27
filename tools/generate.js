@@ -1549,11 +1549,11 @@ function productPage(p) {
       "image": p.photo ? BASE + "/" + p.photo : BASE + "/assets/hero-photo.jpg",
       "brand": { "@type": "Brand", "name": p.maker },
       ...(p.date && !p.dateText ? { "releaseDate": p.date } : {}),
-      "offers": {
+      ...(p.noOffer ? {} : { "offers": {
         "@type": "Offer", "price": p.price, "priceCurrency": "JPY",
         "url": shopUrl(p),
         "availability": p.released ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
-      }
+      } })
     },
     crumbLd(crumbsArr)
   ]);
@@ -3197,11 +3197,23 @@ function kimeruPage() {
     "numberOfItems": kimeru.items.length,
     "itemListElement": kimeru.items.map((it, i) => ({
       "@type": "ListItem", "position": i + 1,
-      "item": { "@type": "Product", "name": it.name, "image": it.img, "url": it.itemUrl,
+      "item": it.noPurchase
+        ? { "@type": "Product", "name": it.name, "image": it.img, "url": it.siteUrl }
+        : { "@type": "Product", "name": it.name, "image": it.img, "url": it.itemUrl,
         "offers": { "@type": "Offer", "price": it.price, "priceCurrency": "JPY", "url": aflUrl(it.itemUrl) } }
     }))
   }, crumbLd(crumbsArr)]);
-  const cards = kimeru.items.map(it => `
+  const cards = kimeru.items.map(it => it.noPurchase ? `
+<article class="afil-card">
+<img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" />
+<div class="afil-body">
+<h3>${esc(it.name)}</h3>
+<p class="afil-price">${esc(it.priceNote)}</p>
+<p class="afil-shop">${esc(it.shop)}／受付状況の確認：${fmtDateJ(it.checked || kimeru.checked)}${esc(it.checkedNote || "")}</p>
+<p>${esc(it.note)}</p>
+<p><a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
+</div>
+</article>` : `
 <article class="afil-card">
 <a href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>
 <div class="afil-body">
