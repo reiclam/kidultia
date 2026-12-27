@@ -1553,6 +1553,11 @@ function resaleRecordBlock() {
 }
 
 /* ---------- 商品個別ページ ---------- */
+function variantFoldHtml(p) {
+  const v = p.variantFold;
+  const rows = v.items.map(it => `<div><dt>${esc(it.name)}</dt><dd>${esc(it.text)} <a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:var(--pink-deep)">クーリア公式ストアで見る</a></dd></div>`).join("");
+  return `<details style="margin:26px 0 0"><summary style="cursor:pointer;font-weight:700">${esc(v.title)}</summary><div class="art-info" style="margin:12px 0 0">${rows}</div><p style="margin-top:10px">${esc(v.note)}</p></details>`;
+}
 function productPage(p) {
   const slug = makerSlug(p.maker);
   const crumbsArr = [
@@ -1661,6 +1666,7 @@ ${!p.photo && p.recheckUrl ? `<div class="art-info" style="margin-left:0;margin-
 ${afterInfoBox(p)}
 ${helpfulVote("product", p.id)}
 ${helpedCheck("product", p.id)}
+${p.variantFold ? variantFoldHtml(p) : ""}
 ${related.length ? `<h2 class="rel-head">関連する商品</h2><div class="grid">${related.map(productCard).join("")}</div>` : ""}
 <p style="margin-top:34px"><a href="/goods/" style="color:var(--pink-deep)">← 商品一覧へ戻る</a>　<a href="/calendar/" style="color:var(--pink-deep)">お買い物カレンダーを見る</a></p>
 </div>
