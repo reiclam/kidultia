@@ -3200,7 +3200,7 @@ function kimeruPage() {
       "item": it.noPurchase
         ? { "@type": "Product", "name": it.name, "image": it.img, "url": it.siteUrl }
         : { "@type": "Product", "name": it.name, "image": it.img, "url": it.itemUrl,
-        "offers": { "@type": "Offer", "price": it.price, "priceCurrency": "JPY", "url": aflUrl(it.itemUrl) } }
+        "offers": { "@type": "Offer", "price": it.price, "priceCurrency": "JPY", "url": aflUrl(it.itemUrl), ...(it.availability ? { "availability": it.availability } : {}) } }
     }))
   }, crumbLd(crumbsArr)]);
   const cards = kimeru.items.map(it => it.noPurchase ? `
