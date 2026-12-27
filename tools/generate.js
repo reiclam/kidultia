@@ -2958,7 +2958,7 @@ ${secHead("どこからでも、入っていい。", "ENTRANCE ─ 入口は、�
 <a class="guide-card" href="/kurashi/"><span class="g-en latin">LIFE</span><h3>かわいいと暮らす、大人の毎日</h3><p>デスクに置く、部屋に飾る、誰かに贈る。買う前に「暮らしに入るか」を考え、買ったあとを長く心地よく続ける読みもの。</p></a>
 <a class="guide-card" href="/sos/"><span class="g-en latin">SOS</span><h3>買えなかった直後に</h3><p>完売・落選の直後は判断が鈍ります。まず落ち着くための順番を置いてあります。</p></a>
 <a class="guide-card" href="/sheet/"><span class="g-en latin">SHEET</span><h3>今月の推し活シート</h3><p>本命と上限と「買わないと決めたもの」を1枚に。印刷して使えます。</p></a>
-<a class="guide-card" href="/kimeru/"><span class="g-en latin">FINAL</span><h3>候補が決まったら</h3><p>決まった人だけの最終段階。楽天市場で実物と価格を確認する場所（PR）。</p></a>
+<a class="guide-card" href="/kimeru/#book-194"><span class="g-en latin">FINAL</span><h3>シルバニアファミリー キャラクター百科</h3><p>新品1冊の送料込み総額と在庫を2店で比べる（広告を含む）</p></a>
 </div>
 </section>
 </div>
