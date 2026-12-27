@@ -14,7 +14,9 @@
    "checked": "2026-12-27",
    "availability": "https://schema.org/InStock",
    "anchorId": "box-1",
-   "scrollMargin": 190
+   "scrollMargin": 190,
+   "buyId": "buy-box",
+   "adButtonLabel": "HRCOで全8種BOXを見る（広告）"
   },
   {
    "img": "https://tshop.r10s.jp/hmvjapan/cabinet/a74/06000/17404318.jpg",
@@ -31,7 +33,9 @@
    "plainCaption": "通常リンク（広告ではありません）",
    "adCaption": "広告：HMV（楽天市場）／総額4,345円（本体3,850円＋送料495円）",
    "adButtonLabel": "楽天市場で実物を見る【広告・HMV】",
-   "anchorId": "book-194"
+   "anchorId": "book-194",
+   "buyId": "buy-hmv",
+   "plainId": "buy-books-btn"
   },
   {
    "img": "https://tshop.r10s.jp/chummys/cabinet/12560976/s__10264600.jpg",
@@ -56,7 +60,9 @@
    "siteUrl": "/goods/p199/",
    "checked": "2026-12-27",
    "anchorId": "set-199",
-   "scrollMargin": 190
+   "scrollMargin": 190,
+   "buyId": "buy-set",
+   "adButtonLabel": "GEEXで全7種の予約を見る（広告）"
   }
  ]
 }
