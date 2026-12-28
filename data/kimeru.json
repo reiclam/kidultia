@@ -29,14 +29,14 @@
    "siteUrl": "/goods/p194/",
    "checked": "2026-12-28",
    "plainUrl": "https://books.rakuten.co.jp/rb/18887614/",
-   "plainLabel": "楽天ブックスで見る（送料込3,850円）",
+   "plainLabel": "楽天ブックスで見る（送料込3,850円・通常リンク）",
    "plainCaption": "通常リンク（広告ではありません）",
    "adCaption": "広告：HMV（楽天市場）／総額4,345円（本体3,850円＋送料495円）",
-   "adButtonLabel": "楽天市場で実物を見る【広告・HMV】",
+   "adButtonLabel": "HMVで見る（総額4,345円・広告）",
    "anchorId": "book-194",
    "buyId": "buy-hmv",
    "plainId": "buy-books-btn",
-   "leadNote": "在庫と総額（2026年12月28日06:18確認）：楽天ブックス（通常リンク）は在庫あり・送料込み3,850円。HMV（広告）は在庫あり・総額4,345円（送料495円込み）で、発送は1〜2日以内の予定です。楽天ブックスの発送・到着はお届け先で変わるため、注文確定前に販売店のページでお届け予定日を確認してください。どちらの店も到着日は不明です。",
+   "leadNote": "在庫（2026年12月28日09:20確認）：楽天ブックス・HMVとも在庫あり。発送はHMVが1〜2日以内の予定で、楽天ブックスはお届け先で変わります。どちらの店も到着日は不明で、楽天ブックスのお届け予定日は注文確定前に販売店のページで確認してください。",
    "ldOffers": [
     {
      "seller": "楽天ブックス",
@@ -50,7 +50,8 @@
      "shippingRate": 495,
      "availability": "https://schema.org/InStock"
     }
-   ]
+   ],
+   "stackButtons": true
   },
   {
    "img": "https://tshop.r10s.jp/chummys/cabinet/12560976/s__10264600.jpg",
