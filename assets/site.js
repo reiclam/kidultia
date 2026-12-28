@@ -189,6 +189,21 @@ KIDULTIA v2 — 共通インタラクション
     if (/^[0-9\-\s]+$/.test(q) && q.replace(/[^0-9]/g, "").length >= 10) return false;
     return null;
   }
+  function exactNameHit(base) {
+    var bn = (base || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+    if (!bn) return null;
+    var found = null, ambig = false;
+    PRODUCTS.forEach(function (p) {
+      if (((p.name || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "")) === bn) { if (found) ambig = true; else found = p; }
+    });
+    return ambig ? null : found;
+  }
+  function nameNoteFor(p) {
+    var n = janNoteFor(p);
+    if (n) return n;
+    if (p.nameNoteAlias && p.aliasNotes && p.aliasNotes[p.nameNoteAlias]) return p.aliasNotes[p.nameNoteAlias];
+    return "";
+  }
   function janNoteFor(p) {
     var parts = [];
     if (p.janNote) parts.push(p.janNote);
@@ -251,7 +266,8 @@ KIDULTIA v2 — 共通インタラクション
         ? "登録商品 0件／別柄の公式販売先 1件（「" + kw + "」で検索）"
         : "商品データベース " + list.length + "件" + (kw ? "（「" + kw + "」で検索）" : "（全件）");
       var words = kw.toLowerCase().split(/\s+/).filter(Boolean);
-      sRes.innerHTML = list.length ? list.map(function (p) { return prodRow(p, (jp && jp.p === p) ? janNoteFor(p) : ip ? isbnNoteFor(p, words) : aliasNoteFor(p, words)); }).join("") : (vHit ? variantHtml(vHit) : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>');
+      var np = exactNameHit(base);
+      sRes.innerHTML = list.length ? list.map(function (p) { var nn = (np === p) ? nameNoteFor(p) : ""; return prodRow(p, nn || ((jp && jp.p === p) ? janNoteFor(p) : ip ? isbnNoteFor(p, words) : aliasNoteFor(p, words))); }).join("") : (vHit ? variantHtml(vHit) : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>');
     }
     if (sBtn) sBtn.addEventListener("click", runSearch);
     sIn.addEventListener("input", runSearch);
@@ -284,6 +300,8 @@ KIDULTIA v2 — 共通インタラクション
           var note = (hit && m && byId[m[1]]) ? aliasNoteFor(byId[m[1]], words) : "";
           if (!note && ip && m && byId[m[1]] === ip) note = isbnNoteFor(ip, words);
           if (!note && jp && jp.p && m && byId[m[1]] === jp.p) note = janNoteFor(jp.p);
+          var npg = exactNameHit(gBase);
+          if (npg && m && byId[m[1]] === npg) { var nng = nameNoteFor(npg); if (nng) note = nng; }
           noteEl.textContent = note;
           noteEl.hidden = !note;
         }
