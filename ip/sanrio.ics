@@ -122,4 +122,11 @@ SUMMARY:「しろたん」×「サンリオキャラクターズ」ハッピー�
 DESCRIPTION:ドン・キホーテ／2027年1月1日（金・祝）正午より発売、なくなり次第終了／出典：https://news.jp/i/1508653890906718240
 URL:https://kidultia.com/retail/donki-shirotan-sanrio-2027/
 END:VEVENT
+BEGIN:VEVENT
+UID:sanrio-kurutto-challenge-2026-s@kidultia.com
+DTSTART;VALUE=DATE:20261228
+SUMMARY:くるっとまわしてさんりおきゃらくたぁずチャレンジ！
+DESCRIPTION:サンリオショップ／2026年12月28日（月）～賞品がなくなり次第終了／出典：https://www.sanrio.co.jp/news/shop/mx-winter-challenge-20261221/
+URL:https://kidultia.com/retail/sanrio-kurutto-challenge-2026/
+END:VEVENT
 END:VCALENDAR
