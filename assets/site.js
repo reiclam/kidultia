@@ -164,6 +164,20 @@ KIDULTIA v2 — 共通インタラクション
       '<p style="font-size:13.5px;line-height:1.65;margin:0">ボンボンドロップシール ころじいちゃんとは別の柄の商品です。' + esc(v.text) + "。" + esc(v.note) + "</p></div>";
   }
 
+  /* ---------- 比較欄の見出しの受け渡し ----------
+     比較欄に載っている見出しは、そのままでは検索に一致しない。
+     見出しの原文（空白の有無を問わない）を、NFKC・小文字化・空白除去のうえで
+     完全一致したときだけ、対応する既存の検索語へ渡す。一般の入力は変えない。 */
+  var HEADLINE_QUERIES = {
+    "リーメントサンリオポチャッコのふんわりレシピbox(全8種)": "ポチャッコのふんわりレシピ 全8種BOX",
+    "シルバニアファミリーキャラクター百科": "シルバニアファミリー キャラクター百科",
+    "nanaめじるしアクセサリー全7種セット": "NANA めじるしアクセサリー 全7種セット"
+  };
+  function headlineQueryFor(raw) {
+    var n = (raw || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+    return HEADLINE_QUERIES[n] || null;
+  }
+
   /* ---------- 商品キーワード検索（トップ） ---------- */
   var sIn = document.getElementById("searchInput"),
       sBtn = document.getElementById("searchBtn"),
@@ -171,7 +185,7 @@ KIDULTIA v2 — 共通インタラクション
       sRes = document.getElementById("searchResults");
   if (PRODUCTS && sIn && sRes) {
     function runSearch() {
-      var kw = sIn.value.trim();
+      var kw = headlineQueryFor(sIn.value) || sIn.value.trim();
       var ip = isbnProductFor(sIn.value);
       var list = ip === false ? [] : ip ? [ip] : PRODUCTS.filter(function (p) {
         if (!kw) return true;
@@ -199,7 +213,7 @@ KIDULTIA v2 — 共通インタラクション
   if (PRODUCTS) PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   if (gIn && gGrid) {
     gIn.addEventListener("input", function () {
-      var words = gIn.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      var words = (headlineQueryFor(gIn.value) || gIn.value.trim()).toLowerCase().split(/\s+/).filter(Boolean), n = 0;
       var ip = isbnProductFor(gIn.value);
       gGrid.querySelectorAll("[data-search]").forEach(function (el) {
         var hay = el.getAttribute("data-search").toLowerCase();
