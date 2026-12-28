@@ -189,7 +189,13 @@ KIDULTIA v2 — 共通インタラクション
     if (/^[0-9\-\s]+$/.test(q) && q.replace(/[^0-9]/g, "").length >= 10) return false;
     return null;
   }
-  function janNoteFor(p) { return p.janNote || ""; }
+  function janNoteFor(p) {
+    var parts = [];
+    if (p.janNote) parts.push(p.janNote);
+    if (p.janNoteAlias && p.aliasNotes && p.aliasNotes[p.janNoteAlias]) parts.push(p.aliasNotes[p.janNoteAlias]);
+    if (p.totalNote) parts.push(p.totalNote);
+    return parts.join(" ");
+  }
 
   function variantHtml(v) {
     return '<div class="cal-empty">' +
