@@ -177,6 +177,17 @@ KIDULTIA v2 — 共通インタラクション
     var n = (raw || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
     return HEADLINE_QUERIES[n] || null;
   }
+  /* 購入条件を確かめる末尾の質問語（送料・在庫）は、残りの語で既存検索へ渡す。
+     質問語だけの入力や、語の途中に含まれる場合は変えない。 */
+  function baseQueryFor(raw) {
+    var t = (raw || "").trim();
+    var parts = t.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      var last = parts[parts.length - 1].normalize("NFKC").toLowerCase();
+      if (last === "送料" || last === "在庫") return parts.slice(0, -1).join(" ");
+    }
+    return t;
+  }
 
   /* ---------- 商品キーワード検索（トップ） ---------- */
   var sIn = document.getElementById("searchInput"),
@@ -185,7 +196,8 @@ KIDULTIA v2 — 共通インタラクション
       sRes = document.getElementById("searchResults");
   if (PRODUCTS && sIn && sRes) {
     function runSearch() {
-      var kw = headlineQueryFor(sIn.value) || sIn.value.trim();
+      var base = baseQueryFor(sIn.value);
+      var kw = headlineQueryFor(base) || base;
       var ip = isbnProductFor(sIn.value);
       var list = ip === false ? [] : ip ? [ip] : PRODUCTS.filter(function (p) {
         if (!kw) return true;
@@ -213,7 +225,8 @@ KIDULTIA v2 — 共通インタラクション
   if (PRODUCTS) PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   if (gIn && gGrid) {
     gIn.addEventListener("input", function () {
-      var words = (headlineQueryFor(gIn.value) || gIn.value.trim()).toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      var gBase = baseQueryFor(gIn.value);
+      var words = (headlineQueryFor(gBase) || gBase).toLowerCase().split(/\s+/).filter(Boolean), n = 0;
       var ip = isbnProductFor(gIn.value);
       gGrid.querySelectorAll("[data-search]").forEach(function (el) {
         var hay = el.getAttribute("data-search").toLowerCase();
