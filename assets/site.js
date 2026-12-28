@@ -14,7 +14,7 @@ KIDULTIA v2 — 共通インタラクション
   function yen(n) { return Number(n).toLocaleString("ja-JP") + "円"; }
   function prodUrl(p) { return "/goods/" + p.id + "/"; }
   function dateLabel(p) {
-    if (p.dateText) return p.dateText + (p.released ? "発売（発売中）" : "発売");
+    if (p.dateText) { if (p.dateText.indexOf("発売") >= 0) return p.dateText + (p.released ? "（発売中）" : ""); return p.dateText + (p.released ? "発売（発売中）" : "発売"); }
     if (!p.date) return "発売中";
     var d = p.date.split("-");
     return d[0] + "." + d[1] + "." + d[2] + (p.released ? "発売（発売中）" : "発売");
@@ -202,7 +202,7 @@ KIDULTIA v2 — 共通インタラクション
     var n = janNoteFor(p);
     if (n) return n;
     if (p.nameNoteAlias && p.aliasNotes && p.aliasNotes[p.nameNoteAlias]) return p.aliasNotes[p.nameNoteAlias];
-    return "";
+    return p.stockNote || "";
   }
   function janNoteFor(p) {
     var parts = [];
