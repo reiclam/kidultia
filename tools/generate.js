@@ -119,6 +119,7 @@ function shopName(p) {
   if (s.indexOf("公式オンラインショップ") >= 0) return "シルバニアファミリー公式オンラインショップ";
   if (s.indexOf("ビー・エヌ公式") >= 0) return "ビー・エヌ公式通販";
   if (s.indexOf("ココアニ") >= 0) return "ココアニ";
+  if (s.indexOf("セブンネット") >= 0 && p.shopUrl) return "セブンネットショッピング";
   return "";
 }
 function shopUrl(p) { return p.shopUrl || p.sourceUrl || ""; }
@@ -3257,8 +3258,17 @@ function kimeruPage() {
 <p><a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
 </div>
 </article>` : `
-<article class="afil-card"${it.anchorId ? ` id="${it.anchorId}" style="flex-wrap:wrap;${it.stackButtons ? "" : `scroll-margin-top:${it.scrollMargin != null ? it.scrollMargin : 88}px`}"` : ""}>
-${it.stackButtons ? `<h3 style="flex:0 0 100%">${esc(it.name)}</h3>
+<article class="afil-card"${it.anchorId ? ` id="${it.anchorId}" style="flex-wrap:wrap;${(it.stackButtons || it.infoFirst) ? "" : `scroll-margin-top:${it.scrollMargin != null ? it.scrollMargin : 88}px`}"` : ""}>
+${it.infoFirst ? `<p class="afil-ad" style="flex:0 0 100%;margin:0 0 6px">${esc(it.adCaption)}</p>
+<h3 style="flex:0 0 100%;margin:0 0 6px">${esc(it.name)}</h3>
+<div class="afil-body" style="flex:0 0 100%">
+<p class="afil-price" style="line-height:1.25">${yen(it.price)}<span>（${esc(it.priceNote)}）</span></p>
+<p class="afil-shop">${esc(it.shop)}／価格確認：${fmtDateJ(it.checked || kimeru.checked)}${esc(it.checkedNote || "")}</p>
+<p>${esc(it.note)}</p>
+<p><a class="btn"${it.buyId ? ` id="${it.buyId}-btn"` : ""} href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener">${esc(it.adButtonLabel || "楽天市場で実物を見る")}</a> <a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
+</div>
+<a${it.buyId ? ` id="${it.buyId}-img"` : ""} href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>
+` : it.stackButtons ? `<h3 style="flex:0 0 100%">${esc(it.name)}</h3>
 ${it.leadNote ? `<p style="flex:0 0 100%;margin:0 0 8px;line-height:1.55">${esc(it.leadNote)}</p>
 ` : ""}<div style="flex:0 0 100%">
 <p style="margin:0 0 6px"><a class="btn" style="padding:12px 10px"${it.plainId ? ` id="${it.plainId}"` : ""} href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a></p>
@@ -3275,9 +3285,9 @@ ${it.leadNote ? `<p style="flex:0 0 100%;margin:0 0 8px;line-height:1.55">${esc(
 ` : it.plainUrl ? `<h3 style="flex:0 0 100%">${esc(it.name)}</h3>
 ${it.leadNote ? `<p style="flex:0 0 100%">${esc(it.leadNote)}</p>
 ` : ""}<p class="afil-plain" style="flex:0 0 100%"><a class="btn"${it.plainId ? ` id="${it.plainId}"` : ""} href="${it.plainUrl}" target="_blank" rel="noopener">${esc(it.plainLabel)}</a><br><span>${esc(it.plainCaption)}</span></p>
-` : ""}${it.stackButtons ? "" : `<a${it.buyId ? ` id="${it.buyId}-img"` : ""} href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
+` : ""}${(it.stackButtons || it.infoFirst) ? "" : `<a${it.buyId ? ` id="${it.buyId}-img"` : ""} href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener"><img src="${it.img}" alt="${esc(it.name)}の商品画像（楽天市場）" loading="eager" /></a>${it.adCaption ? `
 <p class="afil-ad">${esc(it.adCaption)}</p>` : ""}`}
-${it.stackButtons ? "" : `<div class="afil-body">
+${(it.stackButtons || it.infoFirst) ? "" : `<div class="afil-body">
 ${it.plainUrl ? "" : `<h3>${esc(it.name)}</h3>`}
 <p class="afil-price">${yen(it.price)}<span>（${esc(it.priceNote)}）</span></p>
 <p class="afil-shop">${esc(it.shop)}／価格確認：${fmtDateJ(it.checked || kimeru.checked)}${esc(it.checkedNote || "")}</p>
@@ -3285,7 +3295,7 @@ ${it.plainUrl ? "" : `<h3>${esc(it.name)}</h3>`}
 <p><a class="btn"${it.buyId ? ` id="${it.buyId}-btn"` : ""} href="${aflUrl(it.itemUrl)}" target="_blank" rel="sponsored noopener">${esc(it.adButtonLabel || "楽天市場で実物を見る")}</a> <a href="${it.siteUrl}" style="color:var(--pink-deep)">KIDULTIAの商品ページで発売情報を見る</a></p>
 </div>`}
 </article>`).join("");
-  const stackStyle = kimeru.items.filter(i => i.stackButtons && i.anchorId).map(i => `#${i.anchorId}{scroll-margin-top:0}@media (min-width:761px){#${i.anchorId}{scroll-margin-top:85px}}`).join("");
+  const stackStyle = kimeru.items.filter(i => (i.stackButtons || i.infoFirst) && i.anchorId).map(i => `#${i.anchorId}{scroll-margin-top:0}@media (min-width:761px){#${i.anchorId}{scroll-margin-top:85px}}`).join("");
   return head({
     path: "/kimeru/",
     title: "候補が決まったら ─ KIDULTIA",
