@@ -121,7 +121,7 @@ KIDULTIA v2 — 共通インタラクション
      それ以外の語（在庫あり等の未確認条件を含む）があれば出さない。 */
   var VARIANTS = [];
   if (PRODUCTS) PRODUCTS.forEach(function (p) {
-    (p.variants || []).forEach(function (v) { VARIANTS.push({ name: v.name, text: v.text, url: v.url, note: p.variantNote || "" }); });
+    (p.variants || []).forEach(function (v) { VARIANTS.push({ name: v.name, text: v.text, url: v.url, jan: v.jan || "", note: p.variantNote || "" }); });
   });
   function normWords(v) {
     return (v || "").normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean);
@@ -167,6 +167,30 @@ KIDULTIA v2 — 共通インタラクション
     if (/^[0-9\-\s]+$/.test(q) && q.replace(/[^0-9]/g, "").length >= 10) return false;
     return null;
   }
+  /* ---------- JAN貼り付け検索（13桁の完全一致だけ） ----------
+     先頭の「JAN＋空白／コロン」を許容し、末尾の質問語（送料・在庫）は
+     baseQueryFor が外してから渡される。登録は商品の jan と別柄の jan で、
+     シリーズ共通の番号は商品そのものへ、別柄の番号は公式の同柄1点へ。
+     複数の番号・違う数字・他の語が混ざる場合は一致させない。 */
+  function janProductFor(raw) {
+    if (!PRODUCTS) return null;
+    var q = (raw || "").normalize("NFKC").trim().toLowerCase();
+    if (q.indexOf("jan") === 0) {
+      var rest = q.slice(3);
+      if (!/^[\s:]/.test(rest)) return null;
+      q = rest.replace(/^[\s:]+/, "");
+    }
+    if (!q) return null;
+    if (/^\d{13}$/.test(q)) {
+      for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].jan === q) return { p: PRODUCTS[i] }; }
+      for (var j = 0; j < VARIANTS.length; j++) { if (VARIANTS[j].jan === q) return { v: VARIANTS[j] }; }
+      return false;
+    }
+    if (/^[0-9\-\s]+$/.test(q) && q.replace(/[^0-9]/g, "").length >= 10) return false;
+    return null;
+  }
+  function janNoteFor(p) { return p.janNote || ""; }
+
   function variantHtml(v) {
     return '<div class="cal-empty">' +
       '<p style="font-weight:var(--weight-heavy);margin:0 0 8px">別柄の公式販売先（登録商品ではありません）</p>' +
@@ -209,17 +233,19 @@ KIDULTIA v2 — 共通インタラクション
       var base = baseQueryFor(sIn.value);
       var kw = headlineQueryFor(base) || base;
       var ip = isbnProductFor(base);
-      var list = ip === false ? [] : ip ? [ip] : PRODUCTS.filter(function (p) {
+      var jp = janProductFor(base);
+      var codeP = (jp && jp.p) || (ip && ip.id ? ip : null);
+      var list = (jp && jp.v) ? [] : codeP ? [codeP] : (ip === false || jp === false) ? [] : PRODUCTS.filter(function (p) {
         if (!kw) return true;
         var hay = (p.name + " " + p.maker + " " + p.character + " " + p.cat).toLowerCase();
         return kw.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0 || (p.aliases || []).some(function (a) { return a.toLowerCase() === w; }); });
       });
-      var vHit = list.length === 0 ? variantFor(normWords(base)) : null;
+      var vHit = list.length === 0 ? ((jp && jp.v) || variantFor(normWords(base))) : null;
       if (sCount) sCount.textContent = vHit
         ? "登録商品 0件／別柄の公式販売先 1件（「" + kw + "」で検索）"
         : "商品データベース " + list.length + "件" + (kw ? "（「" + kw + "」で検索）" : "（全件）");
       var words = kw.toLowerCase().split(/\s+/).filter(Boolean);
-      sRes.innerHTML = list.length ? list.map(function (p) { return prodRow(p, ip ? isbnNoteFor(p, words) : aliasNoteFor(p, words)); }).join("") : (vHit ? variantHtml(vHit) : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>');
+      sRes.innerHTML = list.length ? list.map(function (p) { return prodRow(p, (jp && jp.p === p) ? janNoteFor(p) : ip ? isbnNoteFor(p, words) : aliasNoteFor(p, words)); }).join("") : (vHit ? variantHtml(vHit) : '<p class="cal-empty">条件に合う商品が見つかりませんでした。</p>');
     }
     if (sBtn) sBtn.addEventListener("click", runSearch);
     sIn.addEventListener("input", runSearch);
@@ -238,23 +264,26 @@ KIDULTIA v2 — 共通インタラクション
       var gBase = baseQueryFor(gIn.value);
       var words = (headlineQueryFor(gBase) || gBase).toLowerCase().split(/\s+/).filter(Boolean), n = 0;
       var ip = isbnProductFor(gBase);
+      var jp = janProductFor(gBase);
+      var codeP = (jp && jp.p) || (ip && ip.id ? ip : null);
       gGrid.querySelectorAll("[data-search]").forEach(function (el) {
         var hay = el.getAttribute("data-search").toLowerCase();
         var aliases = (el.getAttribute("data-aliases") || "").toLowerCase().split(/\s+/).filter(Boolean);
         var mm = (el.getAttribute("href") || "").match(/\/(p\d+)\//);
-        var hit = ip === false ? false : ip ? (mm && byId[mm[1]] === ip) : words.every(function (w) { return hay.indexOf(w) >= 0 || aliases.indexOf(w) >= 0; });
+        var hit = codeP ? (mm && byId[mm[1]] === codeP) : (ip === false || jp === false) ? false : words.every(function (w) { return hay.indexOf(w) >= 0 || aliases.indexOf(w) >= 0; });
         el.style.display = hit ? "" : "none";
         var noteEl = el.querySelector(".card-note");
         if (noteEl) {
           var m = (el.getAttribute("href") || "").match(/\/(p\d+)\//);
           var note = (hit && m && byId[m[1]]) ? aliasNoteFor(byId[m[1]], words) : "";
           if (!note && ip && m && byId[m[1]] === ip) note = isbnNoteFor(ip, words);
+          if (!note && jp && jp.p && m && byId[m[1]] === jp.p) note = janNoteFor(jp.p);
           noteEl.textContent = note;
           noteEl.hidden = !note;
         }
         if (hit) n++;
       });
-      var gv = n === 0 ? variantFor(normWords(gBase)) : null;
+      var gv = n === 0 ? ((jp && jp.v) || variantFor(normWords(gBase))) : null;
       if (gVariant) {
         gVariant.innerHTML = gv ? variantHtml(gv) : "";
         gVariant.hidden = !gv;
