@@ -1,9 +1,61 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p291",
+   "name": "葬送のフリーレン×いらすとや アクリルスタンド（全24種）",
+   "date": null,
+   "dateText": "2026年12月29日発売（先行販売中）",
+   "ip": "葬送のフリーレン",
+   "maker": "株式会社イーディス",
+   "price": 1210,
+   "url": "https://kidultia.com/goods/p291/",
+   "added": "2026-12-30",
+   "source": "株式会社イーディス 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p292",
+   "name": "葬送のフリーレン×いらすとや トレーディングメタリック缶バッジ Aセット（全12種）",
+   "date": null,
+   "dateText": "2026年12月29日発売（先行販売中）",
+   "ip": "葬送のフリーレン",
+   "maker": "株式会社イーディス",
+   "price": 550,
+   "url": "https://kidultia.com/goods/p292/",
+   "added": "2026-12-30",
+   "source": "株式会社イーディス 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "product",
+   "id": "p293",
+   "name": "葬送のフリーレン×いらすとや エコバッグ",
+   "date": null,
+   "dateText": "2026年12月29日発売（先行販売中）",
+   "ip": "葬送のフリーレン",
+   "maker": "株式会社イーディス",
+   "price": 2200,
+   "url": "https://kidultia.com/goods/p293/",
+   "added": "2026-12-30",
+   "source": "株式会社イーディス 公式プレスリリース（PR TIMES）"
+  },
+  {
+   "type": "fair",
+   "id": "animate-gundam-seed-zero-2027",
+   "name": "『機動戦士ガンダムSEED FREEDOM ZERO』劇場公開記念フェアinアニメイト",
+   "date": "2027-01-14",
+   "endDate": "2027-02-14",
+   "ip": "機動戦士ガンダムSEED FREEDOM ZERO",
+   "maker": "",
+   "retailer": "アニメイト",
+   "url": "https://kidultia.com/retail/animate-gundam-seed-zero-2027/",
+   "added": "2026-12-30",
+   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES配信）"
+  },
   {
    "type": "product",
    "id": "p288",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/goods/p254/",
    "added": "2026-12-16",
    "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "fair",
-   "id": "animate-tokyocolorsonic-final-fair-2026",
-   "name": "東京カラーソニック!! THE FINAL SESSIONフェア",
-   "date": "2026-12-19",
-   "endDate": "2027-01-11",
-   "ip": "東京カラーソニック!!",
-   "maker": "",
-   "retailer": "アニメイト",
-   "url": "https://kidultia.com/retail/animate-tokyocolorsonic-final-fair-2026/",
-   "added": "2026-12-16",
-   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p249",
-   "name": "HUNTER×HUNTER 描き下ろし crouch ver. トレーディングアクリルスタンド",
-   "date": "2026-12-05",
-   "dateText": "",
-   "ip": "HUNTER×HUNTER",
-   "maker": "株式会社arma bianca",
-   "price": 880,
-   "url": "https://kidultia.com/goods/p249/",
-   "added": "2026-12-15",
-   "source": "株式会社arma bianca 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p250",
-   "name": "HUNTER×HUNTER 描き下ろし crouch ver. トレーディングアクリルキータグ",
-   "date": "2026-12-05",
-   "dateText": "",
-   "ip": "HUNTER×HUNTER",
-   "maker": "株式会社arma bianca",
-   "price": 660,
-   "url": "https://kidultia.com/goods/p250/",
-   "added": "2026-12-15",
-   "source": "株式会社arma bianca 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p251",
-   "name": "HUNTER×HUNTER 描き下ろし crouch ver. 特大アクリルスタンド",
-   "date": "2026-12-05",
-   "dateText": "",
-   "ip": "HUNTER×HUNTER",
-   "maker": "株式会社arma bianca",
-   "price": 3300,
-   "url": "https://kidultia.com/goods/p251/",
-   "added": "2026-12-15",
-   "source": "株式会社arma bianca 公式プレスリリース（PR TIMES）"
   }
  ]
 }
