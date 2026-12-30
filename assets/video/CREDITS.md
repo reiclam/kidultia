@@ -43,3 +43,7 @@
 - 実写の手：使える素材が無く未収録。
 
 - v030 azurlane-popup-check: 写真＝株式会社A3公式発表画像（PR TIMES配信、画像提供：株式会社A3）assets/photos/bf-p288.jpg を使用。実写の手の素材は本日使用なし。
+
+- v031 frieren-irasutoya-check: 写真＝株式会社イーディス公式発表画像（PR TIMES配信、画像提供：株式会社イーディス）assets/photos/bf-p291.jpg を使用。実写の手の素材は本日使用なし。
+
+- v032 nijisanji-dual-edge-check: 写真＝ANYCOLOR株式会社公式発表画像（公式発表 https://www.anycolor.co.jp/news/bjgmd_dl7-a 、画像提供：ANYCOLOR株式会社）assets/photos/bf-p294.jpg を使用。実写の手の素材は本日使用なし。

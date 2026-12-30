@@ -1,9 +1,61 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p294",
+   "name": "にじさんじ Rou＆Sho - Dual Edge - アクリルスタンド（全4種）",
+   "date": null,
+   "dateText": "2027年1月1日12:00販売開始",
+   "ip": "にじさんじ",
+   "maker": "ANYCOLOR株式会社（にじさんじ）",
+   "price": 1900,
+   "url": "https://kidultia.com/goods/p294/",
+   "added": "2026-12-31",
+   "source": "ANYCOLOR株式会社 公式発表"
+  },
+  {
+   "type": "product",
+   "id": "p295",
+   "name": "にじさんじ Rou＆Sho - Dual Edge - ぬいぐるみマスコット（全2種）",
+   "date": null,
+   "dateText": "2027年1月1日12:00販売開始",
+   "ip": "にじさんじ",
+   "maker": "ANYCOLOR株式会社（にじさんじ）",
+   "price": 2700,
+   "url": "https://kidultia.com/goods/p295/",
+   "added": "2026-12-31",
+   "source": "ANYCOLOR株式会社 公式発表"
+  },
+  {
+   "type": "product",
+   "id": "p296",
+   "name": "にじさんじ Rou＆Sho - Dual Edge - バニティバッグ（全2種）",
+   "date": null,
+   "dateText": "2027年1月1日12:00販売開始",
+   "ip": "にじさんじ",
+   "maker": "ANYCOLOR株式会社（にじさんじ）",
+   "price": 5500,
+   "url": "https://kidultia.com/goods/p296/",
+   "added": "2026-12-31",
+   "source": "ANYCOLOR株式会社 公式発表"
+  },
+  {
+   "type": "fair",
+   "id": "hmv-nijisanji-newyear-2027",
+   "name": "にじさんじ × HMV NEW YEAR 2027 FAIR ＆ POP UP SHOP feat. Rou＆Sho ほか",
+   "date": "2027-01-02",
+   "endDate": "2027-01-17",
+   "ip": "にじさんじ",
+   "maker": "",
+   "retailer": "HMV",
+   "url": "https://kidultia.com/retail/hmv-nijisanji-newyear-2027/",
+   "added": "2026-12-31",
+   "source": ""
+  },
   {
    "type": "product",
    "id": "p291",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/goods/p257/",
    "added": "2026-12-17",
    "source": "株式会社ClaN Entertainment 公式プレスリリース（PR TIMES配信）"
-  },
-  {
-   "type": "fair",
-   "id": "vv-marutoku-2026",
-   "name": "丸得基地×ヴィレッジヴァンガード 限定コラボグッズ受注販売",
-   "date": "2026-12-16",
-   "endDate": "2027-01-03",
-   "ip": "丸得基地（ZENO）",
-   "maker": "",
-   "retailer": "ヴィレッジヴァンガード",
-   "url": "https://kidultia.com/retail/vv-marutoku-2026/",
-   "added": "2026-12-17",
-   "source": "株式会社ヴィレッジヴァンガードコーポレーション 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p252",
-   "name": "「東京カラーソニック!! Begin on」ミニチュアCDキーホルダー",
-   "date": "2026-12-19",
-   "dateText": "",
-   "ip": "東京カラーソニック!!",
-   "maker": "株式会社アニメイト",
-   "price": 1760,
-   "url": "https://kidultia.com/goods/p252/",
-   "added": "2026-12-16",
-   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p253",
-   "name": "「東京カラーソニック!! THE FINAL SESSION」トレーディング銀テープ風キーホルダー",
-   "date": "2026-12-19",
-   "dateText": "",
-   "ip": "東京カラーソニック!!",
-   "maker": "株式会社アニメイト",
-   "price": 990,
-   "url": "https://kidultia.com/goods/p253/",
-   "added": "2026-12-16",
-   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p254",
-   "name": "「東京カラーソニック!! THE FINAL SESSION」アクリルスタンド",
-   "date": "2026-12-26",
-   "dateText": "",
-   "ip": "東京カラーソニック!!",
-   "maker": "株式会社アニメイト",
-   "price": 1540,
-   "url": "https://kidultia.com/goods/p254/",
-   "added": "2026-12-16",
-   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
   }
  ]
 }

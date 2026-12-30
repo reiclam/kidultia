@@ -1417,6 +1417,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kidultia.com/goods/p294/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/goods/p295/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/goods/p296/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kidultia.com/news/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -1725,6 +1743,12 @@
   <url>
     <loc>https://kidultia.com/retail/animate-gundam-seed-zero-2027/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/retail/hmv-nijisanji-newyear-2027/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2227,6 +2251,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kidultia.com/news/g48/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kidultia.com/video/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -2415,6 +2445,12 @@
   <url>
     <loc>https://kidultia.com/video/frieren-irasutoya-check/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidultia.com/video/nijisanji-dual-edge-check/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
