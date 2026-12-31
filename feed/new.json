@@ -1,9 +1,61 @@
 {
  "site": "KIDULTIA",
  "feed": "https://kidultia.com/feed/new.json",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "note": "新しく追加・確認された商品とフェアの一覧（追加日の新しい順・最大60件）。価格と日付はメーカー・小売店の公式発表で確認したものだけを掲載しています。",
  "items": [
+  {
+   "type": "product",
+   "id": "p297",
+   "name": "サンリオ シークレットふぉーちゅんず シークレットマスコットホルダー A（全6種）",
+   "date": null,
+   "dateText": "2027年1月1日10:00販売開始（サンリオオンラインショップ）／各店初売りより発売",
+   "ip": "サンリオキャラクターズ（シークレットふぉーちゅんず A・全6種）",
+   "maker": "株式会社サンリオ",
+   "price": 1397,
+   "url": "https://kidultia.com/goods/p297/",
+   "added": "2027-01-01",
+   "source": "株式会社サンリオ 公式サイト"
+  },
+  {
+   "type": "product",
+   "id": "p298",
+   "name": "サンリオ シークレットふぉーちゅんず シークレットマスコットホルダー B（全6種）",
+   "date": null,
+   "dateText": "2027年1月1日10:00販売開始（サンリオオンラインショップ）／各店初売りより発売",
+   "ip": "サンリオキャラクターズ（シークレットふぉーちゅんず B・全6種）",
+   "maker": "株式会社サンリオ",
+   "price": 1397,
+   "url": "https://kidultia.com/goods/p298/",
+   "added": "2027-01-01",
+   "source": "株式会社サンリオ 公式サイト"
+  },
+  {
+   "type": "product",
+   "id": "p299",
+   "name": "サンリオ シークレットふぉーちゅんず シークレットマスコットホルダー C（全6種）",
+   "date": null,
+   "dateText": "2027年1月1日10:00販売開始（サンリオオンラインショップ）／各店初売りより発売",
+   "ip": "サンリオキャラクターズ（シークレットふぉーちゅんず C・全6種）",
+   "maker": "株式会社サンリオ",
+   "price": 1397,
+   "url": "https://kidultia.com/goods/p299/",
+   "added": "2027-01-01",
+   "source": "株式会社サンリオ 公式サイト"
+  },
+  {
+   "type": "fair",
+   "id": "animate-dragonball-beerus-2027",
+   "name": "アニメ『ドラゴンボール超 ビルス』放送記念フェア",
+   "date": "2027-01-30",
+   "endDate": "2027-02-21",
+   "ip": "ドラゴンボール超 ビルス",
+   "maker": "",
+   "retailer": "アニメイト",
+   "url": "https://kidultia.com/retail/animate-dragonball-beerus-2027/",
+   "added": "2027-01-01",
+   "source": ""
+  },
   {
    "type": "product",
    "id": "p294",
@@ -731,58 +783,6 @@
    "url": "https://kidultia.com/goods/p260/",
    "added": "2026-12-18",
    "source": "株式会社イーディス 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "fair",
-   "id": "animate-shotaoni-fair-2026",
-   "name": "『俺と悠兄！』アニメ放送&『ショタおに』8巻発売記念フェア",
-   "date": "2026-12-22",
-   "endDate": "2027-01-31",
-   "ip": "ショタおに／俺と悠兄！",
-   "maker": "",
-   "retailer": "アニメイト",
-   "url": "https://kidultia.com/retail/animate-shotaoni-fair-2026/",
-   "added": "2026-12-18",
-   "source": "株式会社アニメイト 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p255",
-   "name": "丸得基地×ヴィレッジヴァンガード アクリルフィギュア",
-   "date": null,
-   "dateText": "2026年12月16日17:00〜2027年1月3日 受注販売（お届け予定：2027年2月中旬〜下旬）",
-   "ip": "丸得基地（ZENO）",
-   "maker": "株式会社ヴィレッジヴァンガードコーポレーション",
-   "price": 1980,
-   "url": "https://kidultia.com/goods/p255/",
-   "added": "2026-12-17",
-   "source": "株式会社ヴィレッジヴァンガードコーポレーション 公式プレスリリース（PR TIMES）"
-  },
-  {
-   "type": "product",
-   "id": "p256",
-   "name": "「PAC-MAN」×「らぶいーず」 Tシャツ",
-   "date": "2026-12-20",
-   "dateText": "",
-   "ip": "PAC-MAN×らぶいーず",
-   "maker": "株式会社ClaN Entertainment",
-   "price": 5500,
-   "url": "https://kidultia.com/goods/p256/",
-   "added": "2026-12-17",
-   "source": "株式会社ClaN Entertainment 公式プレスリリース（PR TIMES配信）"
-  },
-  {
-   "type": "product",
-   "id": "p257",
-   "name": "「PAC-MAN」×「らぶいーず」 ゲーミングプレイマット",
-   "date": "2026-12-20",
-   "dateText": "",
-   "ip": "PAC-MAN×らぶいーず",
-   "maker": "株式会社ClaN Entertainment",
-   "price": 4400,
-   "url": "https://kidultia.com/goods/p257/",
-   "added": "2026-12-17",
-   "source": "株式会社ClaN Entertainment 公式プレスリリース（PR TIMES配信）"
   }
  ]
 }
